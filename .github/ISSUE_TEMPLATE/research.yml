@@ -1,0 +1,36 @@
+name: 研究任务与复核
+description: 领取任务、提出方法改动或登记复现问题
+body:
+  - type: input
+    id: task
+    attributes:
+      label: 看板编号与模块
+      placeholder: D01 · 数据
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 要验证的问题和唯一改变量
+      description: 写明基准、假设和不改变的口径
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 输入数据、时间范围、验收证据和风险
+      description: 仅写版本、字段和方法，不上传受限原始文件
+    validations:
+      required: true
+  - type: input
+    id: reviewers
+    attributes:
+      label: 负责人及复核人
+      placeholder: 未确认时留空
+  - type: checkboxes
+    id: boundary
+    attributes:
+      label: 范围确认
+      options:
+        - label: 本任务不解锁正式测试期，不改变研究题目
+          required: true

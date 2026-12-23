@@ -7,3 +7,5 @@ __pycache__/
 /runs/
 *.parquet
 *.zip
+/_site/
+.venv-site/

@@ -1,0 +1,84 @@
+"""Make one offline dashboard. Publish only reviewed text and fixed aggregate files."""
+
+import csv
+import io
+import json
+import hashlib
+import re
+from pathlib import Path
+import markdown
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "_site"
+HERE = ROOT / "portal"
+BASE = ROOT / "results"
+
+
+def read(path):
+    s = path.read_text(encoding="utf8")
+    if re.search(
+        r"/home/|wxid_|gh[pousr]_[A-Za-z0-9]{20,}|@qq\.com|BEGIN .*PRIVATE KEY", s
+    ):
+        raise ValueError(f"Review public content of {path.name}")
+    return s
+
+
+def build():
+    docs = {}
+    for name, path in {
+        "guide": HERE / "guide.md",
+        "plan": ROOT / "docs/V2.md",
+        "work": ROOT / "CONTRIBUTING.md",
+        "pilot": ROOT / "docs/PILOT.md",
+    }.items():
+        raw = read(path)
+        if "<" in raw or re.search(r"\]\((?!https://)", raw):
+            raise ValueError("Only plain Markdown and HTTPS links allowed")
+        docs[name] = markdown.markdown(
+            raw, extensions=["tables", "fenced_code", "sane_lists"]
+        )
+    tasks = json.loads(read(HERE / "tasks.json"))
+    if len(set(t[0] for t in tasks)) != len(tasks):
+        raise ValueError("Duplicate task")
+    for row in tasks:
+        if (
+            len(row) != 6
+            or not re.fullmatch(r"[DMPS]\d\d", row[0])
+            or row[1] not in ["统筹", "模型", "数据", "组合"]
+            or row[2] not in ["计划", "进行中", "待复核", "已完成", "受阻"]
+            or not all(isinstance(i, str) and i.strip() and "<" not in i for i in row)
+        ):
+            raise ValueError("Bad task record")
+    rows = list(csv.DictReader(io.StringIO(read(BASE / "monthly_ic.csv"))))
+    if [row["ym"] for row in rows] != [
+        f"{y}{m:02}" for y in range(2020, 2023) for m in range(1, 13)
+    ]:
+        raise ValueError("V1 validation months expected")
+    ic = {k: [float(row[k]) for row in rows] for k in ["EP", "EQ3", "RIDGE3", "RF3"]}
+    if any(not -1 <= x <= 1 for col in ic.values() for x in col):
+        raise ValueError("Bad IC")
+    report = (BASE / "validation.html").read_bytes()
+    if (
+        hashlib.sha256(report).hexdigest()
+        != "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
+    ):
+        raise ValueError("Review V1 report before publishing a different file")
+    data = json.dumps(dict(docs=docs, tasks=tasks, ic=ic), ensure_ascii=False).replace(
+        "<", "\\u003c"
+    )
+    template = read(HERE / "template.html")
+    assert template.count("__PORTAL_DATA__") == 1
+    if OUT.exists() and any(
+        p.name not in {"index.html", "validation.html"} or p.is_symlink()
+        for p in OUT.iterdir()
+    ):
+        raise ValueError("Unexpected deployment files")
+    OUT.mkdir(exist_ok=True)
+    (OUT / "index.html").write_text(
+        template.replace("__PORTAL_DATA__", data), encoding="utf8"
+    )
+    (OUT / "validation.html").write_bytes(report)
+
+
+if __name__ == "__main__":
+    build()

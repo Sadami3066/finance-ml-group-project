@@ -2,6 +2,10 @@
 
 研究题目：**多因子选股的预测能力与投资价值——模型比较、交易成本与换手控制的样本外研究**。
 
+[**打开研究工作台**](https://sadami3066.github.io/finance-ml-group-project/) · [任务看板](https://sadami3066.github.io/finance-ml-group-project/#tasks) · [协作规范](CONTRIBUTING.md) · [V2 方法改进计划](docs/V2.md)
+
+协作页公开，仓库与组内 Issue 保持私有。正式题目沿用原文，V2 仅登记方法候选，尚未启动。看板通过修改 `portal/tasks.json` 并合并 PR 更新，个人核读状态仅保存在浏览器。
+
 **2026-12-23 已完成第一版历史验证。** [离线交互报告](results/validation.html)可用浏览器打开，切换模型、交易费率与缺失收益假设。[研究解读与分工](docs/PILOT.md)说明主要发现、证据边界和组员交接。
 
 - 验证期为 2020–2022 年 36 个信号月。测试期 2023–2025 年未参与本组拟合、选参和绩效计算。
