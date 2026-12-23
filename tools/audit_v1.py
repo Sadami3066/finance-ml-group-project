@@ -70,7 +70,7 @@ def main():
         px = prices[ok].set_index("date").open
         g = d[d.ts_code == ticker][keys + ["ts_code", "ret_open_1m", "common"]].copy()
         for c in ["t_enter", "t_exit"]:
-            g[c + "_price"] = g[c].dt.strftime("%Y-%m-%d").map(px)
+            g[c + "_price"] = g[c].dt.strftime("%Y-%m-%d").map(px).astype(float)
         g["external_return"] = g.t_exit_price / g.t_enter_price - 1
         g["abs_diff"] = (g.external_return - g.ret_open_1m).abs()
         rows.append(g)
