@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多因子选股 · 样本外验证手记</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:#152e37;font:16px/1.75 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;padding:40px 4.5%;margin:auto}header{border-top:5px solid #153a45;padding-top:15px}
+small,.eyebrow{font-size:13px;letter-spacing:.05em;color:#40646e}header span{float:right}h1{font:700 clamp(27px,4.4vw,44px)/1.35 serif;margin:26px 0 16px}
+h2{font-size:23px;line-height:1.5;margin:0 0 15px}h2 b{color:#117364;margin-right:14px}p{margin:12px 0}
+section{padding:28px 0;border-top:1px solid #abc0bf}aside{background:#e4efea;padding:14px 20px;border-left:3px solid #167767;margin:18px 0}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:20px 0 27px}.strip strong{display:block;font:600 27px/1.4 system-ui;color:#10665b}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}
+td,th{text-align:right;padding:8px 12px;border-bottom:1px solid #dde3df}td:first-child,th:first-child{text-align:left;padding-left:4px}th{color:#47636c;background:#eff2ec}tr:hover{background:#e5eeeb}
+.neg{color:#a44428}.pos{color:#076454}button,select{font:inherit;font-size:14px;padding:6px 11px;background:white;border:1px solid #94ada9;border-radius:5px;color:#173641;cursor:pointer}
+button[aria-pressed=true]{background:#15584e;color:white}nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:14px 0}
+figure{margin:20px 0}svg{display:block;width:100%;height:auto}figcaption,footer{font-size:14px;color:#47636c}#call{font-weight:600}
+@media(max-width:650px){main{padding:24px 5%}.strip{grid-template-columns:1fr 1fr}header span{float:none;display:block}h2{font-size:20px}}
+@media print{section,figure{break-inside:avoid}.scroll{overflow:visible}table{font-size:11px}td,th{padding:4px}main{padding:0}}
+</style>
+<main>
+<header><div class="eyebrow">经济金融机器学习　/　小组研究　01 <span>2020.01 — 2022.12　验证期</span></div>
+<h1>多因子选股能否改善 EP 排序？</h1>
+<p>在同一批沪深股票上，依次检验增加因子、改变模型和减少交易的效果。本页使用验证期选择参数，保留 2023–2025 年信号用于后续检验。</p></header>
+<div id="counts" class="strip"></div>
+<section><h2><b>01</b>谁排得更准？</h2>
+<p>每月在有收益记录的股票中，比较打分名次和下一持有期收益名次。Rank IC 越大，平均排序越接近。ICIR 为月均 Rank IC 除以月度样本标准差，未年化。</p>
+<div id="models"></div>
+<figure><nav id="modelswitch">月度 Rank IC 对照</nav><div id="plot"></div>
+<figcaption>逐月展示，横轴为信号月。正值表示高分股整体排名靠前。极端月份会影响均值。</figcaption></figure>
+<div id="insight"></div>
+<details><summary>查看因子年度表现、分组收益及预测误差</summary>
+<p>各因子单独排序的年度月均 Rank IC</p><div id="factors"></div>
+<p>每个月先按得分从低到高分成五组，再对组内可观测收益取平均，最后对月份等权。未扣费，未模拟成交。</p><div id="groups"></div>
+<p>月度均方误差先在截面上计算，再对月份等权。历史均值用拟合时已经结束的持有期计算。负的相对 R² 表示误差大于历史均值预测。</p><div id="errors"></div>
+</details></section>
+<section><h2><b>02</b>换手会改变收益排名吗？</h2>
+<p>普通组合每月等权持有得分前 20%。缓冲组合优先保留前 30% 中的原持股，再按得分补足。对照组持有共同池全部股票。每个费率单独从现金起算，计入首次建仓，末期估值不强制变现。</p>
+<aside>理想成交压力测试。缺失持有期收益仅在本节按所选假设处理，未核验涨跌停、停牌、退市与换股结算。这些数值不能作为可实现业绩或缺失收益的上下界。</aside>
+<nav id="fees">每侧费率</nav>
+<nav><label>缺失持有期收益　<select id="shock"><option value="median">当月共同池收益中位数</option><option value="down30">统一假设为 −30%</option><option value="up30">统一假设为 +30%</option></select></label></nav>
+<div id="scenarios"></div><aside id="call"></aside>
+<small>双边换手为买卖额之和除以调仓前资产，表中取月均。1 bp 等于 0.01%。回撤按月末持有期净值计算。缺失数为入选后缺收益的股票月数。</small>
+</section>
+<section><h2><b>03</b>这次验证能回答到哪里？</h2>
+<p id="risk"></p>
+<p>EP 用老师已做行业与规模中性化的得分。ROE 用东方财富年报加权净资产收益率，公告日严格早于信号日。动量用连续 11 个已结束的复权开盘到开盘收益复合计算，跳过最近一个月。要求连续记录会改变入选股票的构成。</p>
+<p id="fit"></p><p>同一验证期既用于选参又用于描述表现。没有独立测试结论，也没有显著性或实盘收益承诺。</p>
+</section><footer>数据来自教师 ML3 课堂面板与东方财富 RPT_LICO_FN_CPD。仅含本组汇总结果，可离线阅读。详细口径与运行步骤见项目 README。</footer>
+</main>
+<script>
+const d=__DATA__
+const $=id=>document.getElementById(id), pct=x=>(x*100).toFixed(2)+'%',fmt=x=>x.toFixed(4), num=x=>x.toLocaleString('en-US')
+const names={EP:'单 EP',EQ3:'三因子等权',RF3:'随机森林',RIDGE3:'Ridge 三因子',RIDGE2:'Ridge 加 ROE',RIDGE1:'Ridge 仅 EP',POOL_EW:'同池等权',HISTMEAN:'历史均值'}
+const ids=['EP','EQ3','RIDGE1','RIDGE2','RIDGE3','RF3'], c=d.coverage
+function table(id,cols,rows){$(id).innerHTML='<div class="scroll"><table><thead><tr>'+cols.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function signed(x){return '<span class="'+(x<0?'neg':'pos')+'">'+fmt(x)+'</span>'}
+$('counts').innerHTML=[['验证信号月',d.months],['沪深课堂记录',c.course],['三因子齐全',c.common],['收益可配对',c.paired]].map(([s,n])=>'<div><small>'+s+'</small><strong>'+num(n)+'</strong></div>').join('')
+table('models',['排序方法','月均 Rank IC','ICIR','正值月占比','2020','2021','2022'],ids.map(i=>[names[i],signed(d.metrics[i].rank_ic),fmt(d.metrics[i].icir),pct(d.metrics[i].positive),...Object.values(d.years).map(y=>signed(y[i]))]))
+table('groups',['排序方法','低分组','第 2 组','第 3 组','第 4 组','高分组'],ids.map(i=>[names[i],...Object.values(d.groups[i]).map(pct)]))
+table('factors',['年份','EP','ROE','动量'],Object.entries(d.factor).map(([y,x])=>[y,...Object.values(x).map(signed)]))
+table('errors',['方法','月均 MSE','相对 R²'],['HISTMEAN',...ids.slice(2)].map(i=>[names[i],d.metrics[i].mse.toFixed(7),pct(d.metrics[i].r2_vs_hist)]))
+$('insight').innerHTML='<aside>共同池中，EP 的月均 Rank IC 为 '+fmt(d.metrics.EP.rank_ic)+'。放宽到所有沪深课堂记录，结果为 '+fmt(d.metrics.EP_wide.rank_ic)+'。两者差异反映样本变化，不能归为模型贡献。</aside>'
+function buttons(id,options,start,fn){const nav=$(id);for(const [value,text] of options){let b=document.createElement('button');b.textContent=text;b.onclick=()=>{for(const item of nav.querySelectorAll('button'))item.setAttribute('aria-pressed',item===b);fn(value)};nav.append(b);if(value===start)b.click();else b.setAttribute('aria-pressed',false)}}
+function chart(id){
+const a=d.ic.EP,b=d.ic[id],m=Math.ceil(Math.max(...[...a,...b].map(Math.abs))*10)/10
+const x=i=>56+21*i,y=v=>107-88*v/m
+let s='<svg viewBox="0 0 820 245" role="img" aria-label="EP 与所选模型的月度排序相关系数">'
+for(const n of [-m,0,m])s+='<path d="M56 '+y(n)+' H791" stroke="'+(n?'#cedbd9':'#97aba9')+'"/><text x="2" y="'+(y(n)+5)+'" font-size="15">'+n.toFixed(1)+'</text>'
+for(let i=0;i<36;i+=6)s+='<text x="'+(x(i)-13)+'" y="224" font-size="14">'+(2020+Math.floor(i/12))+'/'+(i%12+1)+'</text>'
+for(const [vs,color] of [[a,'#096455'],[b,'#b45329']]){s+='<polyline fill="none" stroke-width="2.4" stroke="'+color+'" points="'+vs.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';vs.forEach((v,i)=>s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="'+color+'"><title>'+(2020+Math.floor(i/12))+'/'+(i%12+1)+'  '+fmt(v)+'</title></circle>')}
+$('plot').innerHTML='<small style="color:#096455">● 单 EP　</small><small style="color:#b45329">● '+names[id]+'</small>'+s+'</svg>'}
+buttons('modelswitch',['RF3','RIDGE3','EQ3','RIDGE2'].map(i=>[i,names[i]]),'RF3',chart)
+let fee=10
+function update(){const r=d.cost.filter(x=>x.bps===fee&&x.assumption===$('shock').value)
+const rows=r.slice().sort((a,b)=>b.cagr-a.cagr).map(x=>[names[x.score]+(x.policy==='buffer'?' · 缓冲':''),pct(x.cagr),pct(x.monthly_turnover),pct(x.volatility),pct(x.max_drawdown),x.missing])
+table('scenarios',['组合','年化复合收益','双边换手','年化波动','最大回撤','缺失数'],rows)
+const get=(s,p='standard')=>r.find(x=>x.score===s&&x.policy===p).cagr
+const pp=x=>(x>=0?'+':'')+(100*x).toFixed(3)+' 个百分点'
+$('call').textContent=fee+' bp 下，普通随机森林相对普通 EP 的年化复合收益差为 '+pp(get('RF3')-get('EP'))+'。随机森林启用缓冲后，相对自身普通组合变化 '+pp(get('RF3','buffer')-get('RF3'))+'。'}
+buttons('fees',[0,5,10,20,50].map(n=>[n,n+' bp']),10,n=>{fee=n;update()})
+$('shock').onchange=update
+$('risk').textContent='验证期共同池有 '+num(c.common-c.paired)+' 条记录缺少未来收益，保留其选股资格，计算 Rank IC 时才排除。'+num(c.update_not_prior)+' 条记录无法确认财务数据更新早于信号日。更新时间较晚不证明数值发生了变化，仍需核对原始披露。'
+$('fit').textContent='每年首个信号日重新训练，只用持有期已结束的样本。验证选中的参数为 Ridge λ = '+d.params.ridge.split('_')[1]+'，随机森林 300 棵树，深度上限 '+d.params.rf.split('_')[1]+'，叶节点至少 '+d.params.rf.split('_')[2]+' 条记录。'
+</script></html>

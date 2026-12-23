@@ -1,0 +1,4 @@
+target-version = "py312"
+[lint]
+# Course submission convention requires an uppercase Code/ package.
+ignore = ["N999"]
