@@ -6,13 +6,26 @@
 
 协作页公开，仓库与组内 Issue 保持私有。正式题目沿用原文，V2 仅登记方法候选，尚未启动。看板通过修改 `portal/tasks.json` 并合并 PR 更新，个人核读状态仅保存在浏览器。
 
-**2026-12-23 已完成第一版历史验证。** [离线交互报告](results/validation.html)可用浏览器打开，切换模型、交易费率与缺失收益假设。[研究解读与分工](docs/PILOT.md)说明主要发现、证据边界和组员交接。
+**2026-12-23 已完成第一版历史验证。** [离线交互报告](output/presentation/v1/validation.html)可用浏览器打开，切换模型、交易费率与缺失收益假设。[研究解读与分工](docs/PILOT.md)说明主要发现、证据边界和组员交接。
 
 - 验证期为 2020–2022 年 36 个信号月。测试期 2023–2025 年未参与本组拟合、选参和绩效计算。
 - 老师提供沪深北课堂面板，本组取沪深记录，补充东方财富年度加权 ROE，使用连续复权开盘收益构造动量。最早有效信号月为 2016 年 1 月。
 - 目前只做探索性比较。财务修订、退市结算和受限成交尚待核查。下列 v0.1 计划描述正式研究目标，开发实现中的差异见 [PILOT](docs/PILOT.md)。没有解锁正式测试，配置里的 run_enabled 仍为 false。
 
+## 交付与复核入口
+
+先读[研究总纲与展示倒排](RESEARCH_PLAN.md)、[小组要求逐项核对](docs/REQUIREMENTS.md)、[独立数据路线](docs/DATA_SOURCES.md)和[复现记录说明](records/README.md)。课堂报告按一周后暂排，正式时间以通知为准。
+
+| 用途 | V1 | V2 | 最终制作 |
+| --- | --- | --- | --- |
+| 课堂展示 | [时间分配与问答](output/presentation/v1/README.md) | [图表审阅](output/presentation/v2/README.md) | output/presentation/final |
+| 研究报告 | [证据与索引](output/report/v1/README.md) | [章节与验收](output/report/v2/README.md) | output/report/final |
+
+[交付目录与组装清单](output/README.md)说明报告与附件的提交方式。V1 原 results 文件已按用途迁入两条线，保持原始哈希。原始资料、逐股数据、运行目录、终稿和提交包只在受控环境留存。组内任务注意保留真实 AI 会话和人工判断，互评只交助教。
+
 ## 本地复现
+
+以下列出底层命令。实际每步使用 [记录工具](records/README.md) 包装执行，记录唯一操作编号、目的、输入、输出和复核。工程目录可用 `python tools/check_delivery.py` 离线检查。
 
 在项目根目录运行。参考环境为 Python 3.12.14。已有 .venv 和 data/raw 时可直接从单元测试开始。首次运行需要老师提供的 ML3、ML4 或 ML5 课堂数据压缩包，亦可直接传入 ep_ml_panel.parquet。替换命令里的文件路径。
 
@@ -26,7 +39,7 @@ uv pip install -r requirements.txt
 .venv/bin/python -m Code.report replay01 runs/replay01/report.html
 ```
 
-训练和评估均使用本地缓存。每次重跑将 replay01 换成未用过的名称，不覆盖原结果。最后一步在生成 HTML 前执行核查，也可单独执行 `python -m Code.verify replay01`。不要使用 Python 的 -O 优化选项。首次下载年报后保留每页响应及元数据。供应商日后可能修订数据，新下载版本应与 results/input_sha256.csv 对照。共享时只提供允许分发的内容。
+训练和评估均使用本地缓存。每次重跑将 replay01 换成未用过的名称，不覆盖原结果。最后一步在生成 HTML 前执行核查，也可单独执行 `python -m Code.verify replay01`。不要使用 Python 的 -O 优化选项。首次下载年报后保留每页响应及元数据。供应商日后可能修订数据，新下载版本应与 output/report/v1/evidence/input_sha256.csv 对照。共享时只提供允许分发的内容。
 
 ## 从哪些文件开始
 

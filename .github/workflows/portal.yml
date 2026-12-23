@@ -17,6 +17,7 @@ jobs:
         run: |
           python3 -m venv /tmp/portal
           /tmp/portal/bin/pip install Markdown==3.8.2
+          /tmp/portal/bin/python tools/check_delivery.py
           /tmp/portal/bin/python portal/build.py
           test "$(find _site -type f | wc -l)" -eq 2
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf

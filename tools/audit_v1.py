@@ -75,12 +75,12 @@ def main():
         g["abs_diff"] = (g.external_return - g.ret_open_1m).abs()
         rows.append(g)
         results.append(
-            dict(
-                ticker=ticker,
-                course_rows=len(g),
-                paired=int(g.abs_diff.count()),
-                within_1bp=int(g.abs_diff.le(0.0001).sum()),
-            )
+            {
+                "ticker": ticker,
+                "course_rows": len(g),
+                "paired": int(g.abs_diff.count()),
+                "within_1bp": int(g.abs_diff.le(0.0001).sum()),
+            }
         )
     frame = pd.concat(rows, ignore_index=True)
     if not frame.abs_diff.count():

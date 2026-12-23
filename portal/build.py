@@ -1,17 +1,18 @@
 """Make one offline dashboard. Publish only reviewed text and fixed aggregate files."""
 
 import csv
+import hashlib
 import io
 import json
-import hashlib
 import re
 from pathlib import Path
+
 import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
 HERE = ROOT / "portal"
-BASE = ROOT / "results"
+BASE = ROOT / "output/report/v1/evidence"
 
 
 def read(path):
@@ -27,18 +28,22 @@ def build():
     docs = {}
     for name, path in {
         "guide": HERE / "guide.md",
+        "roadmap": ROOT / "RESEARCH_PLAN.md",
         "plan": ROOT / "docs/V2.md",
         "work": ROOT / "CONTRIBUTING.md",
         "pilot": ROOT / "docs/PILOT.md",
     }.items():
         raw = read(path)
+        if name == "roadmap":
+            # Private relative links are only navigation hints for members.
+            raw = re.sub(r"\[([^\]]+)\]\((?!https://)[^)]+\)", r"\1", raw)
         if "<" in raw or re.search(r"\]\((?!https://)", raw):
             raise ValueError("Only plain Markdown and HTTPS links allowed")
         docs[name] = markdown.markdown(
             raw, extensions=["tables", "fenced_code", "sane_lists"]
         )
     tasks = json.loads(read(HERE / "tasks.json"))
-    if len(set(t[0] for t in tasks)) != len(tasks):
+    if len({t[0] for t in tasks}) != len(tasks):
         raise ValueError("Duplicate task")
     for row in tasks:
         if (
@@ -57,15 +62,15 @@ def build():
     ic = {k: [float(row[k]) for row in rows] for k in ["EP", "EQ3", "RIDGE3", "RF3"]}
     if any(not -1 <= x <= 1 for col in ic.values() for x in col):
         raise ValueError("Bad IC")
-    report = (BASE / "validation.html").read_bytes()
+    report = (ROOT / "output/presentation/v1/validation.html").read_bytes()
     if (
         hashlib.sha256(report).hexdigest()
         != "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
     ):
         raise ValueError("Review V1 report before publishing a different file")
-    data = json.dumps(dict(docs=docs, tasks=tasks, ic=ic), ensure_ascii=False).replace(
-        "<", "\\u003c"
-    )
+    data = json.dumps(
+        {"docs": docs, "tasks": tasks, "ic": ic}, ensure_ascii=False
+    ).replace("<", "\\u003c")
     template = read(HERE / "template.html")
     assert template.count("__PORTAL_DATA__") == 1
     if OUT.exists() and any(

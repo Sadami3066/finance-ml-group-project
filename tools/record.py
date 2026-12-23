@@ -64,18 +64,18 @@ def main():
     folder = Path(".private/operations") / args.id
     folder.mkdir(parents=True, exist_ok=False)
     manifest = folder / "record.json"
-    info = dict(
-        id=args.id,
-        purpose=args.purpose,
-        argv=cmd,
-        started=now(),
-        commit=git("rev-parse", "HEAD"),
-        branch=git("branch", "--show-current"),
-        state=git("status", "--porcelain", "-uall"),
-        python=platform.python_version(),
-        runner_sha256=sha(Path(__file__)),
-        status="started",
-    )
+    info = {
+        "id": args.id,
+        "purpose": args.purpose,
+        "argv": cmd,
+        "started": now(),
+        "commit": git("rev-parse", "HEAD"),
+        "branch": git("branch", "--show-current"),
+        "state": git("status", "--porcelain", "-uall"),
+        "python": platform.python_version(),
+        "runner_sha256": sha(Path(__file__)),
+        "status": "started",
+    }
 
     def save():
         tmp = manifest.with_suffix(".tmp")
@@ -91,12 +91,14 @@ def main():
         if None in info["inputs"].values():
             raise FileNotFoundError("One or more recorded inputs are missing")
         with (folder / "console.log").open("wb") as log:
-            rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT).returncode
+            rc = subprocess.run(
+                cmd, check=False, stdout=log, stderr=subprocess.STDOUT
+            ).returncode
         info["command_returncode"] = rc
         info["outputs"] = snapshot(args.output)
         if not rc and None in info["outputs"].values():
             raise FileNotFoundError("Missing declared output")
-    except (Exception, KeyboardInterrupt) as exc:
+    except (OSError, ValueError, KeyboardInterrupt) as exc:
         info["error"] = repr(exc)
         rc = 1
     finally:
