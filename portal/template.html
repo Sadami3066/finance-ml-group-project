@@ -538,13 +538,13 @@
         <header>
           <span>多因子选股研究　 /　<strong id="crumb"></strong></span>
           <nav style="margin: 0">
-            <a id="issues">组内任务 ↗</a
-            ><a id="repo" class="btn">私有仓库 ↗</a>
+            <a id="issues">公开任务 ↗</a
+            ><a id="repo" class="btn">公开仓库 ↗</a>
           </nav>
         </header>
         <div id="view"></div>
         <div id="bottom">
-          公开研究摘要　·　组内事务需登录 GitHub 并拥有仓库权限　·　2026-12-23
+          公开研究摘要　·　仓库和 Issue 公开，个人资料请勿上传　·　2026-12-23
         </div>
       </main>
     </div>
@@ -555,11 +555,12 @@
       const pages = {
         home: "研究总览",
         tasks: "任务看板",
-        results: "交互报告",
+        findings: "V2 结果解读",
+        results: "V1 交互报告",
         roadmap: "项目总纲",
         guide: "概念手册",
         pilot: "V1 实证解读",
-        plan: "V2 方法计划",
+        plan: "V2 实验方法",
         work: "协作规范",
       };
       const models = {
@@ -578,7 +579,7 @@
           ([k, v], i) =>
             (i === 0
               ? '<div class="label">项目空间</div>'
-              : i === 3
+              : i === 4
                 ? '<div class="label">研究文库</div>'
                 : "") +
             '<a id="nav' +
@@ -606,43 +607,23 @@
         );
       }
       function home() {
-        const open = tasks.filter((t) => t[2] === "待复核" || t[2] === "受阻"),
+        const open = tasks.filter((t) => t[2] === "计划" && t[4].includes("可直接认领")),
           done = tasks.filter((t) => t[2] === "已完成").length;
         view.innerHTML =
           heading(
-            "2020 — 2022　/　开发验证",
+            "V2　/　2020 — 2022　/　开发验证",
             "多因子选股的预测能力与投资价值",
             "模型比较、交易成本与换手控制的样本外研究",
           ) +
-          '<div class="stats">' +
-          [
-            ["验证信号月", "36", "逐年向前拟合"],
-            ["共同池股票月", "82,228", "82,103 条可评价"],
-            ["单 EP · 月均 Rank IC", fmt(mean(data.ic.EP)), "全截面排序基准"],
-            [
-              "随机森林 · 月均 Rank IC",
-              fmt(mean(data.ic.RF3)),
-              "验证期选择参数",
-            ],
-          ]
-            .map(
-              (a) =>
-                '<div class="box"><small>' +
-                a[0] +
-                "</small><strong>" +
-                a[1] +
-                "</strong><small>" +
-                a[2] +
-                "</small></div>",
-            )
-            .join("") +
-          "</div>" +
-          '<div class="pair"><div class="box"><div class="row"><h2>月度排序能力</h2><a href="#results">查看交易情景 →</a></div><nav><span class="icon">● 单 EP</span>　对照 <select id="model" aria-label="比较模型" class="gold">' +
+          '<div class="row"><h2>手里的数据变了，选股结果会变吗？</h2><a href="#findings">读实验结论 →</a></div>' +
+          '<nav><label>数据条件　<select id="scenario"><option value="base">全历史</option><option value="short">近 24 个训练月</option><option value="matched">连续入池 · 本月数据</option><option value="stale">连续入池 · 上月数据</option></select></label><small id="condition"></small></nav>' +
+          '<div class="stats" id="stats"></div>' +
+          '<div class="pair"><div class="box"><div class="row"><h2>月度 Rank IC</h2><a href="#plan">怎么看排名 →</a></div><nav><span class="icon">● 单 EP</span>　对照 <select id="model" aria-label="比较模型" class="gold">' +
           ["RF3", "RIDGE3", "EQ3"]
             .map((m) => '<option value="' + m + '">' + models[m] + "</option>")
             .join("") +
           '</select></nav><svg id="graph" viewBox="0 0 600 254" role="img" aria-label="每月 Rank IC 曲线"></svg><input type="range" id="readout" min="0" max="35" value="35" aria-label="查看信号月"><output id="chartInfo"></output><small id="verdict"></small></div>' +
-          '<div class="box"><div class="row"><h2>待处理</h2><a href="#tasks">全部任务 →</a></div>' +
+          '<div class="box"><div class="row"><h2>可直接认领</h2><a href="#tasks">全部任务 →</a></div>' +
           open
             .map(
               (t) =>
@@ -666,10 +647,14 @@
           " / " +
           tasks.length +
           " 项登记任务</small></div></div>" +
-          '<div class="note"><strong>正式测试尚未启动。</strong> 2023–2025 年信号留作后续检验。交易模拟采用理想成交假设，另有 125 条持有期收益待查。</div>' +
+          '<div class="box" style="margin-top:18px"><div class="row"><h2>扣费后还能留下多少？</h2><small>理想成交 · 与上方数据条件联动</small></div>' +
+          '<nav><label>每侧费用　<select id="fee"><option>0</option><option>5</option><option selected>10</option><option>20</option><option>50</option></select> bp</label>' +
+          '<label>缺失收益　<select id="shock"><option value="median">当月中位数</option><option value="down30">−30%</option><option value="up30">+30%</option></select></label></nav>' +
+          '<div class="scroll"><table><thead><tr><th>选股与持仓</th><th>年化复合收益</th><th>月均双边换手</th><th>最大回撤</th></tr></thead><tbody id="perf"></tbody></table></div><p id="effect" style="margin-top:14px"></p><small>普通买前 20%，缓冲允许原持仓留到前 30%。首期计费，期末按市值。来源为 dev2eval01。</small></div>' +
+          '<div class="note"><strong>正式测试尚未启动。</strong> 2023–2025 年信号留作后续检验。交易模拟采用理想成交假设，全历史组有 125 条持有期收益待查。</div>' +
           '<h2 class="section">研究文库</h2><div class="grid">' +
           [
-            ["roadmap", "课堂展示倒排、研究对照与复核责任"],
+            ["roadmap", "研究动机、任务依赖和复核方法"],
             ["guide", "从因子、Rank IC 到组合收益"],
             ["pilot", "数据依据、六组得分、经济解释"],
             ["plan", "控制过拟合，分开检验信息与模型增量"],
@@ -687,10 +672,64 @@
             )
             .join("") +
           "</div>";
+        const current = () => data.panels[$("scenario").value];
+        function refresh() {
+          const { ic, n, valid, paths } = current();
+          $("condition").textContent = {
+            base: "每年用当时已结算的历史成绩选参数。",
+            short: "只缩短拟合窗口。选参仍可使用过去积累的成绩。",
+            matched: "只保留上月也入池的股票，用本月指标。",
+            stale: "与连续入池本月组比较。股票相同，三列指标都晚一个月。",
+          }[$("scenario").value];
+          $("stats").innerHTML = [
+            ["信号月", "36", "按年选参 · 按月打分"],
+            [
+              "股票月",
+              n.toLocaleString(),
+              valid.toLocaleString() + " 条可评价",
+            ],
+            ["单 EP", fmt(mean(ic.EP)), "月均 Rank IC"],
+            ["随机森林", fmt(mean(ic.RF3)), "月均 Rank IC"],
+          ]
+            .map(
+              ([k, v, note]) =>
+                `<div class="box"><small>${k}</small><strong>${v}</strong><small>${note}</small></div>`,
+            )
+            .join("");
+          const get = (score, policy = "standard") =>
+            paths[[score, policy, $("shock").value, $("fee").value].join("_")];
+          $("perf").innerHTML = ["EP", "EQ3", "RIDGE3", "RF3"]
+            .flatMap((score) =>
+              ["standard", "buffer"].map(
+                (policy) =>
+                  `<tr><td>${models[score]} · ${policy === "standard" ? "普通" : "缓冲"}</td>${get(
+                    score,
+                    policy,
+                  )
+                    .map((v) => `<td>${(100 * v).toFixed(2)}%</td>`)
+                    .join("")}</tr>`,
+              ),
+            )
+            .join("");
+          const delta = (d) =>
+            Math.abs(d) < 0.00005
+              ? "相差不足 0.005 个百分点"
+              : (d > 0 ? "高 " : "低 ") +
+                Math.abs(d * 100).toFixed(2) +
+                " 个百分点";
+          $("effect").textContent =
+            "普通持仓下，随机森林年化收益比 EP " +
+            delta(get("RF3")[0] - get("EP")[0]) +
+            "。森林用缓冲后，年化收益比普通持仓" +
+            delta(get("RF3", "buffer")[0] - get("RF3")[0]) +
+            "。";
+          plot();
+        }
+        for (const id of ["scenario", "fee", "shock"]) $(id).onchange = refresh;
         function plot() {
           const key = $("model").value,
-            a = data.ic.EP,
-            b = data.ic[key],
+            a = current().ic.EP,
+            b = current().ic[key],
             i = +$("readout").value,
             x = (j) => 52 + j * 15.1,
             y = (v) => 119 - v * 300;
@@ -764,14 +803,14 @@
             plot();
           }
         };
-        plot();
+        refresh();
       }
       function board(id) {
         view.innerHTML =
           heading(
             "协作　/　任务与验收",
             "任务看板",
-            "任务状态随主分支更新。先查同编号讨论，再到私有仓库认领。勾选仅保存在本机，不会修改团队进度。",
+            "先查同编号 Issue，已有记录就留言认领，无记录再新建。每项一人负责，另一人复核。Issue 公开，勿填姓名、学号、互评或原始数据。以同编号 Issue 的认领记录为准，页面状态随主分支更新。勾选只保存在本机。",
           ) +
           '<nav><input type="search" id="q" placeholder="搜索编号、任务、验收内容" aria-label="搜索任务"><select id="team" aria-label="模块"><option value="">全部模块</option>' +
           ["数据", "模型", "组合", "统筹"]
@@ -818,15 +857,15 @@
                   repo +
                   "/issues?q=is%3Aissue+" +
                   t[0] +
-                  '">查讨论 ↗</a><a href="' +
+                  '">查认领 ↗</a><a href="' +
                   repo +
                   "/issues/new?template=research.yml&title=" +
                   encodeURIComponent("[" + t[0] + "] " + t[3]) +
-                  '">新建任务 ↗</a></div></div>',
+                  '">新建认领 ↗</a></div></div>',
               )
               .join("") || "<p>没有匹配的任务，试试重置筛选。</p>";
           document.querySelectorAll("[data-id]").forEach((el) => {
-            let key = "fin-v1-" + el.dataset.id;
+            let key = "fin-v2-" + el.dataset.id;
             try {
               el.checked = localStorage.getItem(key) === "yes";
             } catch {}
@@ -841,6 +880,7 @@
         }
         for (let k of ["team", "state", "q"]) $(k).oninput = render;
         $("reset").onclick = () => {
+          history.replaceState(null, "", "#tasks");
           for (let k of ["q", "team", "state"]) $(k).value = "";
           render();
         };

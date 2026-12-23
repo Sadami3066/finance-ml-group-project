@@ -12,7 +12,7 @@ import markdown
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
 HERE = ROOT / "portal"
-BASE = ROOT / "output/report/v1/evidence"
+BASE = ROOT / "output/report/v2/runs/dev2eval01"
 
 
 def read(path):
@@ -30,6 +30,7 @@ def build():
         "guide": HERE / "guide.md",
         "roadmap": ROOT / "RESEARCH_PLAN.md",
         "plan": ROOT / "docs/V2.md",
+        "findings": ROOT / "docs/FINDINGS.md",
         "work": ROOT / "CONTRIBUTING.md",
         "pilot": ROOT / "docs/PILOT.md",
     }.items():
@@ -55,13 +56,39 @@ def build():
         ):
             raise ValueError("Bad task record")
     rows = list(csv.DictReader(io.StringIO(read(BASE / "monthly_ic.csv"))))
-    if [row["ym"] for row in rows] != [
-        f"{y}{m:02}" for y in range(2020, 2023) for m in range(1, 13)
-    ]:
-        raise ValueError("V1 validation months expected")
-    ic = {k: [float(row[k]) for row in rows] for k in ["EP", "EQ3", "RIDGE3", "RF3"]}
-    if any(not -1 <= x <= 1 for col in ic.values() for x in col):
-        raise ValueError("Bad IC")
+    paths = list(csv.DictReader(io.StringIO(read(BASE / "portfolios.csv"))))
+    panels = {}
+    for key in ("base", "short", "matched", "stale"):
+        months = [r for r in rows if r["scenario"] == key]
+        if [r["ym"] for r in months] != [
+            f"{y}{m:02}" for y in range(2020, 2023) for m in range(1, 13)
+        ]:
+            raise ValueError("V2 development months expected")
+        ic = {k: [float(r[k]) for r in months] for k in ["EP", "EQ3", "RIDGE3", "RF3"]}
+        if any(not -1 <= x <= 1 for col in ic.values() for x in col):
+            raise ValueError("Bad IC")
+        summary = {}
+        for r in paths:
+            if (
+                r["scenario"] != key
+                or r["score"] not in ic
+                or r["policy"] not in ("standard", "buffer")
+                or r["assumption"] not in ("median", "down30", "up30")
+                or r["bps"] not in ("0", "5", "10", "20", "50")
+            ):
+                continue
+            tag = "_".join(r[k] for k in ("score", "policy", "assumption", "bps"))
+            summary[tag] = [
+                float(r[k]) for k in ("cagr", "monthly_turnover", "max_drawdown")
+            ]
+        if len(summary) != 120:
+            raise ValueError("Incomplete simulation summary")
+        panels[key] = {
+            "ic": ic,
+            "paths": summary,
+            "n": sum(int(r["size"]) for r in months),
+            "valid": sum(int(r["count"]) for r in months),
+        }
     report = (ROOT / "output/presentation/v1/validation.html").read_bytes()
     if (
         hashlib.sha256(report).hexdigest()
@@ -69,7 +96,9 @@ def build():
     ):
         raise ValueError("Review V1 report before publishing a different file")
     data = json.dumps(
-        {"docs": docs, "tasks": tasks, "ic": ic}, ensure_ascii=False
+        {"docs": docs, "tasks": tasks, "panels": panels},
+        ensure_ascii=False,
+        allow_nan=False,
     ).replace("<", "\\u003c")
     template = read(HERE / "template.html")
     assert template.count("__PORTAL_DATA__") == 1

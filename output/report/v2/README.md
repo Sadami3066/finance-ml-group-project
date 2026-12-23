@@ -1,21 +1,48 @@
-# V2 研究报告材料审阅单
+# V2 研究材料 · 等待独立复核
 
-**仅计划**。基准为 3918767。当前交付章节、证据需求和验收顺序，没有 V2 实证值。下列字数是内部写作预算，正式要求是报告不少于 6000 字。所有正文与最终排版只在 report/final 制作。
+**问题**　只凭当时能得到的信息，能否选到后来排序更准、扣费后也更好的方法？
 
-| 顺序 | 章节与建议篇幅 | 复核材料 |
+先看[结果解读](../../../docs/FINDINGS.md)和[怎样比较](../../../docs/V2.md)。再从[三项独立复核](../../../records/reviews/README.md)中任选一项。早期的[报告规划](PLAN.md)只作为归档。当前没有制作论文或 PPT。
+
+## 从哪张表开始
+
+| 想查什么 | 证据 |
+| --- | --- |
+| 当时能看到什么 | [每年训练和选参截止日](runs/dev2eval01/folds.csv)及[每组候选的历史表现](runs/dev2eval01/candidate_ic.csv) |
+| 当时会选谁 | [三次年初决定](runs/dev2eval01/decisions.csv)、[两种规则与固定方法的净值](runs/dev2eval01/choices.csv) |
+| 谁排得准 | [分条件、分年和历史状态汇总](runs/dev2eval01/conditions.csv)及[逐月成绩与样本量](runs/dev2eval01/monthly_ic.csv) |
+| 差异多大 | [配对月差及重抽样区间](runs/dev2eval01/paired.csv)，P1、P2 是排序差，P3、P4 是假设成交下的月净收益差，其他带 net 的行也用收益单位 |
+| 成本与资金 | [540 条模拟路径汇总](runs/dev2eval01/portfolios.csv)、[每只股票的假设预算](runs/dev2eval01/budget.csv) |
+| 10 bp 的逐月明细 | [全历史](runs/dev2eval01/trades_base.csv)、[短历史](runs/dev2eval01/trades_short.csv)、[连续入池](runs/dev2eval01/trades_matched.csv)、[延迟](runs/dev2eval01/trades_stale.csv) |
+| 事后解释 | [分月因子、风格和收益](runs/dev2post01/diagnostics.csv)。partial 是把名次分别对一级行业和对数市值回归后，得分残差与收益残差的相关。仅作补充诊断 |
+
+数值以小数存储。0.01 的收益率代表 1%，0.01 的 Rank IC 是相关系数。RF1 只给森林 EP，RF3 给它三列。fixed_rf 使用对照组当年选出的参数。prior_end 记录信号前最近已到期的历史信号月。by_ic、by_net 只在全历史组计算。folds 中前两年用于积累预测，尚未选择参数。三组不填选择记录的情景不参与两种选择规则的比较。
+
+## 和 V1 相比变了什么
+
+同一共同池，同一候选网格。逐股核对了 2020–2022 年全部 12 组候选预测，绝对误差不超过 1e−12。V1 用整段开发期选一个设置。V2 每年用当时已结束的预测重选，年度森林参数分别为深度 8、叶节点至少 500 条，深度 5、至少 100 条，深度 5、至少 100 条。
+
+| 全历史普通持仓 | V1 | V2 |
 | --- | --- | --- |
-| 1 | 首页、目录 | 原题、组号、成员、组长、日期。最后刷新页码 |
-| 2 | 摘要约 350 字 | 研究问题、数据、算法与主要发现，定稿后最后写 |
-| 3 | 导论与文献约 1100 字 | 文献版本、经济动机、研究现状、与原研究的差异 |
-| 4 | 数据收集与处理约 1400 字 | 来源授权表、输入指纹、时点图、缺失与交叉核对、样本漏斗 |
-| 5 | 方法约 1500 字 | 标签、三因子、同池对照、向前验证、费用账本与不确定性 |
-| 6 | 实证结果和分析讨论约 1900 字 | 按 P1–P4 分开呈现，补充风险、收益和分年，注明未完成或相反结果 |
-| 7 | 主要发现、创新和局限约 800 字 | 限定样本和证据，说明排序与投资价值的差别，承认既有缓冲方法 |
-| 8 | 参考文献与技术附录 | 引用与正文双向核对，参数全表、异常字典和复跑索引 |
-| 9 | 最后一页组员分工 | 按真实记录核实贡献，禁止把互评或计划角色贴入 |
+| EP 月均 Rank IC | 0.0292 | 0.0292 |
+| 森林月均 Rank IC | 0.0195 | 0.0152 |
+| 森林 10 bp 年化，中位数情景 | 18.01% | 16.31% |
 
-## 每张表图的审阅字段
+结果对选参方式敏感。不能把差值直接当成过拟合的精确大小，也不能把已看过的月份算成新盲测。
 
-表图编号、研究问题、数据来源、样本期与单位、股票池、标签、费率、运行号、代码提交、源文件及筛选条件、复算数值、限制、实际制作人与独立复核人。没有输入和运行证据的数字不进入正文。版本新增材料使用新的运行号，与 V1 E01–E09 逐项列差异。
+## 如何重算
 
-正文使用宋体小四，1.25 倍行距。图注和脚注说明数据、假设、样本量和计量单位。打印前检查表格跨页、数学符号、图例和分工末页位置。提交包须同时通过 [要求对照](../../../docs/REQUIREMENTS.md) 与 [附件检查](../../README.md)。
+用仓库根目录的 Python 3.12 环境。仅检查汇总表执行 `.venv/bin/python tools/check_dev2.py`。完整重跑需要有权取得同版输入，先按仓库 [README](../../../README.md) 准备基线。本轮读取 `runs/baseline/features.parquet` 和 `runs/baseline/candidates.parquet`，首次在新环境构建时以 baseline 为运行名。已有该目录时先校验，禁止覆盖。若输入指纹和 [登记配置](../../../configs/dev2.yaml) 不同，先定位版本差异。
+
+以下是新运行号的示例，每次更换编号。运行产物保留在本地。拷贝进入版本目录前只选可公开的汇总表。
+
+```bash
+py=.venv/bin/python
+"$py" tools/record.py --id verify02 --purpose 核验基线 --input runs/baseline/evaluation/checksums.json -- "$py" -m Code.verify baseline
+"$py" tools/record.py --id fit02 --purpose 逐年选择参数 --input Code --input configs --input requirements.txt --input runs/baseline/features.parquet --input runs/baseline/candidates.parquet --output runs/dev2fit02 -- "$py" -m Code.dev2_fit dev2fit02 --workers 14
+"$py" tools/record.py --id eval02 --purpose 判断排序和净收益 --input Code --input configs --input runs/dev2fit02 --input runs/baseline/features.parquet --output runs/dev2eval02 -- "$py" -m Code.dev2_eval dev2fit02 dev2eval02
+"$py" tools/record.py --id check02 --purpose 复算汇总 --input tools/check_dev2.py --input runs/dev2eval02/aggregate -- "$py" tools/check_dev2.py runs/dev2eval02/aggregate
+"$py" tools/record.py --id post02 --purpose 事后核对 --input Code --input runs/baseline/features.parquet --input runs/dev2fit02 --input runs/dev2eval02/aggregate --output runs/dev2post02 -- "$py" -m Code.dev2_explain runs/dev2fit02 runs/dev2eval02 runs/dev2post02
+```
+
+本次记录见[过程日志](../../../records/operations/dev2.md)。开发区不支持完整受限交易结论，历史公告修订及 125 个缺失标签未解决，正式检验保持关闭。

@@ -103,16 +103,16 @@ def estimate(p, scenario, out, workers):
     audit = []
     for year, (tr, va, w) in folds.items():
         audit.append(
-            dict(
-                year=year,
-                fit=va.t_signal.min(),
-                train_months=tr.ym.nunique(),
-                rows=len(tr),
-                first=tr.ym.min(),
-                last=tr.ym.max(),
-                last_exit=tr.t_exit.max(),
-                draws=int(RF["max_samples"] * len(tr)),
-            )
+            {
+                "year": year,
+                "fit": va.t_signal.min(),
+                "train_months": tr.ym.nunique(),
+                "rows": len(tr),
+                "first": tr.ym.min(),
+                "last": tr.ym.max(),
+                "last_exit": tr.t_exit.max(),
+                "draws": int(RF["max_samples"] * len(tr)),
+            }
         )
         for k, a in RIDGES.items():
             m = Ridge(alpha=a).fit(tr[X], tr[Y], sample_weight=w)

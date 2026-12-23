@@ -1,29 +1,24 @@
-# 多因子选股、模型比较与交易成本研究
+# 多因子选股的预测能力与投资价值——模型比较、交易成本与换手控制的样本外研究
 
-研究题目：**多因子选股的预测能力与投资价值——模型比较、交易成本与换手控制的样本外研究**。
+**手里的数据、时间和交易费用有限，怎么在看见收益之前选一种方法？** 我们在同一批沪深股票上比较单 EP、等权合成、线性模型和随机森林。先检查预测排名，再模拟真正持有排名靠前的股票会怎样。
 
-[**打开研究工作台**](https://sadami3066.github.io/finance-ml-group-project/) · [任务看板](https://sadami3066.github.io/finance-ml-group-project/#tasks) · [协作规范](CONTRIBUTING.md) · [V2 方法改进计划](docs/V2.md)
+[打开研究工作台](https://sadami3066.github.io/finance-ml-group-project/) · [当前结果](docs/FINDINGS.md) · [领任务](https://sadami3066.github.io/finance-ml-group-project/#tasks) · [复核模板](records/reviews/README.md)
 
-协作页公开，仓库与组内 Issue 保持私有。正式题目沿用原文，V2 仅登记方法候选，尚未启动。看板通过修改 `portal/tasks.json` 并合并 PR 更新，个人核读状态仅保存在浏览器。
+## 第一次来，从这里开始
 
-**2026-12-23 已完成第一版历史验证。** [离线交互报告](output/presentation/v1/validation.html)可用浏览器打开，切换模型、交易费率与缺失收益假设。[研究解读与分工](docs/PILOT.md)说明主要发现、证据边界和组员交接。
+1. **想知道研究在做什么**，读[总纲](RESEARCH_PLAN.md)和[实验方法](docs/V2.md)。不熟悉指标可以先看[概念手册](portal/guide.md)。
+2. **想参与研究**，从 D04 样本、M04 选模型、P03 费用中任选一项，先查[公开 Issue](https://github.com/Sadami3066/finance-ml-group-project/issues)。[协作规范](CONTRIBUTING.md)说明认领、复核与归档。按任务推进，没有按天排期。
+3. **想检查结果**，打开 [V2 表格和运行说明](output/report/v2/README.md)。无需原始股票数据也能执行 `.venv/bin/python tools/check_dev2.py`。做研究操作时用[记录工具](records/README.md)留档。
 
-- 验证期为 2020–2022 年 36 个信号月。测试期 2023–2025 年未参与本组拟合、选参和绩效计算。
-- 老师提供沪深北课堂面板，本组取沪深记录，补充东方财富年度加权 ROE，使用连续复权开盘收益构造动量。最早有效信号月为 2016 年 1 月。
-- 目前只做探索性比较。财务修订、退市结算和受限成交尚待核查。下列 v0.1 计划描述正式研究目标，开发实现中的差异见 [PILOT](docs/PILOT.md)。没有解锁正式测试，配置里的 run_enabled 仍为 false。
+## 可以说到哪一步
 
-## 交付与复核入口
+只用了开发期数据，评价 2020–2022 年 36 个信号月。课堂面板中的 EP 已经做过行业和市值调整。年报历史版本与部分退出待核。交易结果是假设都能买卖的模拟。2023–2025 年信号继续封存。
 
-先读[研究总纲与展示倒排](RESEARCH_PLAN.md)、[小组要求逐项核对](docs/REQUIREMENTS.md)、[独立数据路线](docs/DATA_SOURCES.md)和[复现记录说明](records/README.md)。课堂报告按一周后暂排，正式时间以通知为准。
+- [V1 研究解读](docs/PILOT.md)和[离线交互报告](output/presentation/v1/validation.html)保留历史口径。V2 每次都用以前的成绩选参数。不要把两个版本的数值混用。
+- [版本目录](output/README.md)保留报告和展示两条线。当前只做研究。查阅[小组作业要求](docs/REQUIREMENTS.md)和[数据来源与核对](docs/DATA_SOURCES.md)。
+- [V2 早期提案](docs/archive/V2-proposal.md)存放未实施的候选方法。正式实验配置仍关闭。
 
-| 用途 | V1 | V2 | 最终制作 |
-| --- | --- | --- | --- |
-| 课堂展示 | [时间分配与问答](output/presentation/v1/README.md) | [图表审阅](output/presentation/v2/README.md) | output/presentation/final |
-| 研究报告 | [证据与索引](output/report/v1/README.md) | [章节与验收](output/report/v2/README.md) | output/report/final |
-
-[交付目录与组装清单](output/README.md)说明报告与附件的提交方式。V1 原 results 文件已按用途迁入两条线，保持原始哈希。原始资料、逐股数据、运行目录、终稿和提交包只在受控环境留存。组内任务注意保留真实 AI 会话和人工判断，互评只交助教。
-
-## 本地复现
+## 本地复现 V1 输入
 
 以下列出底层命令。实际每步使用 [记录工具](records/README.md) 包装执行，记录唯一操作编号、目的、输入、输出和复核。工程目录可用 `python tools/check_delivery.py` 离线检查。
 
