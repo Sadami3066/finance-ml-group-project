@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
 HERE = ROOT / "portal"
 BASE = ROOT / "output/report/v2/runs/dev2main01"
+PUBLIC_SITE = "https://sadami3066.github.io/finance-ml-group-project/"
 
 
 def read(path):
@@ -33,6 +34,7 @@ def build():
     tasks = check()
     docs = {}
     for name, path in {
+        "overview": ROOT / "README.md",
         "guide": HERE / "guide.md",
         "roadmap": ROOT / "RESEARCH_PLAN.md",
         "plan": ROOT / "docs/V2.md",
@@ -42,6 +44,16 @@ def build():
         "pilot": ROOT / "docs/PILOT.md",
     }.items():
         raw = read(path)
+        if name == "overview":
+            # Publish only the shared introduction, never the setup instructions.
+            start, end = "<!-- overview:start -->", "<!-- overview:end -->"
+            if (
+                raw.count(start) != 1
+                or raw.count(end) != 1
+                or raw.index(start) >= raw.index(end)
+            ):
+                raise ValueError("Expected one bounded README overview")
+            raw = "# 研究回顾与下一步\n\n" + raw.split(start)[1].split(end)[0].strip()
         if name in ("roadmap", "baseline"):
             # Private relative links are only navigation hints for members.
             raw = re.sub(r"\[([^\]]+)\]\((?!https://)[^)]+\)", r"\1", raw)
@@ -50,6 +62,8 @@ def build():
         docs[name] = markdown.markdown(
             raw, extensions=["tables", "fenced_code", "sane_lists"]
         )
+    # Keep README links usable from the downloaded dashboard as well.
+    docs["overview"] = docs["overview"].replace(f'href="{PUBLIC_SITE}#', 'href="#')
     months = list(csv.DictReader(io.StringIO(read(BASE / "monthly_ic.csv"))))
     paths = list(csv.DictReader(io.StringIO(read(BASE / "portfolios.csv"))))
     if [r["ym"] for r in months] != [

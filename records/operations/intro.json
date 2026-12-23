@@ -1,0 +1,132 @@
+[
+  {
+    "id": "intro-pre",
+    "purpose": "核对改版前交付与 V1 快照",
+    "started": "2026-12-23T20:27:28+08:00",
+    "finished": "2026-12-23T20:27:28+08:00",
+    "commit": "19fd86b0ee71cabd10b5907165406226c821709c",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "370fe227270636bf0444c1ba8e423646677b3bcb817363e71fd52912419ab5b4",
+    "dirty": false,
+    "input_hashes": [
+      "e5256794eff5ec0bbec7e6a54970e24358ad142bc3e0814d0e41d6ab779feb00"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "intro-check",
+    "purpose": "核对研究任务和可认领条件",
+    "started": "2026-12-23T20:28:52+08:00",
+    "finished": "2026-12-23T20:28:52+08:00",
+    "commit": "19fd86b0ee71cabd10b5907165406226c821709c",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "298c469f7a43e2f2acb0a7d771a29d469be78e1d554453d761f63b28f3e7fd9b",
+    "dirty": true,
+    "input_hashes": [
+      "3b0214e9b4a03be0c38c1d630ec71a14208023aaee3b0b7dbaa82a767ddaaa4e"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "intro-base",
+    "purpose": "核对基线汇总与复核表",
+    "started": "2026-12-23T20:28:52+08:00",
+    "finished": "2026-12-23T20:28:53+08:00",
+    "commit": "19fd86b0ee71cabd10b5907165406226c821709c",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "a0ff5efe37d42b7ec99c661235fc4a61b884ded0ee8ab0f87ff705fbafea9878",
+    "dirty": true,
+    "input_hashes": [
+      "2d679c831493a6a2503e371e1493658e8941cd69c428ac5a449f363d7a400592"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "intro-build",
+    "purpose": "从 README 的研究回顾构建工作台",
+    "started": "2026-12-23T20:28:53+08:00",
+    "finished": "2026-12-23T20:28:53+08:00",
+    "commit": "19fd86b0ee71cabd10b5907165406226c821709c",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty": true,
+    "input_hashes": [
+      "2299e4ebda8f6bb1d38434810b50c306e80b2e828c5ac1cb441062a92fdb620a",
+      "3b9b24a841d20f945ea253af76e77b27180660d5c8665108d0e27bc5e550a971",
+      "5106b95b01f4362f2b7f7d13acc58dedb5a80779b6c92d2c2994427139cf9109",
+      "d4941e35c59f07ece7085a2aca4f9cd43b4a52df3530366a05735054ac492c37",
+      "ea81b390255dd9572d6a38747aca62e6dd37548482798e52b832349168f92d14"
+    ],
+    "output_hashes": [
+      "7e81fdddb0c07acea179000801c14bb1410c1ba047ca7947393b5cdbe6ed1995",
+      "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
+    ]
+  },
+  {
+    "id": "intro-ui",
+    "purpose": "验证回顾目录、结果、任务跳转、图表与手机布局",
+    "started": "2026-12-23T20:28:53+08:00",
+    "finished": "2026-12-23T20:28:57+08:00",
+    "commit": "19fd86b0ee71cabd10b5907165406226c821709c",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "6e466d13ec8781ce8b10875b046969332fa847c6ed4a5a51d0c1c27bd8479d9d",
+    "dirty": true,
+    "input_hashes": [
+      "7e81fdddb0c07acea179000801c14bb1410c1ba047ca7947393b5cdbe6ed1995",
+      "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "intro-csv",
+    "purpose": "逐格对照六行排名和组合指标",
+    "started": "2026-12-23T20:29:15+08:00",
+    "finished": "2026-12-23T20:29:15+08:00",
+    "commit": "19fd86b0ee71cabd10b5907165406226c821709c",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "46eb3dfc8e38499555c9e1d14b285cc157deb6b635d75bc1a763d2d9322b5641",
+    "dirty": true,
+    "input_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "ea81b390255dd9572d6a38747aca62e6dd37548482798e52b832349168f92d14",
+      "f3a34959cbf540fbf9f60dc8ff46aa6c85f1cd16a83e836bcffb913c452a5a2d"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "intro-post",
+    "purpose": "复核 README 相对链接、双线交付与 V1 快照",
+    "started": "2026-12-23T20:29:15+08:00",
+    "finished": "2026-12-23T20:29:15+08:00",
+    "commit": "19fd86b0ee71cabd10b5907165406226c821709c",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "370fe227270636bf0444c1ba8e423646677b3bcb817363e71fd52912419ab5b4",
+    "dirty": true,
+    "input_hashes": [
+      "e5256794eff5ec0bbec7e6a54970e24358ad142bc3e0814d0e41d6ab779feb00",
+      "ea81b390255dd9572d6a38747aca62e6dd37548482798e52b832349168f92d14"
+    ],
+    "output_hashes": []
+  }
+]

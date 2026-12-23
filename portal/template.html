@@ -570,6 +570,7 @@
         $ = (id) => document.getElementById(id);
       const pages = {
         home: "研究总览",
+        overview: "研究回顾",
         tasks: "任务看板",
         plan: "V2 完整计划",
         findings: "基线结果解读",
@@ -599,15 +600,15 @@
           ([k, v], i) =>
             (i === 0
               ? '<div class="label">项目空间</div>'
-              : i === 5
+              : i === 6
                 ? '<div class="label">研究文库</div>'
                 : "") +
             '<a id="nav' +
             k +
             '" href="#' +
             k +
-            '"><b>0' +
-            (i + 1) +
+            '"><b>' +
+            String(i + 1).padStart(2, "0") +
             "</b>" +
             v +
             "</a>",
@@ -635,8 +636,8 @@
             "多因子选股的预测能力与投资价值",
             "模型比较、交易成本与换手控制的样本外研究",
           ) +
-          '<div class="box program"><div class="row"><h2>V2 研究进度</h2><a href="#plan">八组实验与验收 →</a></div>' +
-          "<p>目前有三因子向前验证和理想成交结果。新因子、提升树和交易优化仍待实施。</p>" +
+          '<div class="box program"><div class="row"><h2>增加因子、换用机器学习，能选出更好的股票吗？</h2><a class="btn" href="#overview">读研究回顾与下一步 →</a></div>' +
+          "<p>我们每月给股票排名，只买前 20%。在 2020–2022 年的开发模拟中，随机森林比三因子 Ridge 排得更准，扣费收益也更高，但两项都落后于单 EP。接下来要查清高分持仓、换手和风险各自的影响。</p>" +
           '<nav id="tiers">' +
           ["基础", "深化", "储备"]
             .map(
@@ -650,11 +651,11 @@
                 " ↗</a>",
             )
             .join("") +
-          "</nav></div>" +
+          '<a href="#plan">V2 八组实验与验收 →</a></nav></div>' +
           '<div class="row"><h2>选股排得更准，扣费后能多赚多少？</h2><a href="#findings">读基线解读 →</a></div>' +
           '<p class="muted" id="scope" style="margin:10px 0 16px"></p>' +
           '<div class="stats" id="stats"></div>' +
-          '<div class="pair"><div class="box"><div class="row"><h2>月度 Rank IC</h2><a href="#plan">怎么看排名 →</a></div><nav><label>排序对照　<select id="model" aria-label="排序对照"><option value="P1">P1 · 增加因子</option><option value="P2" selected>P2 · 更换模型</option><option value="benchmark">参照 · 单 EP 与等权合成</option>' +
+          '<div class="pair"><div class="box"><div class="row"><h2>月度 Rank IC</h2><a href="#guide">怎么看排名 →</a></div><nav><label>排序对照　<select id="model" aria-label="排序对照"><option value="P1">P1 · 增加因子</option><option value="P2" selected>P2 · 更换模型</option><option value="benchmark">参照 · 单 EP 与等权合成</option>' +
           '</select></label></nav><div id="legend"></div><svg id="graph" viewBox="0 0 600 254" role="img" aria-label="每月 Rank IC 曲线"></svg><input type="range" id="readout" min="0" max="35" value="35" aria-label="查看信号月"><output id="chartInfo"></output><small id="verdict"></small></div>' +
           '<div class="box"><div class="row"><h2>可直接认领</h2><a href="#tasks">全部任务 →</a></div>' +
           open
