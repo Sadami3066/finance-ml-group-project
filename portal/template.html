@@ -565,6 +565,8 @@
       };
       const models = {
         EP: "单 EP",
+        RIDGE1: "Ridge 单 EP",
+        POOL_EW: "全池等权",
         RF3: "随机森林",
         RIDGE3: "Ridge 三因子",
         EQ3: "三因子等权",
@@ -607,7 +609,9 @@
         );
       }
       function home() {
-        const open = tasks.filter((t) => t[2] === "计划" && t[4].includes("可直接认领")),
+        const open = tasks.filter(
+            (t) => t[2] === "计划" && t[4].includes("可直接认领"),
+          ),
           done = tasks.filter((t) => t[2] === "已完成").length;
         view.innerHTML =
           heading(
@@ -615,14 +619,11 @@
             "多因子选股的预测能力与投资价值",
             "模型比较、交易成本与换手控制的样本外研究",
           ) +
-          '<div class="row"><h2>手里的数据变了，选股结果会变吗？</h2><a href="#findings">读实验结论 →</a></div>' +
-          '<nav><label>数据条件　<select id="scenario"><option value="base">全历史</option><option value="short">近 24 个训练月</option><option value="matched">连续入池 · 本月数据</option><option value="stale">连续入池 · 上月数据</option></select></label><small id="condition"></small></nav>' +
+          '<div class="row"><h2>选股排得更准，扣费后能多赚多少？</h2><a href="#findings">读实验结论 →</a></div>' +
+          '<p class="muted" id="scope" style="margin:10px 0 16px"></p>' +
           '<div class="stats" id="stats"></div>' +
-          '<div class="pair"><div class="box"><div class="row"><h2>月度 Rank IC</h2><a href="#plan">怎么看排名 →</a></div><nav><span class="icon">● 单 EP</span>　对照 <select id="model" aria-label="比较模型" class="gold">' +
-          ["RF3", "RIDGE3", "EQ3"]
-            .map((m) => '<option value="' + m + '">' + models[m] + "</option>")
-            .join("") +
-          '</select></nav><svg id="graph" viewBox="0 0 600 254" role="img" aria-label="每月 Rank IC 曲线"></svg><input type="range" id="readout" min="0" max="35" value="35" aria-label="查看信号月"><output id="chartInfo"></output><small id="verdict"></small></div>' +
+          '<div class="pair"><div class="box"><div class="row"><h2>月度 Rank IC</h2><a href="#plan">怎么看排名 →</a></div><nav><label>排序对照　<select id="model" aria-label="排序对照"><option value="P1">P1 · 增加因子</option><option value="P2" selected>P2 · 更换模型</option><option value="benchmark">参照 · 单 EP 与等权合成</option>' +
+          '</select></label></nav><div id="legend"></div><svg id="graph" viewBox="0 0 600 254" role="img" aria-label="每月 Rank IC 曲线"></svg><input type="range" id="readout" min="0" max="35" value="35" aria-label="查看信号月"><output id="chartInfo"></output><small id="verdict"></small></div>' +
           '<div class="box"><div class="row"><h2>可直接认领</h2><a href="#tasks">全部任务 →</a></div>' +
           open
             .map(
@@ -647,11 +648,11 @@
           " / " +
           tasks.length +
           " 项登记任务</small></div></div>" +
-          '<div class="box" style="margin-top:18px"><div class="row"><h2>扣费后还能留下多少？</h2><small>理想成交 · 与上方数据条件联动</small></div>' +
+          '<div class="box" style="margin-top:18px"><div class="row"><h2>扣费后还能留下多少？</h2><small>理想成交 · 调整下表的费用与缺失假设</small></div>' +
           '<nav><label>每侧费用　<select id="fee"><option>0</option><option>5</option><option selected>10</option><option>20</option><option>50</option></select> bp</label>' +
           '<label>缺失收益　<select id="shock"><option value="median">当月中位数</option><option value="down30">−30%</option><option value="up30">+30%</option></select></label></nav>' +
-          '<div class="scroll"><table><thead><tr><th>选股与持仓</th><th>年化复合收益</th><th>月均双边换手</th><th>最大回撤</th></tr></thead><tbody id="perf"></tbody></table></div><p id="effect" style="margin-top:14px"></p><small>普通买前 20%，缓冲允许原持仓留到前 30%。首期计费，期末按市值。来源为 dev2eval01。</small></div>' +
-          '<div class="note"><strong>正式测试尚未启动。</strong> 2023–2025 年信号留作后续检验。交易模拟采用理想成交假设，全历史组有 125 条持有期收益待查。</div>' +
+          '<div class="scroll"><table><thead><tr><th>选股与持仓</th><th>年化复合收益</th><th>月均双边换手</th><th>最大回撤</th></tr></thead><tbody id="perf"></tbody></table></div><p id="effect" style="margin-top:14px"></p><small>普通买前 20%，缓冲允许原持仓留到前 30%。首期计费，期末按市值。来源为 dev2main01。</small></div>' +
+          '<div class="note"><strong>正式测试尚未启动。</strong> 2023–2025 年信号留作后续检验。交易模拟采用理想成交假设，共同池有 125 条持有期收益待查。</div>' +
           '<h2 class="section">研究文库</h2><div class="grid">' +
           [
             ["roadmap", "研究动机、任务依赖和复核方法"],
@@ -672,35 +673,44 @@
             )
             .join("") +
           "</div>";
-        const current = () => data.panels[$("scenario").value];
+        const { ic, n, valid, paths, differences } = data.panel;
+        $("scope").textContent =
+          "36 个信号月 · " +
+          n.toLocaleString() +
+          " 个股票月 · " +
+          valid.toLocaleString() +
+          " 条可评价。下列数值为月均配对差，P3、P4 按每侧 10 bp 和缺失收益中位数计算。";
+        const signed = (v, digits = 4) =>
+          (v > 0 ? "+" : "") + v.toFixed(digits);
+        $("stats").innerHTML = [
+          [
+            "P1 · 信息增量",
+            signed(differences[0]),
+            "三因子减单因子 Ridge · IC",
+          ],
+          ["P2 · 模型增量", signed(differences[1]), "森林减三因子 Ridge · IC"],
+          [
+            "P3 · 净收益差",
+            signed(differences[2] * 100, 3),
+            "森林减 Ridge · 百分点",
+          ],
+          [
+            "P4 · 缓冲净收益差",
+            signed(differences[3] * 100, 3),
+            "森林缓冲减普通 · 百分点",
+          ],
+        ]
+          .map(
+            ([k, v, note]) =>
+              `<div class="box"><small>${k}</small><strong>${v}</strong><small>${note}</small></div>`,
+          )
+          .join("");
         function refresh() {
-          const { ic, n, valid, paths } = current();
-          $("condition").textContent = {
-            base: "每年用当时已结算的历史成绩选参数。",
-            short: "只缩短拟合窗口。选参仍可使用过去积累的成绩。",
-            matched: "只保留上月也入池的股票，用本月指标。",
-            stale: "与连续入池本月组比较。股票相同，三列指标都晚一个月。",
-          }[$("scenario").value];
-          $("stats").innerHTML = [
-            ["信号月", "36", "按年选参 · 按月打分"],
-            [
-              "股票月",
-              n.toLocaleString(),
-              valid.toLocaleString() + " 条可评价",
-            ],
-            ["单 EP", fmt(mean(ic.EP)), "月均 Rank IC"],
-            ["随机森林", fmt(mean(ic.RF3)), "月均 Rank IC"],
-          ]
-            .map(
-              ([k, v, note]) =>
-                `<div class="box"><small>${k}</small><strong>${v}</strong><small>${note}</small></div>`,
-            )
-            .join("");
           const get = (score, policy = "standard") =>
             paths[[score, policy, $("shock").value, $("fee").value].join("_")];
-          $("perf").innerHTML = ["EP", "EQ3", "RIDGE3", "RF3"]
+          $("perf").innerHTML = ["EP", "EQ3", "RIDGE3", "RF3", "POOL_EW"]
             .flatMap((score) =>
-              ["standard", "buffer"].map(
+              (score === "POOL_EW" ? ["standard"] : ["standard", "buffer"]).map(
                 (policy) =>
                   `<tr><td>${models[score]} · ${policy === "standard" ? "普通" : "缓冲"}</td>${get(
                     score,
@@ -718,18 +728,28 @@
                 Math.abs(d * 100).toFixed(2) +
                 " 个百分点";
           $("effect").textContent =
-            "普通持仓下，随机森林年化收益比 EP " +
-            delta(get("RF3")[0] - get("EP")[0]) +
+            "普通持仓下，随机森林年化收益比三因子 Ridge " +
+            delta(get("RF3")[0] - get("RIDGE3")[0]) +
             "。森林用缓冲后，年化收益比普通持仓" +
             delta(get("RF3", "buffer")[0] - get("RF3")[0]) +
             "。";
           plot();
         }
-        for (const id of ["scenario", "fee", "shock"]) $(id).onchange = refresh;
+        for (const id of ["fee", "shock"]) $(id).onchange = refresh;
         function plot() {
-          const key = $("model").value,
-            a = current().ic.EP,
-            b = current().ic[key],
+          const [base, key] = {
+            P1: ["RIDGE1", "RIDGE3"],
+            P2: ["RIDGE3", "RF3"],
+            benchmark: ["EP", "EQ3"],
+          }[$("model").value];
+          $("legend").innerHTML =
+            '<span class="icon">● ' +
+            models[base] +
+            '</span>　<span class="gold">● ' +
+            models[key] +
+            "</span>";
+          const a = ic[base],
+            b = ic[key],
             i = +$("readout").value,
             x = (j) => 52 + j * 15.1,
             y = (v) => 119 - v * 300;
@@ -780,7 +800,9 @@
             Math.floor(i / 12) +
             " 年 " +
             ((i % 12) + 1) +
-            " 月　EP " +
+            " 月　" +
+            models[base] +
+            " " +
             fmt(a[i]) +
             "　" +
             models[key] +
@@ -791,7 +813,9 @@
             models[key] +
             " 有 " +
             b.filter((n, j) => n > a[j]).length +
-            " 个月高于单 EP。拖动滑块查看各月。";
+            " 个月高于" +
+            models[base] +
+            "。拖动滑块查看各月。";
         }
         $("model").onchange = plot;
         $("readout").oninput = plot;

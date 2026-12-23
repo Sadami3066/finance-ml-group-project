@@ -1,13 +1,13 @@
 # 多因子选股的预测能力与投资价值——模型比较、交易成本与换手控制的样本外研究
 
-**手里的数据、时间和交易费用有限，怎么在看见收益之前选一种方法？** 我们在同一批沪深股票上比较单 EP、等权合成、线性模型和随机森林。先检查预测排名，再模拟真正持有排名靠前的股票会怎样。
+**增加因子和使用机器学习，能否提高选股预测能力？这种改善能否在扣除交易成本后保留下来？** 我们在同一批沪深股票上比较打分方法，再检验换手控制对净收益的影响。
 
 [打开研究工作台](https://sadami3066.github.io/finance-ml-group-project/) · [当前结果](docs/FINDINGS.md) · [领任务](https://sadami3066.github.io/finance-ml-group-project/#tasks) · [复核模板](records/reviews/README.md)
 
 ## 第一次来，从这里开始
 
 1. **想知道研究在做什么**，读[总纲](RESEARCH_PLAN.md)和[实验方法](docs/V2.md)。不熟悉指标可以先看[概念手册](portal/guide.md)。
-2. **想参与研究**，从 D04 样本、M04 选模型、P03 费用中任选一项，先查[公开 Issue](https://github.com/Sadami3066/finance-ml-group-project/issues)。[协作规范](CONTRIBUTING.md)说明认领、复核与归档。按任务推进，没有按天排期。
+2. **想参与研究**，从 D05 共同池、M05 排序、P03 组合中任选一项，先查[公开 Issue](https://github.com/Sadami3066/finance-ml-group-project/issues)。[协作规范](CONTRIBUTING.md)说明认领、复核与归档。按任务推进，没有按天排期。
 3. **想检查结果**，打开 [V2 表格和运行说明](output/report/v2/README.md)。无需原始股票数据也能执行 `.venv/bin/python tools/check_dev2.py`。做研究操作时用[记录工具](records/README.md)留档。
 
 ## 可以说到哪一步

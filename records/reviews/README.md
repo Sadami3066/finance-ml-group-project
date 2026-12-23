@@ -2,13 +2,13 @@
 
 [看板](https://sadami3066.github.io/finance-ml-group-project/#tasks) → 查同编号 Issue → 无人负责时留言认领，尚无 Issue 就新建。认领文字可写“我领 P03，重算费用和年化，交两条净值对照，请另一位同学复核”。以公开 Issue 首个有效认领为准。
 
-只需 [汇总数据](../../output/report/v2/runs/dev2eval01)。用电子表格或独立脚本均可。已知答案不能取代计算过程。
+只需 [汇总数据](../../output/report/v2/runs/dev2main01)。用电子表格或独立脚本均可。已知答案不能取代计算过程。
 
 | 任务 | 怎么开始 | 交付和验收 |
 | --- | --- | --- |
-| D04 | monthly_ic 按 ym 对齐四组。size 为当月入选行数，count 为能算收益的行数 | 逐月列入池损失和标签缺失。核对连续池与延迟池每月数量一致。说明相同数量为何还不能证明股票身份相同 |
-| M04 | 按 folds 的 inner_last 限制 candidate_ic。按月等权算各候选平均值，再按登记规则选。核对 decisions | 三行年度选择表，写清最晚标签、历史成绩与下一年实际结果。另算误用上年 12 月会不会改变选择，只作错误示例 |
-| P03 | trades_base 筛 RF3，按 policy 分组。复算 cost 为 turnover 乘 0.001。连乘 36 个 1 加 ret 后开三次方再减 1 | 对照 portfolios 的 10 bp 中位数情景，再核对费用与缺失假设是否能让结论反转。说明缓冲少付多少、放弃多少毛收益 |
+| D05 | 按 ym 对齐 monthly_ic 和 trades_base。size 是当月入池数，count 在前表为可评价数，在后表为持仓数 | 复算每月缺口与总数，核对全池持仓和前 20% 向上取整的持仓数。检查缺失是否改变资格 |
+| M05 | 用 monthly_ic 逐月算 RIDGE3 减 RIDGE1、RF3 减 RIDGE3 | 交逐月和分年表，按月等权复算平均差、胜出月数，并与 paired 的 P1、P2 核对 |
+| P03 | 用 trades_base 的 ret 逐月算森林普通减 Ridge 普通、森林缓冲减森林普通，核对 paired 的 P3、P4 | 复算费用为双边换手乘 0.001，报告换手变化和净收益差。用 portfolios 比较费率和缺失情景，区分毛收益变化与费用节省 |
 
 复制下表到 `任务号/README.md`，附自己的计算表或脚本。Issue、PR 和仓库公开，认领使用 GitHub 账号。独立复核只写技术结论，不上传个人信息、私聊或互评。
 

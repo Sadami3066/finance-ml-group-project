@@ -1,22 +1,19 @@
 # V2 研究材料 · 等待独立复核
 
-**问题**　只凭当时能得到的信息，能否选到后来排序更准、扣费后也更好的方法？
+**问题**　增加因子与改变模型能否改善选股排序？按同一规则买入后，扣费和控制换手对投资表现有何影响？
 
-先看[结果解读](../../../docs/FINDINGS.md)和[怎样比较](../../../docs/V2.md)。再从[三项独立复核](../../../records/reviews/README.md)中任选一项。早期的[报告规划](PLAN.md)只作为归档。当前没有制作论文或 PPT。
+查看[结果解读](../../../docs/FINDINGS.md)、[比较方法](../../../docs/V2.md)和[独立复核任务](../../../records/reviews/README.md)。[报告结构](PLAN.md)留待定稿阶段。
 
-## 从哪张表开始
+## 主线证据
 
-| 想查什么 | 证据 |
+dev2main01 复用 dev2fit01 的共同池预测。六张表已逐项核对，保留原运行中的相同数值。组合收益和换手均以小数存储，0.01 表示 1%。Rank IC 是名次相关系数，没有收益单位。
+
+| 问题 | 证据 |
 | --- | --- |
-| 当时能看到什么 | [每年训练和选参截止日](runs/dev2eval01/folds.csv)及[每组候选的历史表现](runs/dev2eval01/candidate_ic.csv) |
-| 当时会选谁 | [三次年初决定](runs/dev2eval01/decisions.csv)、[两种规则与固定方法的净值](runs/dev2eval01/choices.csv) |
-| 谁排得准 | [分条件、分年和历史状态汇总](runs/dev2eval01/conditions.csv)及[逐月成绩与样本量](runs/dev2eval01/monthly_ic.csv) |
-| 差异多大 | [配对月差及重抽样区间](runs/dev2eval01/paired.csv)，P1、P2 是排序差，P3、P4 是假设成交下的月净收益差，其他带 net 的行也用收益单位 |
-| 成本与资金 | [540 条模拟路径汇总](runs/dev2eval01/portfolios.csv)、[每只股票的假设预算](runs/dev2eval01/budget.csv) |
-| 10 bp 的逐月明细 | [全历史](runs/dev2eval01/trades_base.csv)、[短历史](runs/dev2eval01/trades_short.csv)、[连续入池](runs/dev2eval01/trades_matched.csv)、[延迟](runs/dev2eval01/trades_stale.csv) |
-| 事后解释 | [分月因子、风格和收益](runs/dev2post01/diagnostics.csv)。partial 是把名次分别对一级行业和对数市值回归后，得分残差与收益残差的相关。仅作补充诊断 |
-
-数值以小数存储。0.01 的收益率代表 1%，0.01 的 Rank IC 是相关系数。RF1 只给森林 EP，RF3 给它三列。fixed_rf 使用对照组当年选出的参数。prior_end 记录信号前最近已到期的历史信号月。by_ic、by_net 只在全历史组计算。folds 中前两年用于积累预测，尚未选择参数。三组不填选择记录的情景不参与两种选择规则的比较。
+| 各模型怎样防止用到未来收益 | [拟合日期](runs/dev2main01/folds.csv)和[各组参数的逐月成绩](runs/dev2main01/candidate_ic.csv) |
+| P1、P2 的排序差 | [逐月 Rank IC、股票数量和有效收益数](runs/dev2main01/monthly_ic.csv) |
+| P3、P4 的净收益差与换手 | [10 bp 逐月交易](runs/dev2main01/trades_base.csv)及[五档费用与三种缺失情景](runs/dev2main01/portfolios.csv) |
+| 四项比较的均值、胜出月份、重抽样区间 | [P1–P4 配对结果](runs/dev2main01/paired.csv) |
 
 ## 和 V1 相比变了什么
 
@@ -42,7 +39,6 @@ py=.venv/bin/python
 "$py" tools/record.py --id fit02 --purpose 逐年选择参数 --input Code --input configs --input requirements.txt --input runs/baseline/features.parquet --input runs/baseline/candidates.parquet --output runs/dev2fit02 -- "$py" -m Code.dev2_fit dev2fit02 --workers 14
 "$py" tools/record.py --id eval02 --purpose 判断排序和净收益 --input Code --input configs --input runs/dev2fit02 --input runs/baseline/features.parquet --output runs/dev2eval02 -- "$py" -m Code.dev2_eval dev2fit02 dev2eval02
 "$py" tools/record.py --id check02 --purpose 复算汇总 --input tools/check_dev2.py --input runs/dev2eval02/aggregate -- "$py" tools/check_dev2.py runs/dev2eval02/aggregate
-"$py" tools/record.py --id post02 --purpose 事后核对 --input Code --input runs/baseline/features.parquet --input runs/dev2fit02 --input runs/dev2eval02/aggregate --output runs/dev2post02 -- "$py" -m Code.dev2_explain runs/dev2fit02 runs/dev2eval02 runs/dev2post02
 ```
 
-本次记录见[过程日志](../../../records/operations/dev2.md)。开发区不支持完整受限交易结论，历史公告修订及 125 个缺失标签未解决，正式检验保持关闭。
+记录见[主线恢复](../../../records/decisions/003-primary-scope.md)和[复核过程](../../../records/operations/scope.md)。开发区不支持完整受限交易结论，历史公告修订及 125 个缺失标签未解决，正式检验保持关闭。

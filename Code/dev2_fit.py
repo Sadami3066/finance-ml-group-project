@@ -43,22 +43,10 @@ def source():
     return p
 
 
-def panel(p, scenario):
-    if scenario in ("base", "short"):
-        return p
-    lag = p[KEY + X].copy()
-    lag["ym"] = (pd.PeriodIndex(lag.ym, freq="M") + 1).strftime("%Y%m")
-    return (p.drop(columns=X) if scenario == "stale" else p).merge(
-        lag if scenario == "stale" else lag[KEY], on=KEY, how="inner", validate="1:1"
-    )
-
-
-def fold(p, year, short):
+def fold(p, year):
     va = p[p.ym.str.startswith(str(year))]
     at = va.t_signal.min()
     tr = p[(p.t_exit < at) & (p.t_signal < at) & p[Y].notna()]
-    if short:
-        tr = tr[tr.ym.isin(sorted(tr.ym.unique())[-DEV["short_months"] :])]
     if year > 2022 or tr.ym.nunique() < DEV["min_train"] or va.ym.nunique() != 12:
         raise ValueError("Invalid fold")
     w = 1 / (tr.ym.nunique() * tr.groupby("ym").ym.transform("size"))
@@ -92,12 +80,10 @@ def choose(history, grid):
     return max(m[m >= m.max() - TOL].index, key=grid.get)
 
 
-def estimate(p, scenario, out, workers):
-    dest = out / scenario
+def estimate(p, out, workers):
+    dest = out / "base"
     dest.mkdir()
-    folds = {
-        y: fold(p, y, scenario == "short") for y in range(DEV["inner_start"], 2023)
-    }
+    folds = {y: fold(p, y) for y in range(DEV["inner_start"], 2023)}
     grid = [*RIDGES, *FORESTS]
     grid_scores = p.loc[p.ym >= str(DEV["inner_start"]) + "01", KEY].copy()
     audit = []
@@ -134,17 +120,16 @@ def estimate(p, scenario, out, workers):
         for year, k, pred, train_ic in pool.map(predict, product(folds, FORESTS)):
             grid_scores.loc[folds[year][1].index, k] = pred
             train[year, k] = train_ic
-            print(scenario, year, k, flush=True)
+            print(year, k, flush=True)
     if not np.isfinite(grid_scores[grid]).all().all():
         raise ValueError("Missing scores")
     grid_scores["EP"] = p.z_ep
     grid_scores["EQ3"] = p[X].mean(axis=1)
     grid_scores.to_parquet(dest / "grid.parquet", index=False)
-    if scenario == "base":
-        v1 = pd.read_parquet("runs/baseline/candidates.parquet").set_index(KEY)
-        np.testing.assert_allclose(
-            grid_scores.set_index(KEY).loc[v1.index, grid], v1[grid], rtol=0, atol=1e-12
-        )
+    v1 = pd.read_parquet("runs/baseline/candidates.parquet").set_index(KEY)
+    np.testing.assert_allclose(
+        grid_scores.set_index(KEY).loc[v1.index, grid], v1[grid], rtol=0, atol=1e-12
+    )
     ic = rank_ic(grid_scores.assign(**{Y: p[Y]}), grid + ["EP", "EQ3"])
     ic.to_csv(dest / "inner.csv")
     dates = p.groupby("ym").t_exit.max()
@@ -175,7 +160,6 @@ def estimate(p, scenario, out, workers):
                 .fit(tr[X[:j]], tr[Y], sample_weight=w)
                 .predict(va[X[:j]])
             )
-        s["RF1"] = forest(f, tr, va, w, X[:1])[0]
         scores.append(s)
     pd.DataFrame(audit).to_csv(dest / "folds.csv", index=False)
     pd.concat(scores).to_parquet(dest / "scores.parquet", index=False)
@@ -192,5 +176,4 @@ if __name__ == "__main__":
     p = source()
     out.mkdir()
     with threadpool_limits(limits=1):
-        for scenario in DEV["scenarios"]:
-            estimate(panel(p, scenario), scenario, out, args.workers)
+        estimate(p, out, args.workers)

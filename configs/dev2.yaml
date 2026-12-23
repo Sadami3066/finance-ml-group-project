@@ -1,13 +1,9 @@
 # Separate from the locked test protocol. All months are signal months.
 input_sha256: e317ddadf9b126badd24f9925f41f18f737545051ecd04028045e2ec33c7bab0
-scenarios: [base, short, matched, stale]
 inner_start: 2018
 outer_years: [2020, 2021, 2022]
 min_train: 18
 min_inner: 12
-short_months: 24
-state_months: 6
-budgets_yuan: [100000, 1000000, 10000000]
 block_length: 6
 draws: 2000
 seed: 42

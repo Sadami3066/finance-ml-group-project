@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from Code.dev2_eval import paired, prior_state, replay
-from Code.dev2_fit import X, Y, choose, fold, panel
+from Code.dev2_eval import paired, replay
+from Code.dev2_fit import X, Y, choose, fold
 
 
 def monthly():
@@ -20,28 +20,23 @@ def monthly():
     )
 
 
-def test_lag_requires_consecutive_calendar_and_keeps_unknown_returns():
-    p = monthly().drop(index=2)
-    p.loc[5, Y] = np.nan
-    a = panel(p, "matched")
-    b = panel(p, "stale")
-    assert a[["ym", "ts_code", Y]].equals(b[["ym", "ts_code", Y]])
-    assert "201704" not in b.ym.to_list()
-    assert b.loc[b.ym == "201706", "z_ep"].item() == 4
-    assert b[Y].isna().sum() == 1
+def test_missing_label_not_used_in_training_or_to_filter_forecasts():
+    p = monthly()
+    p.loc[p.ym.isin(["201901", "202001"]), Y] = np.nan
+    tr, va, _ = fold(p, 2020)
+    assert "201901" not in tr.ym.values
+    assert "202001" in va.ym.values
 
 
 def test_only_realized_history():
     p = monthly()
-    tr, va, w = fold(p, 2020, True)
-    assert tr.ym.nunique() == 24 and tr.ym.max() == "201911"
+    tr, va, w = fold(p, 2020)
+    assert tr.ym.nunique() == 35 and tr.ym.max() == "201911"
     assert tr.t_exit.max() < va.t_signal.min() and np.isclose(w.sum(), 1)
     p.loc[p.ym == "201911", "t_exit"] = va.t_signal.min()
-    assert fold(p, 2020, False)[0].ym.max() == "201910"
-    p.loc[p.ym >= "201911", Y] = -0.99
-    assert np.isclose(prior_state(p).loc["202001", "prior_ret"], 1.01**6 - 1)
+    assert fold(p, 2020)[0].ym.max() == "201910"
     with pytest.raises(ValueError):
-        fold(p, 2023, False)
+        fold(p, 2023)
 
 
 def test_ties_and_incomplete_grid():
