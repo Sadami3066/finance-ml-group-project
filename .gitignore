@@ -9,3 +9,9 @@ __pycache__/
 *.zip
 /_site/
 .venv-site/
+
+# Local audit logs and private delivery assembly
+/.private/
+/output/submission/
+/output/*/final/*
+!/output/*/final/.gitkeep
