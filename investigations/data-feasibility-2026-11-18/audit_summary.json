@@ -1,0 +1,106 @@
+{
+  "purpose": "Data availability evidence only, not baseline empirical results",
+  "audit_finished_at": "2026-11-18T16:11:21.248160+08:00",
+  "verified_file_hashes": 145,
+  "baostock_query_count": 140,
+  "baostock_reported_error_queries": [],
+  "http_query_count": 5,
+  "total_daily_rows": 24041,
+  "total_annual_nonempty_rows": 90,
+  "master_all_instrument_rows": 9039,
+  "master_stock_rows": 5566,
+  "master_stock_current_status_counts": {
+    "1": 5224,
+    "0": 342
+  },
+  "master_diagnostic_A_rows": 5565,
+  "historical_universe_checks": [
+    {
+      "date": "2015-01-05",
+      "all_security_rows": 3232,
+      "diagnostic_A_stock_matches": 2594,
+      "contains_later_delisted_le_shi": true,
+      "contains_later_merged_wuhan_steel": true
+    },
+    {
+      "date": "2020-01-02",
+      "all_security_rows": 4570,
+      "diagnostic_A_stock_matches": 3760,
+      "contains_later_delisted_le_shi": true,
+      "contains_later_merged_wuhan_steel": false
+    },
+    {
+      "date": "2025-12-31",
+      "all_security_rows": 7070,
+      "diagnostic_A_stock_matches": 5181,
+      "contains_later_delisted_le_shi": false,
+      "contains_later_merged_wuhan_steel": false
+    }
+  ],
+  "independent_price_comparison": {
+    "stock": "sh.600519",
+    "matched_days": 2919,
+    "differences": {
+      "open": {
+        "max_absolute_difference_cny": 0.0,
+        "rows_different_by_more_than_0_01": 0
+      },
+      "close": {
+        "max_absolute_difference_cny": 0.0,
+        "rows_different_by_more_than_0_01": 0
+      },
+      "high": {
+        "max_absolute_difference_cny": 0.0,
+        "rows_different_by_more_than_0_01": 0
+      },
+      "low": {
+        "max_absolute_difference_cny": 0.0,
+        "rows_different_by_more_than_0_01": 0
+      }
+    }
+  },
+  "eastmoney_financial_coverage": [
+    {
+      "source": "em_financial_600519.SH",
+      "rows": 104,
+      "report_date_min": "1998-12-31 00:00:00",
+      "report_date_max": "2026-09-30 00:00:00",
+      "update_after_notice_rows": 74,
+      "warning": "UPDATE_DATE after NOTICE_DATE does not alone prove a value changed; original vintages are unverified."
+    },
+    {
+      "source": "em_financial_000001.SZ",
+      "rows": 123,
+      "report_date_min": "1989-12-31 00:00:00",
+      "report_date_max": "2026-09-30 00:00:00",
+      "update_after_notice_rows": 66,
+      "warning": "UPDATE_DATE after NOTICE_DATE does not alone prove a value changed; original vintages are unverified."
+    },
+    {
+      "source": "em_financial_300104.SZ",
+      "rows": 72,
+      "report_date_min": "2007-12-31 00:00:00",
+      "report_date_max": "2026-09-30 00:00:00",
+      "update_after_notice_rows": 39,
+      "warning": "UPDATE_DATE after NOTICE_DATE does not alone prove a value changed; original vintages are unverified."
+    }
+  ],
+  "feature_join_smoke": {
+    "securities": [
+      "sh.600519",
+      "sz.000651"
+    ],
+    "candidate_stock_months": 264,
+    "complete_EP_ROE_MOM_rows": 264,
+    "warning": "Two-stock convenience sample; original financial vintages and full research data contract remain unverified; no predictive or portfolio result."
+  },
+  "not_verified": [
+    "full market annual financial coverage",
+    "original financial vintages",
+    "historical daily total market capitalization from free providers",
+    "industry migration correctness",
+    "directional execution at limits",
+    "complete delisting/merger settlement",
+    "a statistical research baseline"
+  ]
+}
