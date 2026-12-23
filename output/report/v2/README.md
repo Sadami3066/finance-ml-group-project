@@ -1,10 +1,12 @@
-# V2 研究材料 · 等待独立复核
+# V2 研究材料 · 开发基线待复核
+
+先看[证据索引](EVIDENCE.md)、[训练落差与成本分解](BASELINE.md)和[任务状态](../../../research/README.md)。以下命令复现当前已实现的基线。八组实验的完整安排见[V2 计划](../../../docs/V2.md)。
 
 **问题**　增加因子与改变模型能否改善选股排序？按同一规则买入后，扣费和控制换手对投资表现有何影响？
 
 查看[结果解读](../../../docs/FINDINGS.md)、[比较方法](../../../docs/V2.md)和[独立复核任务](../../../records/reviews/README.md)。[报告结构](PLAN.md)留待定稿阶段。
 
-## 主线证据
+## 开发基线证据
 
 dev2main01 复用 dev2fit01 的共同池预测。六张表已逐项核对，保留原运行中的相同数值。组合收益和换手均以小数存储，0.01 表示 1%。Rank IC 是名次相关系数，没有收益单位。
 
@@ -14,6 +16,8 @@ dev2main01 复用 dev2fit01 的共同池预测。六张表已逐项核对，保�
 | P1、P2 的排序差 | [逐月 Rank IC、股票数量和有效收益数](runs/dev2main01/monthly_ic.csv) |
 | P3、P4 的净收益差与换手 | [10 bp 逐月交易](runs/dev2main01/trades_base.csv)及[五档费用与三种缺失情景](runs/dev2main01/portfolios.csv) |
 | 四项比较的均值、胜出月份、重抽样区间 | [P1–P4 配对结果](runs/dev2main01/paired.csv) |
+
+从六张汇总表生成复核表可执行 `python3 tools/review_baseline.py --write`，去掉 --write 只做一致性检查。
 
 ## 和 V1 相比变了什么
 

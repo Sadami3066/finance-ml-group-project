@@ -1,0 +1,188 @@
+[
+  {
+    "id": "plan4-pre",
+    "purpose": "重整前检查版本目录和 V1 历史指纹",
+    "started": "2026-12-23T20:10:40+08:00",
+    "finished": "2026-12-23T20:10:40+08:00",
+    "commit": "ccfd760d8e91e1ba6b21bc45a87ba27e0d09cfd9",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "370fe227270636bf0444c1ba8e423646677b3bcb817363e71fd52912419ab5b4",
+    "dirty": false,
+    "input_hashes": [
+      "e5256794eff5ec0bbec7e6a54970e24358ad142bc3e0814d0e41d6ab779feb00"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "plan4-register",
+    "purpose": "校验实验覆盖和任务依赖，生成仓库任务索引",
+    "started": "2026-12-23T20:12:35+08:00",
+    "finished": "2026-12-23T20:12:35+08:00",
+    "commit": "ccfd760d8e91e1ba6b21bc45a87ba27e0d09cfd9",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "298c469f7a43e2f2acb0a7d771a29d469be78e1d554453d761f63b28f3e7fd9b",
+    "dirty": true,
+    "input_hashes": [
+      "3b0214e9b4a03be0c38c1d630ec71a14208023aaee3b0b7dbaa82a767ddaaa4e",
+      "71a7c94b69d45b84cc8497e1b65f9a7ee1cff796e86929ff6e1b3218b2083f48"
+    ],
+    "output_hashes": [
+      "e474a3219164f0246453802a5c923f87d40d4b84bf0421f74794621107858d58"
+    ]
+  },
+  {
+    "id": "plan4-baseline",
+    "purpose": "仅整理原开发汇总，复核训练落差、ICIR、毛净与换手差",
+    "started": "2026-12-23T20:13:11+08:00",
+    "finished": "2026-12-23T20:13:11+08:00",
+    "commit": "ccfd760d8e91e1ba6b21bc45a87ba27e0d09cfd9",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "a0ff5efe37d42b7ec99c661235fc4a61b884ded0ee8ab0f87ff705fbafea9878",
+    "dirty": true,
+    "input_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "3a28137e5bcf33e7e23745a16e4bee41d9bd2523c3dbf281c1d17c089eb04f09",
+      "49dbb8216edc6cab5ed55de8abe3a70a860538d29c45e66c1384a279a7ae83c6",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "9a4d3909ae125636f9cc7dad723668e4dfee141590dd9773d672701fd560bc9f",
+      "a51e6ae488ed304c6ff8b4b5ee0ef9b799d71107dfb1b9baa00e2a189347f9a2",
+      "f3a34959cbf540fbf9f60dc8ff46aa6c85f1cd16a83e836bcffb913c452a5a2d"
+    ],
+    "output_hashes": [
+      "2d679c831493a6a2503e371e1493658e8941cd69c428ac5a449f363d7a400592"
+    ]
+  },
+  {
+    "id": "plan4-test",
+    "purpose": "研究回归和任务校验测试",
+    "started": "2026-12-23T20:17:41+08:00",
+    "finished": "2026-12-23T20:17:42+08:00",
+    "commit": "ccfd760d8e91e1ba6b21bc45a87ba27e0d09cfd9",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "7a6a74bf70157cfbee2d84dbd284a752b731cf451925aa4a062159b6bb2f772e",
+    "dirty": true,
+    "input_hashes": [
+      "35c1abf1c92d71dfb41cadb5f7ced9dd9eb3dfa79f86748da7230e35365592bb",
+      "3b0214e9b4a03be0c38c1d630ec71a14208023aaee3b0b7dbaa82a767ddaaa4e",
+      "51eecb57f21dcc92110bd5028271d7bb3a17b9790b8f9885852395c83184aded",
+      "5e0b927bc25b9ad36629d68c8b01a89e1310bad3445dda14af8b2eb8632f42a5",
+      "71a7c94b69d45b84cc8497e1b65f9a7ee1cff796e86929ff6e1b3218b2083f48",
+      "763606d3f79e8d85c9e40cd9335883ddf3cd46c1dc01805b7533f327ef2516db",
+      "93cfb7d61b973f60a38b1e0b5afe61875b1f9f415173cbced5e84b803cb25707",
+      "a213ed9c4027e11d9d1de9dc098e064d7764da5dd7ed82250ad3c97009725601",
+      "aba4c887dbd56b10bbe8b6670ad4c85cf9b9c83ae195bf08503c019ef09d62bb",
+      "abfb61cf064e12e53295965a843683a81b8e251b458fd3e7df359fc6927151fe",
+      "b31052d6fa2322219d5f1e07a4b9dfeab8d71a12b06d349c4b27cf3d69e52305",
+      "bdf80d3f62a36700f5ce02ff0d8edfcd47138e90b9caa28c1a5aa9f54ae2ef73",
+      "cb50bef191a0a9382a563db1e54d885b1dbb050d7ea377878161197a8ff1bae2",
+      "cd24df18b79f231f37bad8a0f25b9ed259b182f9bfb259f1a9ba10be14139e1a",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "e474a3219164f0246453802a5c923f87d40d4b84bf0421f74794621107858d58",
+      "e83d05215f0717ae40d7aaffcfb38c3deadec0da143c05d03fd09c80e511ca4e",
+      "eb1b8c1f16b3e98fb7f409943e8996158f23f6b96aa6315d1960e8546a098eaa",
+      "f01a42fa85b09ce7bd0478e0deba2368815e44ecca0fa85ef62607ebe2ecff3a"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "plan4-verify",
+    "purpose": "验证 P1–P4 开发基线、年度选参和净值",
+    "started": "2026-12-23T20:17:42+08:00",
+    "finished": "2026-12-23T20:17:42+08:00",
+    "commit": "ccfd760d8e91e1ba6b21bc45a87ba27e0d09cfd9",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "97d981dd2ddd31275424a7dbcac2623cd06477aea75b7d3d00bbf0d4610ed9af",
+    "dirty": true,
+    "input_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "49dbb8216edc6cab5ed55de8abe3a70a860538d29c45e66c1384a279a7ae83c6",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "9a4d3909ae125636f9cc7dad723668e4dfee141590dd9773d672701fd560bc9f",
+      "a51e6ae488ed304c6ff8b4b5ee0ef9b799d71107dfb1b9baa00e2a189347f9a2",
+      "e16c4ff1180d29c57ca6cf5f217aacd77ff65b4c7e4f945d848bb15f7a7318ac",
+      "f3a34959cbf540fbf9f60dc8ff46aa6c85f1cd16a83e836bcffb913c452a5a2d"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "plan4-site",
+    "purpose": "构建任务、完整计划和基线复核表",
+    "started": "2026-12-23T20:17:42+08:00",
+    "finished": "2026-12-23T20:17:42+08:00",
+    "commit": "ccfd760d8e91e1ba6b21bc45a87ba27e0d09cfd9",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty": true,
+    "input_hashes": [
+      "2134c3aef5d7d87082cd40527a55ad64ef480f773ba22c42f379691a9f78c173",
+      "2d679c831493a6a2503e371e1493658e8941cd69c428ac5a449f363d7a400592",
+      "3b0214e9b4a03be0c38c1d630ec71a14208023aaee3b0b7dbaa82a767ddaaa4e",
+      "4c799e61df4099f392d353ecff6f234b7c5fc6c7f63ccfd545da8b6edd3edcf4",
+      "5106b95b01f4362f2b7f7d13acc58dedb5a80779b6c92d2c2994427139cf9109",
+      "71a7c94b69d45b84cc8497e1b65f9a7ee1cff796e86929ff6e1b3218b2083f48",
+      "aba4c887dbd56b10bbe8b6670ad4c85cf9b9c83ae195bf08503c019ef09d62bb",
+      "afaf7c788a5522ec5ffcaa6d4d12847f95c9a733c0b0abf2426afbc2ba2b8a2f",
+      "d4941e35c59f07ece7085a2aca4f9cd43b4a52df3530366a05735054ac492c37",
+      "e474a3219164f0246453802a5c923f87d40d4b84bf0421f74794621107858d58",
+      "ff59b97cf585e64c7056c997f876909ddbaba57a261304f218f90d985e142d71"
+    ],
+    "output_hashes": [
+      "3b7ea2b6a752aa2ea2147ff868509b0c64431f168ddc4dcd3e3fe938d322da1e",
+      "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
+    ]
+  },
+  {
+    "id": "plan4-browser",
+    "purpose": "检查手机与桌面任务依赖、筛选、目录、成本和两版结果",
+    "started": "2026-12-23T20:17:42+08:00",
+    "finished": "2026-12-23T20:17:46+08:00",
+    "commit": "ccfd760d8e91e1ba6b21bc45a87ba27e0d09cfd9",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "6e466d13ec8781ce8b10875b046969332fa847c6ed4a5a51d0c1c27bd8479d9d",
+    "dirty": true,
+    "input_hashes": [
+      "3b7ea2b6a752aa2ea2147ff868509b0c64431f168ddc4dcd3e3fe938d322da1e",
+      "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "plan4-post",
+    "purpose": "核对双线交付、链接和 V1 指纹",
+    "started": "2026-12-23T20:18:18+08:00",
+    "finished": "2026-12-23T20:18:18+08:00",
+    "commit": "ccfd760d8e91e1ba6b21bc45a87ba27e0d09cfd9",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "370fe227270636bf0444c1ba8e423646677b3bcb817363e71fd52912419ab5b4",
+    "dirty": true,
+    "input_hashes": [
+      "23d0ffacf46c2d6043f3665468f18fe5f23db926486093f58902acc7f16cd290",
+      "e5256794eff5ec0bbec7e6a54970e24358ad142bc3e0814d0e41d6ab779feb00"
+    ],
+    "output_hashes": []
+  }
+]

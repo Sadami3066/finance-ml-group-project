@@ -34,7 +34,7 @@
 ## 2. 课程公开仓库
 
 - [economics-finance-ml](https://github.com/Stellar-Nursery/economics-finance-ml)。
-- 本地课件目录：/home/whywood/project/economics-finance-ml。
+- 本地课件目录：../economics-finance-ml。
 - 本次记录的课程仓库HEAD：bab97d2e1cd0fbfbda6fa14194ba38a317cb43ed。
 - 重点阅读：04数据处理和面板、05-1理论、05-2市场概览、05-3因子评价/组合回测/机器学习入口。
 - 05-2公开精简包的README明确其仅为市场概览专用数据子集，缺少完整个股价格历史和历史估值；不能因仓库附有数据包就宣布本项目数据已齐。
@@ -129,3 +129,14 @@ Sture Holm，1979，A Simple Sequentially Rejective Multiple Test Procedure，Sc
 以下不是老师指定或原论文事实：四项主要比较、六个得分、默认样本分期、550天资料年龄、lambda和树参数网格、20%/30%缓冲、10bp主情景、5档费率、HAC/分块设置、月历完整门槛及目录/验收设计。
 
 这些选择服务于可比较、可复跑的研究，可在数据调查后、正式测试解锁前有依据地修改并冻结。不能把计划中的默认数值写成已证实有效的策略参数。
+
+## 7. V2 研究方法阅读清单
+
+以下为已讨论的阅读入口。S02 要记录实际读过的版本和方法段落，不能将列入清单等同于已复现。文献 06 继续用于成本与风险讨论，01 作为工作论文补充。
+
+| 问题 | 重点阅读 | 需要核实的差别 |
+| --- | --- | --- |
+| EP 基准 | [Liu 等，Size and Value in China](https://www.sciencedirect.com/science/article/pii/S0304405X19300625) | 价值因子构造、样本与课堂中性化 EP 的差异 |
+| 模型增量 | [Gu 等，Empirical Asset Pricing via Machine Learning](https://academic.oup.com/rfs/article/33/5/2223/5758276) | 特征范围、交互、验证方式和基准 |
+| 中国市场与流动性 | [Leippold 等，Machine Learning in the Chinese Stock Market](https://www.sciencedirect.com/science/article/pii/S0304405X21003743) | 可交易范围、流动性度量与成本口径 |
+| 换手控制 | [Novy-Marx 与 Velikov，A Taxonomy of Anomalies and Their Trading Costs](https://academic.oup.com/rfs/article-abstract/29/1/104/1844518) | 买入与持有阈值、费用和适用条件，20% 与 30% 为本组设定 |

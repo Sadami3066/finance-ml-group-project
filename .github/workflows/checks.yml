@@ -4,6 +4,9 @@ on:
     paths:
       - 'Code/**'
       - 'tests/**'
+      - 'research/**'
+      - 'tools/**'
+      - 'portal/**'
       - 'requirements.txt'
       - 'configs/**'
       - '.github/workflows/checks.yml'

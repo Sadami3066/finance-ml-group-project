@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import re
+import sys
 from pathlib import Path
 
 import markdown
@@ -25,17 +26,23 @@ def read(path):
 
 
 def build():
+    sys.path.insert(0, str(ROOT))
+    from research.registry import SOURCE, check
+
+    read(SOURCE)
+    tasks = check()
     docs = {}
     for name, path in {
         "guide": HERE / "guide.md",
         "roadmap": ROOT / "RESEARCH_PLAN.md",
         "plan": ROOT / "docs/V2.md",
         "findings": ROOT / "docs/FINDINGS.md",
+        "baseline": ROOT / "output/report/v2/BASELINE.md",
         "work": ROOT / "CONTRIBUTING.md",
         "pilot": ROOT / "docs/PILOT.md",
     }.items():
         raw = read(path)
-        if name == "roadmap":
+        if name in ("roadmap", "baseline"):
             # Private relative links are only navigation hints for members.
             raw = re.sub(r"\[([^\]]+)\]\((?!https://)[^)]+\)", r"\1", raw)
         if "<" in raw or re.search(r"\]\((?!https://)", raw):
@@ -43,18 +50,6 @@ def build():
         docs[name] = markdown.markdown(
             raw, extensions=["tables", "fenced_code", "sane_lists"]
         )
-    tasks = json.loads(read(HERE / "tasks.json"))
-    if len({t[0] for t in tasks}) != len(tasks):
-        raise ValueError("Duplicate task")
-    for row in tasks:
-        if (
-            len(row) != 6
-            or not re.fullmatch(r"[DMPS]\d\d", row[0])
-            or row[1] not in ["统筹", "模型", "数据", "组合"]
-            or row[2] not in ["计划", "进行中", "待复核", "已完成", "受阻"]
-            or not all(isinstance(i, str) and i.strip() and "<" not in i for i in row)
-        ):
-            raise ValueError("Bad task record")
     months = list(csv.DictReader(io.StringIO(read(BASE / "monthly_ic.csv"))))
     paths = list(csv.DictReader(io.StringIO(read(BASE / "portfolios.csv"))))
     if [r["ym"] for r in months] != [

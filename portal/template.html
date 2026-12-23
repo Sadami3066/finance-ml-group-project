@@ -302,6 +302,22 @@
       .section {
         margin: 27px 0 15px;
       }
+      .program {
+        margin: 0 0 22px;
+        border-left: 4px solid #127566;
+      }
+      .program p {
+        margin-top: 5px;
+        color: #435d6c;
+      }
+      #tiers {
+        margin: 10px 0 0;
+        gap: 10px 20px;
+        font-size: 14px;
+      }
+      .task {
+        overflow-wrap: anywhere;
+      }
       .task h3 {
         margin: 11px 0 4px;
       }
@@ -555,12 +571,13 @@
       const pages = {
         home: "研究总览",
         tasks: "任务看板",
-        findings: "V2 结果解读",
+        plan: "V2 完整计划",
+        findings: "基线结果解读",
         results: "V1 交互报告",
         roadmap: "项目总纲",
         guide: "概念手册",
         pilot: "V1 实证解读",
-        plan: "V2 实验方法",
+        baseline: "基线复核表",
         work: "协作规范",
       };
       const models = {
@@ -575,13 +592,14 @@
         view = $("view"),
         mean = (a) => a.reduce((s, x) => s + x, 0) / a.length,
         fmt = (v) => v.toFixed(4),
-        status = (t) => '<span class="badge ' + t[2] + '">' + t[2] + "</span>";
+        status = (t) =>
+          '<span class="badge ' + t.status + '">' + t.status + "</span>";
       $("links").innerHTML = Object.entries(pages)
         .map(
           ([k, v], i) =>
             (i === 0
               ? '<div class="label">项目空间</div>'
-              : i === 4
+              : i === 5
                 ? '<div class="label">研究文库</div>'
                 : "") +
             '<a id="nav' +
@@ -609,45 +627,58 @@
         );
       }
       function home() {
-        const open = tasks.filter(
-            (t) => t[2] === "计划" && t[4].includes("可直接认领"),
-          ),
-          done = tasks.filter((t) => t[2] === "已完成").length;
+        const open = tasks.filter((t) => t.ready),
+          review = tasks.filter((t) => t.status === "待复核").length;
         view.innerHTML =
           heading(
-            "V2　/　2020 — 2022　/　开发验证",
+            "V2　/　2020 — 2022　/　开发基线",
             "多因子选股的预测能力与投资价值",
             "模型比较、交易成本与换手控制的样本外研究",
           ) +
-          '<div class="row"><h2>选股排得更准，扣费后能多赚多少？</h2><a href="#findings">读实验结论 →</a></div>' +
+          '<div class="box program"><div class="row"><h2>V2 研究进度</h2><a href="#plan">八组实验与验收 →</a></div>' +
+          "<p>目前有三因子向前验证和理想成交结果。新因子、提升树和交易优化仍待实施。</p>" +
+          '<nav id="tiers">' +
+          ["基础", "深化", "储备"]
+            .map(
+              (k, i) =>
+                '<a href="#tasks/' +
+                k +
+                '"><b>' +
+                k +
+                "</b> · " +
+                ["来源与验证", "因子、模型与交易", "实施与序列模型"][i] +
+                " ↗</a>",
+            )
+            .join("") +
+          "</nav></div>" +
+          '<div class="row"><h2>选股排得更准，扣费后能多赚多少？</h2><a href="#findings">读基线解读 →</a></div>' +
           '<p class="muted" id="scope" style="margin:10px 0 16px"></p>' +
           '<div class="stats" id="stats"></div>' +
           '<div class="pair"><div class="box"><div class="row"><h2>月度 Rank IC</h2><a href="#plan">怎么看排名 →</a></div><nav><label>排序对照　<select id="model" aria-label="排序对照"><option value="P1">P1 · 增加因子</option><option value="P2" selected>P2 · 更换模型</option><option value="benchmark">参照 · 单 EP 与等权合成</option>' +
           '</select></label></nav><div id="legend"></div><svg id="graph" viewBox="0 0 600 254" role="img" aria-label="每月 Rank IC 曲线"></svg><input type="range" id="readout" min="0" max="35" value="35" aria-label="查看信号月"><output id="chartInfo"></output><small id="verdict"></small></div>' +
           '<div class="box"><div class="row"><h2>可直接认领</h2><a href="#tasks">全部任务 →</a></div>' +
           open
+            .slice(0, 3)
             .map(
               (t) =>
                 '<a class="compact" href="#tasks/' +
-                t[0] +
+                t.id +
                 '"><div class="row"><span class="mono">' +
-                t[0] +
+                t.id +
                 "　" +
-                t[1] +
+                t.module +
                 "</span>" +
                 status(t) +
                 "</div><strong>" +
-                t[3] +
+                t.title +
                 "</strong></a>",
             )
             .join("") +
-          '<div class="bar"><i style="width:' +
-          (100 * done) / tasks.length +
-          '%"></i></div><small>已完成 ' +
-          done +
-          " / " +
-          tasks.length +
-          " 项登记任务</small></div></div>" +
+          '<small><a href="#tasks/ready">可认领 ' +
+          open.length +
+          ' 项</a>　·　<a href="#tasks/review">待复核 ' +
+          review +
+          " 项</a></small></div></div>" +
           '<div class="box" style="margin-top:18px"><div class="row"><h2>扣费后还能留下多少？</h2><small>理想成交 · 调整下表的费用与缺失假设</small></div>' +
           '<nav><label>每侧费用　<select id="fee"><option>0</option><option>5</option><option selected>10</option><option>20</option><option>50</option></select> bp</label>' +
           '<label>缺失收益　<select id="shock"><option value="median">当月中位数</option><option value="down30">−30%</option><option value="up30">+30%</option></select></label></nav>' +
@@ -658,7 +689,8 @@
             ["roadmap", "研究动机、任务依赖和复核方法"],
             ["guide", "从因子、Rank IC 到组合收益"],
             ["pilot", "数据依据、六组得分、经济解释"],
-            ["plan", "控制过拟合，分开检验信息与模型增量"],
+            ["plan", "数据、因子、回归与排序、成本和频率"],
+            ["baseline", "训练落差、ICIR、相对收益与缓冲分解"],
             ["work", "任务认领、分支、独立复核和发布"],
           ]
             .map(
@@ -837,56 +869,74 @@
             "先查同编号 Issue，已有记录就留言认领，无记录再新建。每项一人负责，另一人复核。Issue 公开，勿填姓名、学号、互评或原始数据。以同编号 Issue 的认领记录为准，页面状态随主分支更新。勾选只保存在本机。",
           ) +
           '<nav><input type="search" id="q" placeholder="搜索编号、任务、验收内容" aria-label="搜索任务"><select id="team" aria-label="模块"><option value="">全部模块</option>' +
-          ["数据", "模型", "组合", "统筹"]
+          ["数据", "因子", "模型", "组合", "统筹"]
             .map((x) => "<option>" + x + "</option>")
             .join("") +
-          '</select><select id="state" aria-label="阶段"><option value="">全部阶段</option>' +
-          ["计划", "进行中", "待复核", "受阻", "已完成"]
+          '</select><select id="tier" aria-label="优先级"><option value="">全部优先级</option><option>基础</option><option>深化</option><option>储备</option></select><select id="state" aria-label="阶段"><option value="">全部阶段</option>' +
+          ["可认领", "计划", "进行中", "待复核", "受阻", "已完成"]
             .map((x) => "<option>" + x + "</option>")
             .join("") +
           '</select><button id="reset">重置</button><small id="count"></small></nav><div id="cards" class="grid"></div>';
-        $("q").value = id || "";
+        id = decodeURIComponent(id || "");
+        if (["基础", "深化", "储备"].includes(id)) $("tier").value = id;
+        else if (id === "ready" || id === "review")
+          $("state").value = id === "ready" ? "可认领" : "待复核";
+        else $("q").value = id;
         function render() {
+          const q = $("q").value.trim().toLowerCase();
+          const exact = tasks.some((t) => t.id.toLowerCase() === q);
           const list = tasks.filter(
             (t) =>
-              (!$("team").value || t[1] === $("team").value) &&
-              (!$("state").value || t[2] === $("state").value) &&
-              t
-                .join(" ")
-                .toLowerCase()
-                .includes($("q").value.trim().toLowerCase()),
+              (!$("team").value || t.module === $("team").value) &&
+              (!$("tier").value || t.priority === $("tier").value) &&
+              ($("state").value === "可认领"
+                ? t.ready
+                : !$("state").value || t.status === $("state").value) &&
+              (exact
+                ? t.id.toLowerCase() === q
+                : [
+                    t.id,
+                    t.title,
+                    t.module,
+                    t.experiment,
+                    t.acceptance,
+                    t.inputs,
+                  ]
+                    .join(" ")
+                    .toLowerCase()
+                    .includes(q)),
           );
           $("count").textContent = list.length + " 项";
           $("cards").innerHTML =
             list
-              .map(
-                (t) =>
-                  '<div class="box task"><div class="row"><a href="#tasks/' +
-                  t[0] +
-                  '" class="mono">' +
-                  t[0] +
-                  "　" +
-                  t[1] +
-                  "</a>" +
-                  status(t) +
-                  "</div><h3>" +
-                  t[3] +
-                  "</h3><small>" +
-                  t[4] +
-                  "</small><p>" +
-                  t[5] +
-                  '</p><div class="row"><label><input type="checkbox" data-id="' +
-                  t[0] +
-                  '"> 我已核读</label><a href="' +
-                  repo +
-                  "/issues?q=is%3Aissue+" +
-                  t[0] +
-                  '">查认领 ↗</a><a href="' +
-                  repo +
-                  "/issues/new?template=research.yml&title=" +
-                  encodeURIComponent("[" + t[0] + "] " + t[3]) +
-                  '">新建认领 ↗</a></div></div>',
-              )
+              .map((t) => {
+                const deps = t.waiting
+                  .map((k) => '<a href="#tasks/' + k + '">' + k + "</a>")
+                  .join("、");
+                const proof = t.evidence
+                  ? '<a href="' +
+                    repo +
+                    "/blob/main/" +
+                    t.evidence +
+                    '">查看已有证据 ↗</a>'
+                  : "";
+                const action =
+                  t.ready || t.status === "待复核"
+                    ? '<a href="' +
+                      repo +
+                      "/issues/new?template=research.yml&title=" +
+                      encodeURIComponent("[" + t.id + "] " + t.title) +
+                      '">' +
+                      (t.ready ? "新建认领" : "申请复核") +
+                      " ↗</a>"
+                    : "";
+                return `<div class="box task">
+                  <div class="row"><a class="mono" href="#tasks/${t.id}">${t.id} · ${t.module} · ${t.experiment}</a>${status(t)}</div>
+                  <h3>${t.title}</h3><small>${t.priority} · ${t.ready ? "可认领" : deps ? "等待 " + deps : t.status}</small>
+                  <p><b>输入</b>　${t.inputs}<br><b>验收</b>　${t.acceptance}</p>${proof}
+                  <div class="row"><label><input type="checkbox" data-id="${t.id}"> 我已核读</label><a href="${repo}/issues?q=is%3Aissue+${t.id}">查认领 ↗</a>${action}</div>
+                </div>`;
+              })
               .join("") || "<p>没有匹配的任务，试试重置筛选。</p>";
           document.querySelectorAll("[data-id]").forEach((el) => {
             let key = "fin-v2-" + el.dataset.id;
@@ -902,10 +952,10 @@
             };
           });
         }
-        for (let k of ["team", "state", "q"]) $(k).oninput = render;
+        for (let k of ["team", "tier", "state", "q"]) $(k).oninput = render;
         $("reset").onclick = () => {
           history.replaceState(null, "", "#tasks");
-          for (let k of ["q", "team", "state"]) $(k).value = "";
+          for (let k of ["q", "team", "tier", "state"]) $(k).value = "";
           render();
         };
         render();
