@@ -16,7 +16,7 @@
 
 ## 新的执行依据
 
-1. [总纲](../../RESEARCH_PLAN.md)限定研究问题。[正式协议](../../docs/EXPERIMENT_PROTOCOL.md)与原配置保留冻结程序，不能用扩展替换四项主要检验。早期计划中关于不做复杂求解的范围适用于当时的基础验收，后续的成本优化只作扩展。
-2. [V2 计划](../../docs/V2.md)约定方法与预算提案，[任务表](../../research/README.md)管理实施状态。早期优先级 P0、P1、P2 统一显示为基础、深化、储备。与主检验 P1–P4、实验 M1、任务 M01、结果图 F01 分开，表图一律称“图 F01”等。
+1. [总纲](https://github.com/Sadami3066/finance-ml-group-project/blob/c788cdd4bc89cf92df7720eaccf5518111dcbc98/RESEARCH_PLAN.md)限定研究问题。[正式协议](../../docs/EXPERIMENT_PROTOCOL.md)与原配置保留冻结程序，不能用扩展替换四项主要检验。早期计划中关于不做复杂求解的范围适用于当时的基础验收，后续的成本优化只作扩展。
+2. [V2 计划](https://github.com/Sadami3066/finance-ml-group-project/blob/c788cdd4bc89cf92df7720eaccf5518111dcbc98/docs/V2.md)约定方法与预算提案，[任务表](https://github.com/Sadami3066/finance-ml-group-project/blob/c788cdd4bc89cf92df7720eaccf5518111dcbc98/research/README.md)管理实施状态。早期优先级 P0、P1、P2 统一显示为基础、深化、储备。与主检验 P1–P4、实验 M1、任务 M01、结果图 F01 分开，表图一律称“图 F01”等。
 3. 保留投资者现实动机一句。撤下的主体画像、延迟择模和年度切换实验不恢复。资金容量仅属原计划中的交易实施储备。市场时期差异用于诊断泛化。
 4. 恢复研究深度不等于启动所有候选。当前只重新组织材料并从既有公开表复算描述值。没有新增拟合、数据采集或正式检验。保持任务制、公开仓库边界、两条复核线和暂停展示的决定。

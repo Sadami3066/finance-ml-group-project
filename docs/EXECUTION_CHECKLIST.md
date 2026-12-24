@@ -1,6 +1,6 @@
 # 执行与验收清单
 
-本清单用于真实工作记录。原始清单未执行勾选，V1 情况见 PILOT.md，V2 实施状态见[任务表](../research/README.md)，表图证据见[复核索引](../output/report/v2/EVIDENCE.md)，不预填通过、人员、commit、数据来源或结果。执行者填写证据路径、判断、未解决项和实际日期；复核者应打开依据，不能只复述摘要。
+执行者填写证据、判断、未解决项和日期，复核者打开依据逐项确认。进度看[任务表](TASKS.md)，现有材料看[表图索引](../output/EVIDENCE.md)，提交时看[组装清单](SUBMISSION.md)。本清单不预填通过。
 
 ## 1. G0：确认范围、来源与方案
 
@@ -127,44 +127,7 @@
 - [ ] 关键AI设计、检查和修复会话保留，人的重要判断可见。
 - [ ] 输出清单与压缩包内容一致，统一数据/受限数据按课程和许可提供复跑路径。
 
-## 9. 早期目录建议（仅供查阅）
-实际目录以 [交付规则](../output/README.md) 为准，以下保留原计划。
-
-以下为实施后建议布局，当前不创建空代码和虚构数据。数据是否提交Git依许可和容量决定。
-
-    configs/
-      research_spec.yaml
-      source_mapping.yaml
-    docs/
-      DATA_CONTRACT.md
-      EXPERIMENT_PROTOCOL.md
-      EXECUTION_CHECKLIST.md
-      REFERENCES.md
-      data_dictionary.md
-      protocol_decisions.md
-      issue_register.csv
-    data/
-      raw/                       原件、只读、不覆盖
-      standardized/              字段与单位统一表
-      processed/                 面板、变换、标签
-      manifests/                 来源与哈希
-    src/                         确定性逻辑
-    notebooks/                   解释与核验入口
-    tests/                       独立公式、时间和账本案例
-    results/
-      validation/
-      runs/<run_id>/             预测、账本、统计、图表、日志
-    reports/                     正式报告与展示
-    records/
-      decisions/
-      ai_sessions/
-      independent_review/
-    README.md
-    RESEARCH_PLAN.md
-
-正式提交的Code/可以是上述可复现内容的打包映射，不要求为了文件名重复维护第二套业务代码。应附映射清单。
-
-## 10. 统一问题记录模板
+## 9. 统一问题记录模板
 
     issue_id:
     discovered_at:
@@ -182,7 +145,7 @@
     independent_reviewer:
     status:
 
-## 11. 统一实验结论模板
+## 10. 统一实验结论模板
 
     研究比较：
     预设/稳健性/探索：
@@ -199,7 +162,7 @@
 
 不要预填“证明有效”“显著优于”或“审阅通过”。无改善、证据不充分和实现失败是不同状态。
 
-## 12. 返工与停止规则
+## 11. 返工与停止规则
 
 | 发现 | 必须处理 |
 | --- | --- |

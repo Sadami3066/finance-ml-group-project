@@ -35,7 +35,7 @@ def main():
             )
             if key in row
         }
-        public["dirty"] = bool(row["state"])
+        public["dirty"] = bool(row["state"]) if row["state"] is not None else None
         public["input_hashes"] = sorted(x for x in row.get("inputs", {}).values() if x)
         public["output_hashes"] = sorted(
             x for x in row.get("outputs", {}).values() if x

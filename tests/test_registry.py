@@ -3,7 +3,7 @@ from graphlib import CycleError
 
 import pytest
 
-from research.registry import SOURCE, check, validate
+from tools.tasks import SOURCE, check, validate
 
 
 def test_experiment_scope_and_ready_state():

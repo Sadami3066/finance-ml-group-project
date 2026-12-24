@@ -6,8 +6,8 @@ from pathlib import Path
 from statistics import mean, stdev
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "output/report/v2/runs/dev2main01"
-OUT = ROOT / "output/report/v2/BASELINE.md"
+BASE = ROOT / "output/tables"
+OUT = ROOT / "output/REVIEW.md"
 
 
 def read(name):
@@ -24,9 +24,9 @@ def render():
     ]:
         raise ValueError("Unexpected signal months")
     lines = [
-        "# V2 开发基线复核表",
+        "# 逐年选参 · 开发基线复核表",
         "",
-        "只读取 [dev2main01 汇总](runs/dev2main01)。计算脚本为 tools/review_baseline.py。开发样本已被查看，所有交易结果均假设理想成交。以下属于 B1 和 T1 的初步核对，不能替代扩展实验或正式检验。",
+        "只读取 [dev2main01 汇总](tables/)。计算脚本为 tools/review_baseline.py。开发样本已被查看，所有交易结果均假设理想成交。以下属于 B1 和 T1 的初步核对，不能替代扩展实验或正式检验。",
         "",
         "## 排名能否延续到下一年？",
         "",

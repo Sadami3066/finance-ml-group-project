@@ -41,6 +41,9 @@ def now():
 
 
 def git(*args):
+    # An exported submission may be unpacked inside another Git project.
+    if not (ROOT / ".git").exists():
+        return None
     return subprocess.check_output(["git", *args], text=True).strip()
 
 

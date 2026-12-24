@@ -1,5 +1,7 @@
 # 操作留档与复现
 
+[历史提交](HISTORY.md) · [组员复核](reviews/README.md) · [来源](SOURCES.md) · [会话索引](ai/INDEX.md)
+
 ## 一次研究操作应留下什么
 
 数据获取、清洗、合并、构造、训练、选参、回测、分析、导出和复跑分别编号。运行前说明目的，声明输入与预期输出。运行后核验结果、失败原因及是否改变结论。每个版本的人工复核、口径选择和 AI 判断单独留存。不要复制完整终端历史或账户环境到仓库。
@@ -10,14 +12,14 @@
 | 组内操作摘要 | `records/operations/` | 关键命令、结果、自动核对与人工确认的区别、失败和修复、后续步骤。人工检查再入 Git |
 | 口径变化 | `records/decisions/` | 为什么改、旧口径、新口径、影响哪些表、重跑范围和实际复核人 |
 | 关键会话 | `records/ai/INDEX.md` 与本机 `.private/ai/` | 真实任务上下文、核对和修改依据。只把脱敏必要部分交老师 |
-| 研究版本 | `output/presentation/vN` 与 `output/report/vN` | 同版同时交接。图表链接到运行号、源文件及复核结论 |
+| 结果与交付 | [证据索引](../output/EVIDENCE.md)和[提交历史](HISTORY.md) | Git 定位代码和公开汇总，运行号定位实际输入和结果。报告和展示引用同一份证据 |
 
 ## 使用方式
 
 从仓库根目录执行。编号不可重复，路径相对仓库。脚本按明确参数执行命令，不开启 shell，不捕捉未经过它的操作。命令参数不得含密钥或个人路径。日志默认本地保留。未提交改动时将涉及代码路径明确列入输入，并以 Git 保存对应版本。
 
 ```bash
-.venv/bin/python tools/record.py --id v1-recheck-01 --purpose '复核开发版既有产物' \
+.venv/bin/python tools/record.py --id baseline-recheck-01 --purpose '复核既有产物' \
   --input Code --input configs/research_spec.yaml --input requirements.txt \
   --input runs/baseline/evaluation/checksums.json \
   -- .venv/bin/python -m Code.verify baseline
@@ -33,6 +35,8 @@
 运行后行数和时间范围、异常、输出及哈希、图表号、结果影响
 人工判断、独立复核人、复核方法、处理决定、局限与下一步
 ```
+
+从压缩包解压的项目可能没有 Git 元数据。此时记录中的提交、分支和工作区状态为空，按提交包内的 Git 说明交叉核对。
 
 ## 非命令操作
 

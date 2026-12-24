@@ -102,7 +102,7 @@
       aside a {
         color: #c9d6de;
         display: block;
-        padding: 10px 15px;
+        padding: 8px 15px;
         border-radius: 7px;
         white-space: nowrap;
       }
@@ -123,7 +123,7 @@
         color: #90efd0;
       }
       aside .label {
-        margin: 28px 14px 8px;
+        margin: 17px 14px 5px;
         color: #87a0ae;
         font-size: 12px;
       }
@@ -560,7 +560,7 @@
         </header>
         <div id="view"></div>
         <div id="bottom">
-          公开研究摘要　·　仓库和 Issue 公开，个人资料请勿上传　·　2026-12-23
+          公开研究摘要　·　仓库和 Issue 公开，个人资料请勿上传
         </div>
       </main>
     </div>
@@ -569,17 +569,17 @@
       const repo = "https://github.com/Sadami3066/finance-ml-group-project",
         $ = (id) => document.getElementById(id);
       const pages = {
-        home: "研究总览",
+        home: "研究首页",
         overview: "研究回顾",
         tasks: "任务看板",
-        plan: "V2 完整计划",
-        findings: "基线结果解读",
-        results: "V1 交互报告",
-        roadmap: "项目总纲",
-        guide: "概念手册",
-        pilot: "V1 实证解读",
-        baseline: "基线复核表",
         work: "协作规范",
+        roadmap: "研究总纲",
+        plan: "实验计划",
+        guide: "概念手册",
+        findings: "当前结果",
+        baseline: "基线复核表",
+        pilot: "初次验证",
+        results: "初次交互报告",
       };
       const models = {
         EP: "单 EP",
@@ -593,16 +593,21 @@
         view = $("view"),
         mean = (a) => a.reduce((s, x) => s + x, 0) / a.length,
         fmt = (v) => v.toFixed(4),
+        stage = (t) => (t.ready ? "可认领" : t.status),
         status = (t) =>
-          '<span class="badge ' + t.status + '">' + t.status + "</span>";
+          '<span class="badge ' + stage(t) + '">' + stage(t) + "</span>";
+      const sections = {
+        home: "项目",
+        roadmap: "研究设计",
+        findings: "逐年选参 · 当前",
+        pilot: "整段选参 · 历史",
+      };
       $("links").innerHTML = Object.entries(pages)
         .map(
           ([k, v], i) =>
-            (i === 0
-              ? '<div class="label">项目空间</div>'
-              : i === 6
-                ? '<div class="label">研究文库</div>'
-                : "") +
+            (sections[k]
+              ? '<div class="label">' + sections[k] + "</div>"
+              : "") +
             '<a id="nav' +
             k +
             '" href="#' +
@@ -632,12 +637,12 @@
           review = tasks.filter((t) => t.status === "待复核").length;
         view.innerHTML =
           heading(
-            "V2　/　2020 — 2022　/　开发基线",
+            "2020 — 2022　/　三因子开发基线　/　逐年选参",
             "多因子选股的预测能力与投资价值",
             "模型比较、交易成本与换手控制的样本外研究",
           ) +
-          '<div class="box program"><div class="row"><h2>增加因子、换用机器学习，能选出更好的股票吗？</h2><a class="btn" href="#overview">读研究回顾与下一步 →</a></div>' +
-          "<p>我们每月给股票排名，只买前 20%。在 2020–2022 年的开发模拟中，随机森林比三因子 Ridge 排得更准，扣费收益也更高，但两项都落后于单 EP。接下来要查清高分持仓、换手和风险各自的影响。</p>" +
+          '<div class="box program"><div class="row"><h2>增加因子、换用机器学习，能选出更好的股票吗？</h2><a class="btn" href="#overview">研究回顾与下一步 →</a></div>' +
+          "<p>我们每月给股票排名，只买前 20%。在 2020–2022 年的开发模拟中，随机森林比三因子 Ridge 排得更准，扣费收益也更高，但两项都落后于单 EP。这组结果只覆盖三因子基线，新因子、提升树和成本优化尚未验证。</p>" +
           '<nav id="tiers">' +
           ["基础", "深化", "储备"]
             .map(
@@ -651,8 +656,8 @@
                 " ↗</a>",
             )
             .join("") +
-          '<a href="#plan">V2 八组实验与验收 →</a></nav></div>' +
-          '<div class="row"><h2>选股排得更准，扣费后能多赚多少？</h2><a href="#findings">读基线解读 →</a></div>' +
+          '<a href="#plan">八组实验与验收 →</a></nav></div>' +
+          '<div class="row"><h2>选股排得更准，扣费后能多赚多少？</h2><a href="#findings">查看当前结果 →</a></div>' +
           '<p class="muted" id="scope" style="margin:10px 0 16px"></p>' +
           '<div class="stats" id="stats"></div>' +
           '<div class="pair"><div class="box"><div class="row"><h2>月度 Rank IC</h2><a href="#guide">怎么看排名 →</a></div><nav><label>排序对照　<select id="model" aria-label="排序对照"><option value="P1">P1 · 增加因子</option><option value="P2" selected>P2 · 更换模型</option><option value="benchmark">参照 · 单 EP 与等权合成</option>' +
@@ -684,7 +689,7 @@
           '<nav><label>每侧费用　<select id="fee"><option>0</option><option>5</option><option selected>10</option><option>20</option><option>50</option></select> bp</label>' +
           '<label>缺失收益　<select id="shock"><option value="median">当月中位数</option><option value="down30">−30%</option><option value="up30">+30%</option></select></label></nav>' +
           '<div class="scroll"><table><thead><tr><th>选股与持仓</th><th>年化复合收益</th><th>月均双边换手</th><th>最大回撤</th></tr></thead><tbody id="perf"></tbody></table></div><p id="effect" style="margin-top:14px"></p><small>普通买前 20%，缓冲允许原持仓留到前 30%。首期计费，期末按市值。来源为 dev2main01。</small></div>' +
-          '<div class="note"><strong>正式测试尚未启动。</strong> 2023–2025 年信号留作后续检验。交易模拟采用理想成交假设，共同池有 125 条持有期收益待查。</div>' +
+          '<div class="note"><strong>正式测试仍封存。</strong> 2023–2025 年信号留作后续检验。交易模拟采用理想成交假设，共同池有 125 条持有期收益待查。</div>' +
           '<h2 class="section">研究文库</h2><div class="grid">' +
           [
             ["roadmap", "研究动机、任务依赖和复核方法"],
@@ -890,9 +895,7 @@
             (t) =>
               (!$("team").value || t.module === $("team").value) &&
               (!$("tier").value || t.priority === $("tier").value) &&
-              ($("state").value === "可认领"
-                ? t.ready
-                : !$("state").value || t.status === $("state").value) &&
+              (!$("state").value || stage(t) === $("state").value) &&
               (exact
                 ? t.id.toLowerCase() === q
                 : [
@@ -933,7 +936,7 @@
                     : "";
                 return `<div class="box task">
                   <div class="row"><a class="mono" href="#tasks/${t.id}">${t.id} · ${t.module} · ${t.experiment}</a>${status(t)}</div>
-                  <h3>${t.title}</h3><small>${t.priority} · ${t.ready ? "可认领" : deps ? "等待 " + deps : t.status}</small>
+                  <h3>${t.title}</h3><small>${t.priority}${deps ? " · 等待 " + deps : ""}</small>
                   <p><b>输入</b>　${t.inputs}<br><b>验收</b>　${t.acceptance}</p>${proof}
                   <div class="row"><label><input type="checkbox" data-id="${t.id}"> 我已核读</label><a href="${repo}/issues?q=is%3Aissue+${t.id}">查认领 ↗</a>${action}</div>
                 </div>`;
@@ -1042,7 +1045,7 @@
         else if (k === "tasks") board(id);
         else if (k === "results")
           view.innerHTML =
-            '<div class="row"><h1>V1 交互报告</h1><a class="btn" href="validation.html" target="_blank" rel="noopener">独立窗口 ↗</a></div><iframe title="V1 验证与交易情景" src="validation.html"></iframe>';
+            '<div class="row"><h1>历史对照 · 初次交互报告</h1><a class="btn" href="validation.html" target="_blank" rel="noopener">独立窗口 ↗</a></div><p class="note">本报告用整段验证期选参。当前研究按年选参，已有结果见<a href="#findings">当前结果</a>。</p><iframe title="初次验证与交易情景" src="validation.html"></iframe>';
         else doc(k);
         window.scrollTo(0, 0);
         if (id && $("sec" + id)) $("sec" + id).scrollIntoView();

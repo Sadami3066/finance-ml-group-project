@@ -1,0 +1,413 @@
+[
+  {
+    "id": "tidy-before",
+    "purpose": "整理前检查双线目录与十二项历史指纹",
+    "started": "2026-12-23T20:31:57+08:00",
+    "finished": "2026-12-23T20:31:57+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "370fe227270636bf0444c1ba8e423646677b3bcb817363e71fd52912419ab5b4",
+    "dirty": false,
+    "input_hashes": [
+      "e5256794eff5ec0bbec7e6a54970e24358ad142bc3e0814d0e41d6ab779feb00"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "tidy-before-verify",
+    "purpose": "整理前用本地冻结明细验证原有算术和历史输入",
+    "started": "2026-12-23T20:31:57+08:00",
+    "finished": "2026-12-23T20:31:58+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "0f336e90b1aa6a9fb0bd8aabee912d13ec7034ec8f1199e5a468e532ec5cd34b",
+    "dirty": false,
+    "input_hashes": [
+      "193f9b1abc9c005941f727a7a8f14f26362c6281930ead56a1782d278968620f"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "tidy-before-test",
+    "purpose": "测试迁移前程序",
+    "started": "2026-12-23T20:31:58+08:00",
+    "finished": "2026-12-23T20:32:00+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "5dc90a560ea250acb8f13a282c59f041cbf5dab0ca7d92c9c506178d2a2ef7ee",
+    "dirty": false,
+    "input_hashes": [
+      "93cfb7d61b973f60a38b1e0b5afe61875b1f9f415173cbced5e84b803cb25707",
+      "cd24df18b79f231f37bad8a0f25b9ed259b182f9bfb259f1a9ba10be14139e1a",
+      "e83d05215f0717ae40d7aaffcfb38c3deadec0da143c05d03fd09c80e511ca4e"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "tidy-train",
+    "purpose": "隔离目录用已有缓存重建基准特征及候选，验证迁移可复现性",
+    "started": "2026-12-23T20:33:46+08:00",
+    "finished": "2026-12-23T20:35:11+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "54753691736a1cafa52d3671c2399c8781ffc883d85fdf5568c7483d4e7f67a9",
+    "dirty": true,
+    "input_hashes": [
+      "002062fe42200374c820edadc6867f4544a1ed738252fc7d9c4862f9d75a4731",
+      "134eb348d1e5df6e394f754d627766eb1db0d38c9f4e4d9374d8faa4ab87d9a1",
+      "1a3689df471cab4a6ec0f0962d6ec059aa145f7cdf1ac27ee0712fe154679827",
+      "38eecc283bc3b9f7ec326d34bb5efaeea4a3d0602a2cc0a33ecee6fbcc653ac4",
+      "51eecb57f21dcc92110bd5028271d7bb3a17b9790b8f9885852395c83184aded",
+      "763606d3f79e8d85c9e40cd9335883ddf3cd46c1dc01805b7533f327ef2516db",
+      "a0ef37b17bc085f0afb2604e0f38441ae5344c887d74b3215147a14eb97d27ef",
+      "a213ed9c4027e11d9d1de9dc098e064d7764da5dd7ed82250ad3c97009725601",
+      "a91e508879c0f055a37d641244d2ec61cb7d87dea3e2757928a34fe13a47862c",
+      "abfb61cf064e12e53295965a843683a81b8e251b458fd3e7df359fc6927151fe",
+      "b31052d6fa2322219d5f1e07a4b9dfeab8d71a12b06d349c4b27cf3d69e52305",
+      "bdf80d3f62a36700f5ce02ff0d8edfcd47138e90b9caa28c1a5aa9f54ae2ef73",
+      "cb50bef191a0a9382a563db1e54d885b1dbb050d7ea377878161197a8ff1bae2",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "eb1b8c1f16b3e98fb7f409943e8996158f23f6b96aa6315d1960e8546a098eaa",
+      "f01a42fa85b09ce7bd0478e0deba2368815e44ecca0fa85ef62607ebe2ecff3a"
+    ],
+    "output_hashes": [
+      "e317ddadf9b126badd24f9925f41f18f737545051ecd04028045e2ec33c7bab0"
+    ]
+  },
+  {
+    "id": "tidy-eval",
+    "purpose": "隔离目录复核首次开发评估和交易路径",
+    "started": "2026-12-23T20:35:11+08:00",
+    "finished": "2026-12-23T20:35:14+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "254f11225bf5595750d9309d9c3ebf266e90984374f11fb33c03062af2f8e852",
+    "dirty": true,
+    "input_hashes": [
+      "3ab084e8fad65e187559271863acc0a2e21f4e96e7291b871d72966d0da9e4ee"
+    ],
+    "output_hashes": [
+      "603ff914fc045f4fe8ec9574d70cd3cc5ccffd396b890e1b252b94e3232c781a"
+    ]
+  },
+  {
+    "id": "tidy-pilot",
+    "purpose": "核实离线历史交互报告可从源码重建",
+    "started": "2026-12-23T20:35:15+08:00",
+    "finished": "2026-12-23T20:35:16+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "0f336e90b1aa6a9fb0bd8aabee912d13ec7034ec8f1199e5a468e532ec5cd34b",
+    "dirty": true,
+    "input_hashes": [
+      "603ff914fc045f4fe8ec9574d70cd3cc5ccffd396b890e1b252b94e3232c781a"
+    ],
+    "output_hashes": [
+      "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
+    ]
+  },
+  {
+    "id": "tidy-fit",
+    "purpose": "按原始开发配置核验迁移后的逐年拟合入口",
+    "started": "2026-12-23T20:35:16+08:00",
+    "finished": "2026-12-23T20:36:56+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "b301edca3e6d11807c3e37f8c5c9fd1717b3d5572b1dfc6f2dd567ab2ac654cf",
+    "dirty": true,
+    "input_hashes": [
+      "134eb348d1e5df6e394f754d627766eb1db0d38c9f4e4d9374d8faa4ab87d9a1",
+      "38eecc283bc3b9f7ec326d34bb5efaeea4a3d0602a2cc0a33ecee6fbcc653ac4",
+      "e317ddadf9b126badd24f9925f41f18f737545051ecd04028045e2ec33c7bab0"
+    ],
+    "output_hashes": [
+      "71871ff77dadd40a222e3df98ea335b81035136e6b8c010a9a5000d3505e5ba9"
+    ]
+  },
+  {
+    "id": "tidy-replay",
+    "purpose": "从隔离复算的预测重放既有四项比较",
+    "started": "2026-12-23T20:36:56+08:00",
+    "finished": "2026-12-23T20:36:59+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty": true,
+    "input_hashes": [
+      "1a3689df471cab4a6ec0f0962d6ec059aa145f7cdf1ac27ee0712fe154679827",
+      "71871ff77dadd40a222e3df98ea335b81035136e6b8c010a9a5000d3505e5ba9"
+    ],
+    "output_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "49dbb8216edc6cab5ed55de8abe3a70a860538d29c45e66c1384a279a7ae83c6",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "9a4d3909ae125636f9cc7dad723668e4dfee141590dd9773d672701fd560bc9f",
+      "a51e6ae488ed304c6ff8b4b5ee0ef9b799d71107dfb1b9baa00e2a189347f9a2",
+      "f3a34959cbf540fbf9f60dc8ff46aa6c85f1cd16a83e836bcffb913c452a5a2d"
+    ]
+  },
+  {
+    "id": "tidy-compare",
+    "purpose": "复跑六张表与公开基线逐字节比较",
+    "started": "2026-12-23T20:36:59+08:00",
+    "finished": "2026-12-23T20:36:59+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty": true,
+    "input_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "49dbb8216edc6cab5ed55de8abe3a70a860538d29c45e66c1384a279a7ae83c6",
+      "49dbb8216edc6cab5ed55de8abe3a70a860538d29c45e66c1384a279a7ae83c6",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "9a4d3909ae125636f9cc7dad723668e4dfee141590dd9773d672701fd560bc9f",
+      "9a4d3909ae125636f9cc7dad723668e4dfee141590dd9773d672701fd560bc9f",
+      "a51e6ae488ed304c6ff8b4b5ee0ef9b799d71107dfb1b9baa00e2a189347f9a2",
+      "a51e6ae488ed304c6ff8b4b5ee0ef9b799d71107dfb1b9baa00e2a189347f9a2",
+      "f3a34959cbf540fbf9f60dc8ff46aa6c85f1cd16a83e836bcffb913c452a5a2d",
+      "f3a34959cbf540fbf9f60dc8ff46aa6c85f1cd16a83e836bcffb913c452a5a2d"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "tidy-prices",
+    "purpose": "从已有独立样本核对报价抽查工具搬迁后覆盖范围",
+    "started": "2026-12-23T20:37:55+08:00",
+    "finished": "2026-12-23T20:37:56+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "bfee737fd479f873d653657ba0cbf49a2e57a715c07c8d22a52a52354bad38cf",
+    "dirty": true,
+    "input_hashes": [
+      "53ceb6ae638304bb50b1bd66d9b1f001d041a7af15c56db81782027bfc5e1b75",
+      "822bb24dac504d1290ec4e59629d8d9216ed77dc0317c01a3656d7a711dd4a50",
+      "c56718d32c569850bf56ad630e6755b04b2a7c14be3ac0456f32db4ea4952845"
+    ],
+    "output_hashes": [
+      "837d5e221a31147079a178834a855ba243b5da9316e5d8e8d1251bb769e53616"
+    ]
+  },
+  {
+    "id": "tidy-results",
+    "purpose": "逐月复核公开结果、选参和净值守恒",
+    "started": "2026-12-23T20:37:55+08:00",
+    "finished": "2026-12-23T20:37:55+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "97d981dd2ddd31275424a7dbcac2623cd06477aea75b7d3d00bbf0d4610ed9af",
+    "dirty": true,
+    "input_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "49dbb8216edc6cab5ed55de8abe3a70a860538d29c45e66c1384a279a7ae83c6",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "9a4d3909ae125636f9cc7dad723668e4dfee141590dd9773d672701fd560bc9f",
+      "a51e6ae488ed304c6ff8b4b5ee0ef9b799d71107dfb1b9baa00e2a189347f9a2",
+      "f3a34959cbf540fbf9f60dc8ff46aa6c85f1cd16a83e836bcffb913c452a5a2d"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "tidy-review-local",
+    "purpose": "验证迁移后仍可核对历史逐股缓存与原始基准账本",
+    "started": "2026-12-24T15:21:29+08:00",
+    "finished": "2026-12-24T15:21:31+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "0f336e90b1aa6a9fb0bd8aabee912d13ec7034ec8f1199e5a468e532ec5cd34b",
+    "dirty": true,
+    "input_hashes": [
+      "193f9b1abc9c005941f727a7a8f14f26362c6281930ead56a1782d278968620f"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "tidy-tasks",
+    "purpose": "从任务登记生成研究任务和依赖入口",
+    "started": "2026-12-23T20:37:44+08:00",
+    "finished": "2026-12-23T20:37:44+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "298c469f7a43e2f2acb0a7d771a29d469be78e1d554453d761f63b28f3e7fd9b",
+    "dirty": true,
+    "input_hashes": [
+      "11c70442c81f86ea8416978e27207ae8e4c61a2c978d4c6631b4900a53e0f937",
+      "1bebcc0f388a784ceb0813dd39debbeab34b3ce89cf331dbd5b8cf7af907e643"
+    ],
+    "output_hashes": [
+      "16d7f896c514c0fe8fae4e1475e0054be8e7d9aeb75c2c177ff4d1622a3e4d5f"
+    ]
+  },
+  {
+    "id": "tidy-review",
+    "purpose": "从当前六表生成逐年复核说明",
+    "started": "2026-12-23T20:37:44+08:00",
+    "finished": "2026-12-23T20:37:44+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "a0ff5efe37d42b7ec99c661235fc4a61b884ded0ee8ab0f87ff705fbafea9878",
+    "dirty": true,
+    "input_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "3b30f20193a6af21bb76ea61d172c4f69c20487396d734f3f1d264d2442e9b78",
+      "49dbb8216edc6cab5ed55de8abe3a70a860538d29c45e66c1384a279a7ae83c6",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "9a4d3909ae125636f9cc7dad723668e4dfee141590dd9773d672701fd560bc9f",
+      "a51e6ae488ed304c6ff8b4b5ee0ef9b799d71107dfb1b9baa00e2a189347f9a2",
+      "f3a34959cbf540fbf9f60dc8ff46aa6c85f1cd16a83e836bcffb913c452a5a2d"
+    ],
+    "output_hashes": [
+      "466c4873b8c0dc1d66c141fef319c8762a5c005ea5efcbf92a19999274801d80"
+    ]
+  },
+  {
+    "id": "tidy-check",
+    "purpose": "初查全库链接、摘要、任务与历史指纹",
+    "started": "2026-12-23T20:37:44+08:00",
+    "finished": "2026-12-23T20:37:44+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "7e01c0d46bba1a431605a592e4ed2b2be65d1319877d5a44c55f74db8c3129c2",
+    "dirty": true,
+    "input_hashes": [
+      "376dc637e3c6491b9d51c01d38b4b96438a59ce6c53eddb2a74afdab9edbfc13",
+      "a84648a01f9b7e994a2921d3e8c50044aefda6eda1d4c2d813faffe4e997b93a"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "tidy-lint",
+    "purpose": "检查研究代码、审计、任务、工作台和测试",
+    "started": "2026-12-23T20:37:53+08:00",
+    "finished": "2026-12-23T20:37:53+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "failed",
+    "returncode": 1,
+    "runner_sha256": "80fd33a31bf097ca5486fcda4b64a68cab48d1ae3ea1f59466368b7f4c081703",
+    "log_sha256": "397c28709866a0340263aaa9224dda58b0aab0f3c92604a3934c91475b7e51b0",
+    "dirty": true,
+    "input_hashes": [],
+    "output_hashes": []
+  },
+  {
+    "id": "tidy-lint2",
+    "purpose": "修正初检的作用域、异常与格式问题，复核全部 Python 源文件",
+    "started": "2026-12-23T20:38:44+08:00",
+    "finished": "2026-12-23T20:38:44+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "dirty": true,
+    "input_hashes": [],
+    "output_hashes": []
+  },
+  {
+    "id": "tidy-lint3",
+    "purpose": "最终复查研究代码、页面构建、任务与留档工具",
+    "started": "2026-12-24T15:21:31+08:00",
+    "finished": "2026-12-24T15:21:31+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "dirty": true,
+    "input_hashes": [],
+    "output_hashes": []
+  },
+  {
+    "id": "tidy-site3",
+    "purpose": "构建整理后的研究总览、方法与当前结果",
+    "started": "2026-12-24T15:21:31+08:00",
+    "finished": "2026-12-24T15:21:31+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty": true,
+    "input_hashes": [
+      "143802512b35a5af013cad8e80f263659a4d975db962afdb109c782a1dad2603",
+      "42fda8a4c9afc9cfaf2bdd3c7fc9e96c0b756330fc4fc0e7f287d8b734a749f8",
+      "72f98be5d89cf7cfb96eb2b7fd4570c483fe5eff1a350df9013fb95288884fed",
+      "c896c0366a1910af88281e59e77da49140e409ff64b1bfb20c5720806c1d7df4",
+      "dbf589ea5d54d8df437f7eb6522750f5e93a23733cf100e44a76eeac502df7c2",
+      "dff46237cee8999b98906db24c33227999c6f02946bcf10dcb44dc6f796c5ce9",
+      "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
+    ],
+    "output_hashes": [
+      "9402028bafd8fe416278bc94e449ffea162b0db82dde1b414729fa4d4e6c263b",
+      "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
+    ]
+  },
+  {
+    "id": "tidy-browser2",
+    "purpose": "重新验证两种屏幕的页面、任务及数据展示",
+    "started": "2026-12-24T15:21:31+08:00",
+    "finished": "2026-12-24T15:21:35+08:00",
+    "commit": "c788cdd4bc89cf92df7720eaccf5518111dcbc98",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "61511639c781d9ef473d30812ef5d903b811cc5c5099aa113b8de359c11c10a6",
+    "dirty": true,
+    "input_hashes": [
+      "9402028bafd8fe416278bc94e449ffea162b0db82dde1b414729fa4d4e6c263b",
+      "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
+    ],
+    "output_hashes": []
+  }
+]
