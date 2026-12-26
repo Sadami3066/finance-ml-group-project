@@ -14,9 +14,9 @@
 | [M05](https://sadami3066.github.io/finance-ml-group-project/#tasks/M05) 独立复算信息与模型增量 | B1 | 可认领 | monthly_ic、paired。交 P1、P2 逐月差、分年均值、胜出月份和去掉最佳月的变化，保留负结果。 |
 | [P03](https://sadami3066.github.io/finance-ml-group-project/#tasks/P03) 独立复算净收益与换手 | T1 | 可认领 | trades_base、portfolios。交 P3、P4 月差、换手、毛净年化和费率对照，核对缺失假设是否改变方向。 |
 | [D06](https://sadami3066.github.io/finance-ml-group-project/#tasks/D06) 确认课堂数据用途与独立替代 | 来源 | 已完成 · [依据](../docs/DATA_SOURCES.md) | 课程数据包指纹与组内确认的提交规则。区分小组使用、统一提供和再分发三种许可。交授权依据或未确认清单，明确独立重建路径。 |
-| [D01](https://sadami3066.github.io/finance-ml-group-project/#tasks/D01) 核查原始年报与修订 | 来源 | 可认领 | 公告原件、报告期和更新时间。交原披露、更正、迟报各一条时间线，标出无法还原的数值及受影响比例。 |
+| [D01](https://sadami3066.github.io/finance-ml-group-project/#tasks/D01) 核查原始年报与修订 | 来源 | 待复核 · [依据](../output/report/provenance/README.md) | 公告原件、报告期和更新时间。交原披露、更正、迟报各一条时间线，标出无法还原的数值及受影响比例。 |
 | [D02](https://sadami3066.github.io/finance-ml-group-project/#tasks/D02) 追踪 125 条持有期收益缺口 | 来源 | 待复核 · [依据](../output/report/gaps/README.md) | D05 缺失清单、交易日状态、停复牌与变更公告。复核 29 条买入端与 96 条卖出端停牌，核对代码变更、持仓权重、跨月冻结及期末未结算头寸。退市、清算与其他未知项单列。 |
-| [D03](https://sadami3066.github.io/finance-ml-group-project/#tasks/D03) 独立重建日行情与月度标签 | 来源 | 可认领 | 历史名单、日历、复权与成交字段。按数据来源方案先分层核对 30 只，交未匹配数、异常回查和全量覆盖清单。抽样不能替代全量日面板。 |
+| [D03](https://sadami3066.github.io/finance-ml-group-project/#tasks/D03) 独立重建日行情与月度标签 | 来源 | 进行中 · [依据](../output/report/provenance/README.md) | 历史名单与日历，30 只分层样本和 55 个超差持有期。待补全市场覆盖与复权来源。按数据来源方案先分层核对 30 只，交未匹配数、异常回查和全量覆盖清单。抽样不能替代全量日面板。 |
 | [M01](https://sadami3066.github.io/finance-ml-group-project/#tasks/M01) 逐股复核初次验证 | B0 | 待复核 · [依据](../docs/PILOT.md) | 初次验证指纹及有权限的本地明细。独立核对股票月键、六组得分、并列名次和每月有效对数。 |
 | [M02](https://sadami3066.github.io/finance-ml-group-project/#tasks/M02) 复核向前选参与过拟合 | B1 | 待复核 · [依据](../output/tables/folds.csv) | folds、candidate_ic、monthly_ic。重选三年参数，列出最后标签终点，比较训练、内层和外层表现，说明不同年份变化。 |
 | [P01](https://sadami3066.github.io/finance-ml-group-project/#tasks/P01) 核对交易账本与现金守恒 | T1 | 待复核 · [依据](../output/tables/trades_base.csv) | 交易明细、费用和持仓规则。手算建仓、权重漂移、先卖后买和缓冲保留各一例，列出交易前后资产差。 |

@@ -180,7 +180,7 @@ def trade(assets, cash, ids, blocked):
     return post, max(0, cash), buy, sell, np.where(blocked, locked, 0)
 
 
-def replay(v, nodes, targets, dest):
+def replay(v, nodes, targets, dest, reference="output/tables/trades_base.csv"):
     y = v.pivot(index="ym", columns="ts_code", values=Y)
     state = nodes.pivot(index="date", columns="ts_code", values="state").reindex(
         columns=y.columns
@@ -252,7 +252,7 @@ def replay(v, nodes, targets, dest):
                         )
                     )
     ledger = pd.DataFrame(results)
-    base = pd.read_csv("output/tables/trades_base.csv", dtype={"ym": str})
+    base = pd.read_csv(reference, dtype={"ym": str})
     keys = ["score", "policy", "ym"]
     metrics = ["ret", "nav", "turnover", "cash"]
 

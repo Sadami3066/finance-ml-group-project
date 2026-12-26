@@ -1,0 +1,8 @@
+group,reason,size,max
+exceptions,no_factor_change,16,4.5842736
+exceptions,other_factor,17,4.735955
+exceptions,raw_matches,1,43.815865
+sample,no_factor_change,10,3.5365678
+sample,other_factor,11,8.1135118
+sample,unpaired,329,
+sample,within,730,0.68163892

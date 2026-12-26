@@ -80,7 +80,7 @@ def choose(history, grid):
     return max(m[m >= m.max() - TOL].index, key=grid.get)
 
 
-def estimate(p, out, workers):
+def estimate(p, out, workers, *, first_changed_month=None):
     dest = out / "base"
     dest.mkdir()
     folds = {y: fold(p, y) for y in range(DEV["inner_start"], 2023)}
@@ -127,6 +127,12 @@ def estimate(p, out, workers):
     grid_scores["EQ3"] = p[X].mean(axis=1)
     grid_scores.to_parquet(dest / "grid.parquet", index=False)
     pilot = pd.read_parquet("runs/baseline/candidates.parquet").set_index(KEY)
+    # A documented vintage correction can change all subsequent fits. The
+    # unchanged prefix must still reproduce every original candidate score.
+    if first_changed_month is not None:
+        pilot = pilot[pilot.index.get_level_values("ym") < first_changed_month]
+        if pilot.empty:
+            raise ValueError("Missing historical comparison period")
     np.testing.assert_allclose(
         grid_scores.set_index(KEY).loc[pilot.index, grid],
         pilot[grid],

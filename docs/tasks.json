@@ -52,12 +52,12 @@
     "module": "数据",
     "priority": "基础",
     "experiment": "来源",
-    "status": "计划",
+    "status": "待复核",
     "needs": [],
     "title": "核查原始年报与修订",
     "inputs": "公告原件、报告期和更新时间",
     "acceptance": "交原披露、更正、迟报各一条时间线，标出无法还原的数值及受影响比例。",
-    "evidence": ""
+    "evidence": "output/report/provenance/README.md"
   },
   {
     "id": "D02",
@@ -76,12 +76,12 @@
     "module": "数据",
     "priority": "基础",
     "experiment": "来源",
-    "status": "计划",
+    "status": "进行中",
     "needs": [],
     "title": "独立重建日行情与月度标签",
-    "inputs": "历史名单、日历、复权与成交字段",
+    "inputs": "历史名单与日历，30 只分层样本和 55 个超差持有期。待补全市场覆盖与复权来源",
     "acceptance": "按数据来源方案先分层核对 30 只，交未匹配数、异常回查和全量覆盖清单。抽样不能替代全量日面板。",
-    "evidence": ""
+    "evidence": "output/report/provenance/README.md"
   },
   {
     "id": "M01",

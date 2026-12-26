@@ -689,7 +689,7 @@
           '<nav><label>每侧费用　<select id="fee"><option>0</option><option>5</option><option selected>10</option><option>20</option><option>50</option></select> bp</label>' +
           '<label>缺失收益　<select id="shock"><option value="median">当月中位数</option><option value="down30">−30%</option><option value="up30">+30%</option></select></label></nav>' +
           '<div class="scroll"><table><thead><tr><th>选股与持仓</th><th>年化复合收益</th><th>月均双边换手</th><th>最大回撤</th></tr></thead><tbody id="perf"></tbody></table></div><p id="effect" style="margin-top:14px"></p><small>普通买前 20%，缓冲允许原持仓留到前 30%。首期计费，期末按市值。来源为 dev2main01。</small></div>' +
-          '<div class="note"><strong>正式测试仍封存。</strong> 2023–2025 年信号留作后续检验。本表采用理想成交假设。125 条缺失均涉及停牌，<a href="#findings">查看停牌复算</a>。</div>' +
+          '<div class="note"><strong>正式测试仍封存。</strong> 2023–2025 年信号留作后续检验。原基线含 24 条事后更正的 ROE，采用理想成交假设。<a href="#findings">查看修正重训和停牌复算</a>。</div>' +
           '<h2 class="section">研究文库</h2><div class="grid">' +
           [
             ["roadmap", "研究动机、任务依赖和复核方法"],
@@ -717,7 +717,7 @@
           n.toLocaleString() +
           " 个股票月 · " +
           valid.toLocaleString() +
-          " 条可评价。下列数值为月均配对差，P3、P4 按每侧 10 bp 和缺失收益中位数计算。";
+          " 条可评价。下列数值为修正 ROE 前的月均配对差，P3、P4 按每侧 10 bp 和缺失收益中位数计算。";
         const signed = (v, digits = 4) =>
           (v > 0 ? "+" : "") + v.toFixed(digits);
         $("stats").innerHTML = [

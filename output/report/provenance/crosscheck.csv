@@ -1,0 +1,6 @@
+group,reason,n,matched,raw_equal,panel_ok,bao_ok
+exceptions,no_factor_change,16,16,16,0,0
+exceptions,other_factor,17,17,17,1,1
+exceptions,raw_matches,1,1,1,0,1
+sample,no_factor_change,10,10,10,0,0
+sample,other_factor,11,11,11,0,0
