@@ -394,6 +394,13 @@
       th {
         background: #eff5f6;
       }
+      @media (max-width: 600px) {
+        #costLab { padding: 12px; }
+        #costLab table { min-width: 0; font-size: 12px; }
+        #costLab th, #costLab td { padding: 9px 3px; }
+        #costLab td:not(:first-child) { white-space: nowrap; }
+        #costLab th:first-child { width: 33%; }
+      }
       .toc {
         padding: 12px 18px;
         background: #f1f6f6;
@@ -577,6 +584,7 @@
         plan: "实验计划",
         guide: "概念手册",
         findings: "当前结果",
+        extension: "模型扩展",
         baseline: "基线复核表",
         pilot: "初次验证",
         results: "初次交互报告",
@@ -642,7 +650,7 @@
             "模型比较、交易成本与换手控制的样本外研究",
           ) +
           '<div class="box program"><div class="row"><h2>增加因子、换用机器学习，能选出更好的股票吗？</h2><a class="btn" href="#overview">研究回顾与下一步 →</a></div>' +
-          "<p>我们每月给股票排名，只买前 20%。在 2020–2022 年的开发模拟中，随机森林比三因子 Ridge 排得更准，扣费收益也更高，但两项都落后于单 EP。这组结果只覆盖三因子基线，新因子、提升树和成本优化尚未验证。</p>" +
+          "<p>我们每月给股票排名，只买前 20%。在 2020–2022 年的开发模拟中，随机森林比三因子 Ridge 排得更准，扣费收益也更高，但两项都落后于单 EP。新加入的 LightGBM 回归在免手续费时年化高于单 EP，每侧 5 bp 时两者次序反转。</p>" +
           '<nav id="tiers">' +
           ["基础", "深化", "储备"]
             .map(
@@ -656,7 +664,7 @@
                 " ↗</a>",
             )
             .join("") +
-          '<a href="#plan">八组实验与验收 →</a></nav></div>' +
+          '<a href="#extension">比较提升树和排序模型 →</a><a href="#plan">八组实验与验收 →</a></nav></div>' +
           '<div class="row"><h2>选股排得更准，扣费后能多赚多少？</h2><a href="#findings">查看当前结果 →</a></div>' +
           '<p class="muted" id="scope" style="margin:10px 0 16px"></p>' +
           '<div class="stats" id="stats"></div>' +
@@ -964,6 +972,33 @@
         };
         render();
       }
+      function modelComparison(toc) {
+        const box = document.createElement("section");
+        box.className = "box";
+        box.id = "costLab";
+        box.innerHTML =
+          '<h3>交易费用怎样改变模型表现？</h3>' +
+          '<nav><label>每侧费用　<select id="modelFee"><option>0</option><option>5</option><option selected>10</option><option>20</option><option>50</option></select> bp</label>' +
+          '<label>持仓　<select id="modelRule"><option value="standard">普通前 20%</option><option value="buffer">缓冲至 30%</option></select></label></nav>' +
+          '<p id="modelDelta" aria-live="polite"></p>' +
+          '<div class="scroll"><table><thead><tr><th>模型</th><th>复合年化</th><th>月均换手</th><th>最大回撤</th></tr></thead><tbody id="modelRows"></tbody></table></div>' +
+          '<small>修正后的开发样本 · 理想成交 · 缺失收益用当月中位数 · 下方正文固定为普通持仓每侧 10 bp</small>';
+        toc.after(box);
+        const labels = {EP:"单 EP",EQ3:"三因子等权",RIDGE3:"Ridge",RF3:"随机森林",GB:"LightGBM 回归",LAMBDA:"LambdaMART",MATCHED:"排序沿用回归参数"};
+        const pct = (v) => (100*v).toFixed(2)+"%";
+        function update() {
+          const get = (key) => data.panel.extension[[key,$("modelRule").value,$("modelFee").value].join("_")];
+          const diff = 100*(get("GB")[0]-get("EP")[0]);
+          $("modelDelta").textContent = "LightGBM 回归相对单 EP 的复合年化差为 " + (diff>0 ? "+" : "") + diff.toFixed(2) + " 个百分点。";
+          $("modelRows").innerHTML = Object.keys(labels).map((key) => {
+            const [ret,turn,dd] = get(key);
+            const width = Math.min(100, Math.max(0,ret*400));
+            return '<tr><td>'+labels[key]+'</td><td style="background:linear-gradient(to right,#d5eee6 '+width+'%,transparent '+width+'%)">'+pct(ret)+'</td><td>'+pct(turn)+'</td><td>'+pct(dd)+'</td></tr>';
+          }).join("");
+        }
+        $("modelRule").onchange = $("modelFee").onchange = update;
+        update();
+      }
       function doc(k) {
         view.innerHTML =
           '<nav><input id="search" type="search" placeholder="在本文中搜索" aria-label="在本文中搜索"><button id="next">下一处</button><small id="hits"></small><button id="print">打印 / PDF</button></nav><article id="paper">' +
@@ -987,6 +1022,7 @@
           t.before(wrap);
           wrap.append(t);
         });
+        if (k === "extension") modelComparison(toc);
         let cur = -1,
           hits = [];
         $("search").oninput = () => {
@@ -1000,7 +1036,7 @@
           let walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT),
             nodes = [];
           while (walker.nextNode())
-            if (!walker.currentNode.parentElement.closest(".toc"))
+            if (!walker.currentNode.parentElement.closest(".toc, #costLab"))
               nodes.push(walker.currentNode);
           if (q)
             for (const n of nodes) {

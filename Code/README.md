@@ -4,6 +4,8 @@
 
 **后续研究先按[年报修正步骤](../records/operations/provenance.md)重训。** 以下命令用于复现原始比较，其中 24 行 ROE 含后续更正值。修正输入和输出与原始文件分开保存。
 
+[提升树回归与排序扩展的复现步骤](../records/operations/models.md)单独安装 LightGBM，沿用修正后的开发面板。
+
 ## 1. 复核公开结果
 
 `python3 tools/check.py` 只用标准库，核对入口、任务、基线复核表和 README 数值。进一步复算年度选参、收益和换手需要研究依赖，参考环境为 Python 3.12.14。以下示例使用 uv，也可用 `python3 -m venv .venv` 和 `.venv/bin/python -m pip install -r requirements.txt`。

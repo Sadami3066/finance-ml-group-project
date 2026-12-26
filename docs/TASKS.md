@@ -18,7 +18,7 @@
 | [D02](https://sadami3066.github.io/finance-ml-group-project/#tasks/D02) 追踪 125 条持有期收益缺口 | 来源 | 待复核 · [依据](../output/report/gaps/README.md) | D05 缺失清单、交易日状态、停复牌与变更公告。复核 29 条买入端与 96 条卖出端停牌，核对代码变更、持仓权重、跨月冻结及期末未结算头寸。退市、清算与其他未知项单列。 |
 | [D03](https://sadami3066.github.io/finance-ml-group-project/#tasks/D03) 独立重建日行情与月度标签 | 来源 | 进行中 · [依据](../output/report/provenance/README.md) | 历史名单与日历，30 只分层样本和 55 个超差持有期。待补全市场覆盖与复权来源。按数据来源方案先分层核对 30 只，交未匹配数、异常回查和全量覆盖清单。抽样不能替代全量日面板。 |
 | [M01](https://sadami3066.github.io/finance-ml-group-project/#tasks/M01) 逐股复核初次验证 | B0 | 待复核 · [依据](../docs/PILOT.md) | 初次验证指纹及有权限的本地明细。独立核对股票月键、六组得分、并列名次和每月有效对数。 |
-| [M02](https://sadami3066.github.io/finance-ml-group-project/#tasks/M02) 复核向前选参与过拟合 | B1 | 待复核 · [依据](../output/tables/folds.csv) | folds、candidate_ic、monthly_ic。重选三年参数，列出最后标签终点，比较训练、内层和外层表现，说明不同年份变化。 |
+| [M02](https://sadami3066.github.io/finance-ml-group-project/#tasks/M02) 复核向前选参与过拟合 | B1 | 待复核 · [依据](../output/report/models/README.md) | folds、candidate_ic、monthly_ic。重选三年参数，列出最后标签终点，比较训练、内层和外层表现，说明不同年份变化。 |
 | [P01](https://sadami3066.github.io/finance-ml-group-project/#tasks/P01) 核对交易账本与现金守恒 | T1 | 待复核 · [依据](../output/tables/trades_base.csv) | 交易明细、费用和持仓规则。手算建仓、权重漂移、先卖后买和缓冲保留各一例，列出交易前后资产差。 |
 | [S02](https://sadami3066.github.io/finance-ml-group-project/#tasks/S02) 补齐文献阅读与方法对照 | 文献 | 可认领 | 文献索引及论文方法章节。交阅读卡，逐项记录基准、样本、成本、采用部分和差异。区分工作论文和正式发表研究。 |
 | [S03](https://sadami3066.github.io/finance-ml-group-project/#tasks/S03) 把排名、持仓和净收益对齐 | 诊断 | 可认领 | 六张开发表及基线复核说明。逐年整理 ICIR、正 IC 月份、毛净收益、同池主动收益与回撤。标记仍缺的分组、暴露和可交易性证据。 |
@@ -31,8 +31,8 @@
 | --- | --- | --- | --- |
 | [F01](https://sadami3066.github.io/finance-ml-group-project/#tasks/F01) 逐组增加风险与流动性因子 | F1 | 计划 · 等待 D03、D05 | 通过核查的日行情和共同池。先固定 Ridge，分别加入波动与反转、换手与非流动性。交原池旧模型、新池旧模型、新池新模型三列及覆盖。 |
 | [F02](https://sadami3066.github.io/finance-ml-group-project/#tasks/F02) 检查行业和规模暴露 | F2 | 计划 · 等待 D05 | 历史行业、市值与四组得分。统一处理四组得分并重排重放，交控制前后排序、持仓暴露、净值差。缺历史分类时停止解释。 |
-| [M06](https://sadami3066.github.io/finance-ml-group-project/#tasks/M06) 加入 LightGBM 回归 | M1 | 计划 · 等待 M02、D05 | 共同三因子、相同时间折与已登记参数。先和 Ridge、森林比较。交六组候选的全表、逐月预测、拟合差距、排序与高分组收益。 |
-| [M03](https://sadami3066.github.io/finance-ml-group-project/#tasks/M03) 比较回归与 LambdaMART 排序 | M2 | 计划 · 等待 M06 | 同一提升树框架和月份分组。只改学习目标。交分组单测、五级标签、排名相关、前 20% 命中、收益及换手。排序分不算收益误差。 |
+| [M06](https://sadami3066.github.io/finance-ml-group-project/#tasks/M06) 加入 LightGBM 回归 | M1 | 待复核 · 等待 M02、D05 · [依据](../output/report/models/README.md) | 共同三因子、相同时间折与已登记参数。先和 Ridge、森林比较。交六组候选的全表、逐月预测、拟合差距、排序与高分组收益。 |
+| [M03](https://sadami3066.github.io/finance-ml-group-project/#tasks/M03) 比较回归与 LambdaMART 排序 | M2 | 待复核 · 等待 M06 · [依据](../output/report/models/README.md) | 同一提升树框架和月份分组。只改学习目标。交分组单测、五级标签、排名相关、前 20% 命中、收益及换手。排序分不算收益误差。 |
 | [P04](https://sadami3066.github.io/finance-ml-group-project/#tasks/P04) 分解缓冲的收益和费用 | T1 | 计划 · 等待 P01、P03 | 普通与缓冲的同源预测及交易路径。比较相邻月排名、前 20% 留存、买卖额、费用和毛净差。分清持仓变化与费用拖累。 |
 | [P05](https://sadami3066.github.io/finance-ml-group-project/#tasks/P05) 比较有无成本惩罚的组合 | T2 | 计划 · 等待 P01、F02 | 校准收益、风险与上期真实模拟持仓。固定仓位、风险预算和成本，加入调仓惩罚。交样本外净表现、换手、暴露与不可行记录。 |
 | [P02](https://sadami3066.github.io/finance-ml-group-project/#tasks/P02) 区分决策频率与执行频率 | T2 | 计划 · 等待 D03、D02、P01 | 日行情、结算证据与交易规则。先固定月信号比较执行安排，再固定 20 日预测期比较月、周、日决策。交重叠标签剔除和共同月历结果。 |

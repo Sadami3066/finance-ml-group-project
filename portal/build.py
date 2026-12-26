@@ -39,6 +39,7 @@ def build():
         "roadmap": ROOT / "docs/README.md",
         "plan": ROOT / "docs/PLAN.md",
         "findings": ROOT / "output/README.md",
+        "extension": ROOT / "output/report/models/README.md",
         "baseline": ROOT / "output/REVIEW.md",
         "work": ROOT / "CONTRIBUTING.md",
         "pilot": ROOT / "docs/PILOT.md",
@@ -56,7 +57,7 @@ def build():
             ):
                 raise ValueError("Expected one bounded README overview")
             raw = "# 研究回顾与下一步\n\n" + raw.split(start)[1].split(end)[0].strip()
-        if name in ("roadmap", "baseline", "findings"):
+        if name in ("roadmap", "baseline", "findings", "extension"):
 
             def public_link(m, base=path.parent):
                 target = (base / m[2]).resolve()
@@ -115,6 +116,28 @@ def build():
         "n": sum(int(r["size"]) for r in months),
         "valid": sum(int(r["count"]) for r in months),
     }
+    # Publish only the five registered costs under the median assumption.
+    extension = {}
+    for row in csv.DictReader(
+        io.StringIO(read(ROOT / "output/report/models/costs.csv"))
+    ):
+        if row["assumption"] != "median":
+            continue
+        if (
+            row["score"]
+            not in ("EP", "EQ3", "RIDGE3", "RF3", "GB", "LAMBDA", "MATCHED")
+            or row["policy"] not in ("standard", "buffer")
+            or row["months"] != "36"
+            or row["bps"] not in ("0", "5", "10", "20", "50")
+        ):
+            raise ValueError("Unexpected extension scenario")
+        key = "_".join(row[name] for name in ("score", "policy", "bps"))
+        if key in extension:
+            raise ValueError("Duplicate extension path")
+        extension[key] = [float(row[name]) for name in ("cagr", "turnover", "drawdown")]
+    if len(extension) != 70:
+        raise ValueError("Incomplete cost comparison")
+    panel["extension"] = extension
     contrasts = list(csv.DictReader(io.StringIO(read(BASE / "paired.csv"))))
     if [r["pair"] for r in contrasts] != ["P1", "P2", "P3", "P4"]:
         raise ValueError("Expected only the four primary comparisons")

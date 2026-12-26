@@ -105,7 +105,7 @@
     "title": "复核向前选参与过拟合",
     "inputs": "folds、candidate_ic、monthly_ic",
     "acceptance": "重选三年参数，列出最后标签终点，比较训练、内层和外层表现，说明不同年份变化。",
-    "evidence": "output/tables/folds.csv"
+    "evidence": "output/report/models/README.md"
   },
   {
     "id": "P01",
@@ -177,7 +177,7 @@
     "module": "模型",
     "priority": "深化",
     "experiment": "M1",
-    "status": "计划",
+    "status": "待复核",
     "needs": [
       "M02",
       "D05"
@@ -185,21 +185,21 @@
     "title": "加入 LightGBM 回归",
     "inputs": "共同三因子、相同时间折与已登记参数",
     "acceptance": "先和 Ridge、森林比较。交六组候选的全表、逐月预测、拟合差距、排序与高分组收益。",
-    "evidence": ""
+    "evidence": "output/report/models/README.md"
   },
   {
     "id": "M03",
     "module": "模型",
     "priority": "深化",
     "experiment": "M2",
-    "status": "计划",
+    "status": "待复核",
     "needs": [
       "M06"
     ],
     "title": "比较回归与 LambdaMART 排序",
     "inputs": "同一提升树框架和月份分组",
     "acceptance": "只改学习目标。交分组单测、五级标签、排名相关、前 20% 命中、收益及换手。排序分不算收益误差。",
-    "evidence": ""
+    "evidence": "output/report/models/README.md"
   },
   {
     "id": "P04",
