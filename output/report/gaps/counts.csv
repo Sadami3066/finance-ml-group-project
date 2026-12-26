@@ -1,0 +1,3 @@
+entry_state,exit_state,total,selected,primary
+halt,open,29,12,9
+open,halt,96,30,19

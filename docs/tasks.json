@@ -40,12 +40,12 @@
     "module": "数据",
     "priority": "基础",
     "experiment": "来源",
-    "status": "计划",
+    "status": "已完成",
     "needs": [],
     "title": "确认课堂数据用途与独立替代",
-    "inputs": "数据来源表、课堂数据包指纹",
+    "inputs": "课程数据包指纹与组内确认的提交规则",
     "acceptance": "区分小组使用、统一提供和再分发三种许可。交授权依据或未确认清单，明确独立重建路径。",
-    "evidence": ""
+    "evidence": "docs/DATA_SOURCES.md"
   },
   {
     "id": "D01",
@@ -64,12 +64,12 @@
     "module": "数据",
     "priority": "基础",
     "experiment": "来源",
-    "status": "受阻",
+    "status": "待复核",
     "needs": [],
     "title": "追踪 125 条持有期收益缺口",
-    "inputs": "D05 本地缺失清单。先查主比较涉及的 28 个股票月，仍缺停复牌及退出证据",
-    "acceptance": "逐条核对证券变更、退市和清算。交分类计数与受影响持仓权重，无法确认的单列。",
-    "evidence": ""
+    "inputs": "D05 缺失清单、交易日状态、停复牌与变更公告",
+    "acceptance": "复核 29 条买入端与 96 条卖出端停牌，核对代码变更、持仓权重、跨月冻结及期末未结算头寸。退市、清算与其他未知项单列。",
+    "evidence": "output/report/gaps/README.md"
   },
   {
     "id": "D03",

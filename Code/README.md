@@ -17,7 +17,7 @@ uv pip install -r requirements.txt
 
 ## 2. 首次建立本地基准
 
-数据为老师提供的 ML3、ML4 或 ML5 面板与东方财富 2013–2021 年年报。先核实[使用许可及版本](../docs/DATA_SOURCES.md)。已有同版 `data/raw` 跳过取数。已有 `runs/baseline` 可直接运行 `.venv/bin/python -m Code.verify baseline`，通过后从第 3 节继续。
+数据为老师提供的 ML3、ML4 或 ML5 面板与东方财富 2013–2021 年年报。课堂数据可直接用于小组，核对[声明与文件版本](../docs/DATA_SOURCES.md)。已有同版 `data/raw` 跳过取数。已有 `runs/baseline` 可直接运行 `.venv/bin/python -m Code.verify baseline`，通过后从第 3 节继续。
 
 以下示例用于干净目录。准备有权限的课堂 ZIP 或 `ep_ml_panel.parquet`，把文件放进被忽略的 `data/`，设置仓库相对路径，例如 `PANEL=data/course.zip`。取数命令会联网获取未缓存年报。保存原始响应和元数据，对照[历史输入指纹](https://github.com/Sadami3066/finance-ml-group-project/blob/c788cdd4bc89cf92df7720eaccf5518111dcbc98/output/report/v1/evidence/input_sha256.csv)。供应商修订可能导致无法复现同一批数据。
 
