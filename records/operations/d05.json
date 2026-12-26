@@ -1,0 +1,249 @@
+[
+  {
+    "id": "d05-schema",
+    "purpose": "核对 D05 需要的本地字段结构，不输出证券明细",
+    "started": "2026-12-26T18:54:34+08:00",
+    "finished": "2026-12-26T18:54:34+08:00",
+    "commit": "3635f1a766814e215d9abda01c99e29375f77b68",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "d78195f95d06e7a65ff6c4cbf33e93d16930ec69188776c6e29a014bb1067835",
+    "dirty": true,
+    "input_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "3ade88d61f8686a57ec102c13d873ab5699c5a64ed0cd65ead4b773f99db6bfb",
+      "53ceb6ae638304bb50b1bd66d9b1f001d041a7af15c56db81782027bfc5e1b75",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "88f65b0f1ae77b857e93447dc6fa0b7ae86d9c19e049c47481d134a470107917",
+      "a95c4de4c42efb7a1aa2c92c6158b1136c886ebf3f1da4da9e8146f5bf67da30",
+      "be4d7f97ad3fc1bbc815493d6edc84bf9ab31e087f102280d201854ed359f0ca"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "d05-audit01",
+    "purpose": "复核 D05 逐月共同池、目标、实持和缺失权重，分离公开计数与本地清单",
+    "started": "2026-12-26T18:55:20+08:00",
+    "finished": "2026-12-26T18:55:22+08:00",
+    "commit": "3635f1a766814e215d9abda01c99e29375f77b68",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "7603cfcb85cc57cebb20a9c419f4ee25c2ee48ad38dd7dfa8e39ace3e515115b",
+    "dirty": true,
+    "input_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "3ade88d61f8686a57ec102c13d873ab5699c5a64ed0cd65ead4b773f99db6bfb",
+      "53ceb6ae638304bb50b1bd66d9b1f001d041a7af15c56db81782027bfc5e1b75",
+      "53fa820f408f81d6ae6a4c9e4664fb2df295cdbcbb3348e58f419fc9ade0191b",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "88f65b0f1ae77b857e93447dc6fa0b7ae86d9c19e049c47481d134a470107917",
+      "a95c4de4c42efb7a1aa2c92c6158b1136c886ebf3f1da4da9e8146f5bf67da30",
+      "be4d7f97ad3fc1bbc815493d6edc84bf9ab31e087f102280d201854ed359f0ca"
+    ],
+    "output_hashes": [
+      "44f702b6f41bc9f20eff7ba0de40c6199c9adbc22311eb0e58215a26b0f3eaa2",
+      "f7cee4827a5dc3abb961646833102fe4c47fb69ecc8e1baa1652647438efa532"
+    ]
+  },
+  {
+    "id": "d05-audit02",
+    "purpose": "消除索引弃用告警，优先整理主比较缺失记录并重新检查计数和身份",
+    "started": "2026-12-26T18:55:49+08:00",
+    "finished": "2026-12-26T18:55:51+08:00",
+    "commit": "3635f1a766814e215d9abda01c99e29375f77b68",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "d2fceeb10592e072ee60e2b802c579665cdb805c252e509fef41ff48230f1a6b",
+    "dirty": true,
+    "input_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "3ade88d61f8686a57ec102c13d873ab5699c5a64ed0cd65ead4b773f99db6bfb",
+      "53ceb6ae638304bb50b1bd66d9b1f001d041a7af15c56db81782027bfc5e1b75",
+      "543a7b3046771117a9e4681d5c8228845499ac838430a3e9a9ce08046d6f73f0",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "88f65b0f1ae77b857e93447dc6fa0b7ae86d9c19e049c47481d134a470107917",
+      "be4d7f97ad3fc1bbc815493d6edc84bf9ab31e087f102280d201854ed359f0ca",
+      "f7cee4827a5dc3abb961646833102fe4c47fb69ecc8e1baa1652647438efa532"
+    ],
+    "output_hashes": [
+      "755a6c70280e944ffa200ee6355d903622e5ed159d31d519c83f12b3c2dbe340"
+    ]
+  },
+  {
+    "id": "d05-cross",
+    "purpose": "从特征表和目标持仓按键集合独立复算缺口重合数与优先级",
+    "started": "2026-12-26T18:55:51+08:00",
+    "finished": "2026-12-26T18:55:51+08:00",
+    "commit": "3635f1a766814e215d9abda01c99e29375f77b68",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "d0945a751ec330642a1013ab1345447421735224bc7e35d8333df8cad6d01ef2",
+    "dirty": true,
+    "input_hashes": [
+      "3ade88d61f8686a57ec102c13d873ab5699c5a64ed0cd65ead4b773f99db6bfb",
+      "755a6c70280e944ffa200ee6355d903622e5ed159d31d519c83f12b3c2dbe340",
+      "e317ddadf9b126badd24f9925f41f18f737545051ecd04028045e2ec33c7bab0"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "d05-audit03",
+    "purpose": "固定逐股复核入口，复算两项主比较重合数及缺口权重",
+    "started": "2026-12-26T18:56:10+08:00",
+    "finished": "2026-12-26T18:56:12+08:00",
+    "commit": "3635f1a766814e215d9abda01c99e29375f77b68",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "a0c51ddd6cbed125355569eef16d45e3a74f40b8e459b015dd4c95c734b17762",
+    "dirty": true,
+    "input_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "3ade88d61f8686a57ec102c13d873ab5699c5a64ed0cd65ead4b773f99db6bfb",
+      "53ceb6ae638304bb50b1bd66d9b1f001d041a7af15c56db81782027bfc5e1b75",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "88f65b0f1ae77b857e93447dc6fa0b7ae86d9c19e049c47481d134a470107917",
+      "b8e55fd78da859e827e11a4c6607e698686cd41bb06a40ce2f11b10aff7b15b1",
+      "be4d7f97ad3fc1bbc815493d6edc84bf9ab31e087f102280d201854ed359f0ca",
+      "f7cee4827a5dc3abb961646833102fe4c47fb69ecc8e1baa1652647438efa532"
+    ],
+    "output_hashes": [
+      "755a6c70280e944ffa200ee6355d903622e5ed159d31d519c83f12b3c2dbe340"
+    ]
+  },
+  {
+    "id": "d05-tasks",
+    "purpose": "D05 进入待复核，D02 保留受阻状态并注明查证顺序",
+    "started": "2026-12-26T18:56:53+08:00",
+    "finished": "2026-12-26T18:56:53+08:00",
+    "commit": "3635f1a766814e215d9abda01c99e29375f77b68",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "a611f7947d2fa083a9080e4a3e805dc5fb36e5000cb52090274913c3307040db",
+    "dirty": true,
+    "input_hashes": [
+      "ac6b2914ec91f77f77d573f34b860776974158b4239af534d7d1be868c094053"
+    ],
+    "output_hashes": [
+      "facdbbdfd8aa7dca11550d5e9e673f51de8f0346b97552c513ac61f94b85e414"
+    ]
+  },
+  {
+    "id": "d05-tests",
+    "purpose": "检查公开计数、异常拒绝、缓冲持仓与既有研究测试",
+    "started": "2026-12-26T18:56:53+08:00",
+    "finished": "2026-12-26T18:56:54+08:00",
+    "commit": "3635f1a766814e215d9abda01c99e29375f77b68",
+    "python": "3.12.14",
+    "status": "failed",
+    "returncode": 1,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "5a3ca779b828ca0b4cb7c541890338ec9b5e57993726e12be284862dcb590825",
+    "dirty": true,
+    "input_hashes": [
+      "237e571609f996bcd4edd7554c9db0af280bd39320ee476c5bf5942caf47a243",
+      "b8e55fd78da859e827e11a4c6607e698686cd41bb06a40ce2f11b10aff7b15b1",
+      "cd24df18b79f231f37bad8a0f25b9ed259b182f9bfb259f1a9ba10be14139e1a",
+      "cf2eb5f66062853bfa2fe192d3a76019d8c58f160a8bfe2300b6ecb2875088d4",
+      "e08109b84298e98d2cf5c72710e448c80cf8b2d239211477da1f9c1e0a83063d",
+      "e92eec20a4431db0e0b1b59a1a36a82826c35ce189393cc9b4725de5783a05a3",
+      "f7cee4827a5dc3abb961646833102fe4c47fb69ecc8e1baa1652647438efa532"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "d05-tests2",
+    "purpose": "纠正六只股票的保留数预期，增加七只股票并列边界并跑全部测试",
+    "started": "2026-12-26T18:57:10+08:00",
+    "finished": "2026-12-26T18:57:11+08:00",
+    "commit": "3635f1a766814e215d9abda01c99e29375f77b68",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "ab6a7cf5e454bf6663975d68780755f920452c827bc6e99d5b26890bb4208178",
+    "dirty": true,
+    "input_hashes": [
+      "1322e2373bebb59b1d824096fdaef6846443786200aa4b259a58e9a023650cf1",
+      "237e571609f996bcd4edd7554c9db0af280bd39320ee476c5bf5942caf47a243",
+      "b8e55fd78da859e827e11a4c6607e698686cd41bb06a40ce2f11b10aff7b15b1",
+      "cd24df18b79f231f37bad8a0f25b9ed259b182f9bfb259f1a9ba10be14139e1a",
+      "cf2eb5f66062853bfa2fe192d3a76019d8c58f160a8bfe2300b6ecb2875088d4",
+      "e92eec20a4431db0e0b1b59a1a36a82826c35ce189393cc9b4725de5783a05a3",
+      "f7cee4827a5dc3abb961646833102fe4c47fb69ecc8e1baa1652647438efa532"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "d05-results",
+    "purpose": "核对四项主检验和基线未更改",
+    "started": "2026-12-26T18:57:11+08:00",
+    "finished": "2026-12-26T18:57:12+08:00",
+    "commit": "3635f1a766814e215d9abda01c99e29375f77b68",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "97d981dd2ddd31275424a7dbcac2623cd06477aea75b7d3d00bbf0d4610ed9af",
+    "dirty": true,
+    "input_hashes": [
+      "356c5e64cb5939692d5ce01c711b1a19f50e6dc906eecc24d2418274436dae8c",
+      "49dbb8216edc6cab5ed55de8abe3a70a860538d29c45e66c1384a279a7ae83c6",
+      "6a12879fb0815168ad57a9dbd25e4e6c3cc04dd110868737a2a1e6b7912e1740",
+      "9a4d3909ae125636f9cc7dad723668e4dfee141590dd9773d672701fd560bc9f",
+      "a51e6ae488ed304c6ff8b4b5ee0ef9b799d71107dfb1b9baa00e2a189347f9a2",
+      "f3a34959cbf540fbf9f60dc8ff46aa6c85f1cd16a83e836bcffb913c452a5a2d"
+    ],
+    "output_hashes": []
+  },
+  {
+    "id": "d05-site",
+    "purpose": "构建仅含汇总和复核入口的工作台",
+    "started": "2026-12-26T18:57:12+08:00",
+    "finished": "2026-12-26T18:57:12+08:00",
+    "commit": "3635f1a766814e215d9abda01c99e29375f77b68",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty": true,
+    "input_hashes": [
+      "aabcd1a4cb6443d7e0bfc83fd94684747612ce68cd8f955f12bbdb2c8730f7c8",
+      "ac6b2914ec91f77f77d573f34b860776974158b4239af534d7d1be868c094053"
+    ],
+    "output_hashes": [
+      "56cd38553fac75de2c1fe5fcf1239bff7804b48a4345b101e9aabe0b769e9a5b",
+      "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
+    ]
+  },
+  {
+    "id": "d05-ui",
+    "purpose": "核对两种宽度下看板状态、结果说明及选股图表交互",
+    "started": "2026-12-26T18:57:12+08:00",
+    "finished": "2026-12-26T18:57:16+08:00",
+    "commit": "3635f1a766814e215d9abda01c99e29375f77b68",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "61511639c781d9ef473d30812ef5d903b811cc5c5099aa113b8de359c11c10a6",
+    "dirty": true,
+    "input_hashes": [
+      "56cd38553fac75de2c1fe5fcf1239bff7804b48a4345b101e9aabe0b769e9a5b",
+      "fc3a50dd71d8709441d8118f3dbd83d763b0950aa45a4cbe47d1fe4be82e4a97"
+    ],
+    "output_hashes": []
+  }
+]

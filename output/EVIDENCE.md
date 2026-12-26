@@ -4,7 +4,7 @@
 
 | 报告表 / 关联图 | 现有依据 | 下一项核对 |
 | --- | --- | --- |
-| T01 来源与漏斗 / 图 F01 | [独立抽查](../docs/DATA_SOURCES.md)、[共同池月数](tables/monthly_ic.csv) | D05、D06、D03 核对许可、历史覆盖和未匹配，D02 查 125 条缺口 |
+| T01 来源与漏斗 / 图 F01 | [独立抽查](../docs/DATA_SOURCES.md)、[逐月样本](sample.csv)、[持仓缺口](../records/reviews/D05/README.md) | D05 待独立复核。D06、D03 核对许可和历史覆盖。D02 先查主比较涉及的 28 条，再查余下 97 条 |
 | T02 特征与样本 | [字段合同](../docs/DATA_CONTRACT.md) | D01 核财报版本，F01 留特征分布、缩尾和样本变化 |
 | T03 选参与拟合 | [年度折](tables/folds.csv)、[候选](tables/candidate_ic.csv) | M02 核查参数选择和训练落差，M06、M03 的新增模型尚无结果 |
 | T04 预测 / 图 F02 | [IC、ICIR 与正值月份](REVIEW.md) | M05 复算排序差，补分组、命中、数值预测误差与历史均值基准 |

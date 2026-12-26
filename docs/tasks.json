@@ -4,12 +4,12 @@
     "module": "数据",
     "priority": "基础",
     "experiment": "B0",
-    "status": "计划",
+    "status": "待复核",
     "needs": [],
     "title": "共同池与缺失核对",
     "inputs": "monthly_ic、trades_base",
     "acceptance": "交逐月样本表，核对 82,228 行、125 个缺口和目标持仓数。汇总只能查数量，身份核对另查本地键。",
-    "evidence": ""
+    "evidence": "records/reviews/D05/README.md"
   },
   {
     "id": "M05",
@@ -67,7 +67,7 @@
     "status": "受阻",
     "needs": [],
     "title": "追踪 125 条持有期收益缺口",
-    "inputs": "本地缺失表，缺停复牌及退出证据",
+    "inputs": "D05 本地缺失清单。先查主比较涉及的 28 个股票月，仍缺停复牌及退出证据",
     "acceptance": "逐条核对证券变更、退市和清算。交分类计数与受影响持仓权重，无法确认的单列。",
     "evidence": ""
   },

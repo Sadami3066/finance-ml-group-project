@@ -10,12 +10,12 @@
 
 | 任务 | 实验 | 进度 | 输入与验收 |
 | --- | --- | --- | --- |
-| [D05](https://sadami3066.github.io/finance-ml-group-project/#tasks/D05) 共同池与缺失核对 | B0 | 可认领 | monthly_ic、trades_base。交逐月样本表，核对 82,228 行、125 个缺口和目标持仓数。汇总只能查数量，身份核对另查本地键。 |
+| [D05](https://sadami3066.github.io/finance-ml-group-project/#tasks/D05) 共同池与缺失核对 | B0 | 待复核 · [依据](../records/reviews/D05/README.md) | monthly_ic、trades_base。交逐月样本表，核对 82,228 行、125 个缺口和目标持仓数。汇总只能查数量，身份核对另查本地键。 |
 | [M05](https://sadami3066.github.io/finance-ml-group-project/#tasks/M05) 独立复算信息与模型增量 | B1 | 可认领 | monthly_ic、paired。交 P1、P2 逐月差、分年均值、胜出月份和去掉最佳月的变化，保留负结果。 |
 | [P03](https://sadami3066.github.io/finance-ml-group-project/#tasks/P03) 独立复算净收益与换手 | T1 | 可认领 | trades_base、portfolios。交 P3、P4 月差、换手、毛净年化和费率对照，核对缺失假设是否改变方向。 |
 | [D06](https://sadami3066.github.io/finance-ml-group-project/#tasks/D06) 确认课堂数据用途与独立替代 | 来源 | 可认领 | 数据来源表、课堂数据包指纹。区分小组使用、统一提供和再分发三种许可。交授权依据或未确认清单，明确独立重建路径。 |
 | [D01](https://sadami3066.github.io/finance-ml-group-project/#tasks/D01) 核查原始年报与修订 | 来源 | 可认领 | 公告原件、报告期和更新时间。交原披露、更正、迟报各一条时间线，标出无法还原的数值及受影响比例。 |
-| [D02](https://sadami3066.github.io/finance-ml-group-project/#tasks/D02) 追踪 125 条持有期收益缺口 | 来源 | 受阻 | 本地缺失表，缺停复牌及退出证据。逐条核对证券变更、退市和清算。交分类计数与受影响持仓权重，无法确认的单列。 |
+| [D02](https://sadami3066.github.io/finance-ml-group-project/#tasks/D02) 追踪 125 条持有期收益缺口 | 来源 | 受阻 | D05 本地缺失清单。先查主比较涉及的 28 个股票月，仍缺停复牌及退出证据。逐条核对证券变更、退市和清算。交分类计数与受影响持仓权重，无法确认的单列。 |
 | [D03](https://sadami3066.github.io/finance-ml-group-project/#tasks/D03) 独立重建日行情与月度标签 | 来源 | 可认领 | 历史名单、日历、复权与成交字段。按数据来源方案先分层核对 30 只，交未匹配数、异常回查和全量覆盖清单。抽样不能替代全量日面板。 |
 | [M01](https://sadami3066.github.io/finance-ml-group-project/#tasks/M01) 逐股复核初次验证 | B0 | 待复核 · [依据](../docs/PILOT.md) | 初次验证指纹及有权限的本地明细。独立核对股票月键、六组得分、并列名次和每月有效对数。 |
 | [M02](https://sadami3066.github.io/finance-ml-group-project/#tasks/M02) 复核向前选参与过拟合 | B1 | 待复核 · [依据](../output/tables/folds.csv) | folds、candidate_ic、monthly_ic。重选三年参数，列出最后标签终点，比较训练、内层和外层表现，说明不同年份变化。 |
