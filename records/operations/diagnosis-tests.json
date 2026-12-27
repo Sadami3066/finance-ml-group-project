@@ -1,0 +1,33 @@
+[
+  {
+    "id": "diagnosis-tests1",
+    "purpose": "完整单测、受限成交手算案例及公开汇总交叉核对",
+    "started": "2026-12-27T13:59:22+08:00",
+    "finished": "2026-12-27T13:59:23+08:00",
+    "commit": "c2316aeb532a2e19b26f2502a7c50a16966b1183",
+    "python": "3.12.14",
+    "status": "passed",
+    "returncode": 0,
+    "runner_sha256": "1c6c7e6c3ec08e3a5dd52e3fd792c9c65841c9ddb466014daf873bb7267d7238",
+    "log_sha256": "b4166e2995cd3281874049ae993d891c26d9d2561e005b5641b0abd34aaaa7b7",
+    "dirty": true,
+    "input_hashes": [
+      "034a4b9ee66a06eb13569cc5be01619b827d426006520c048c0ccc6d11120e42",
+      "13b5052cfadc4fb8ce3d7dbd22d48dcb3edc3d6b8bd4e1e8c78ab8bee233a556",
+      "2e6b508894199f1fc26af6b57bac3e6191da1a78bf8b058d87d0ec41066a920f",
+      "411a07c96f490f3e4dfb7ecef4cd9a9671dd0df8b00614a1ac09d1461936edb1",
+      "43112dad491f8ce6a0ad5a80bd9245cdda9a2aabb419d60ab5b618073a8a651b",
+      "4aa0fcffc8f5bb01ae154628bab1773ee9669b6e1787f3cd3912f80bd1fd43d7",
+      "53b2475a3682ce62e719579db05c2d02aefb6d47ccf8160ae124fea54d392cbb",
+      "5df41509ad99e55bf7aeb311dd9c533cfcffde84c77348c15b1221b5b4dd0cb9",
+      "6cabbc9d69f576caa419b210e3e03869017697c5edec4b4ed5a73b87226b6304",
+      "84ab1045e0731e3f1ca93fc4f3541cae2706e9e84b34eb760e950c8a75936fde",
+      "8742bbc4daee052aa4d1afedf2163e70f25ff720249d16bdfef29ee4253eab10",
+      "aa1dc39ebc37854c6227e88a40d26b3947f8da818188b646ee0acf97918a663c",
+      "bcfe17625ca7d8940ecf8e9df65e9c2871ae42caf8a19685aa54585d565f7faf",
+      "de157c25d83eee2a94fb9ef564183e23486827277be85e09fa586ea172451d53",
+      "e88e8ec667e54b5a3219163db8c4b1d1829b68961a7647b3a329633725eb85a0"
+    ],
+    "output_hashes": []
+  }
+]

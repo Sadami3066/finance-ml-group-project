@@ -2,6 +2,16 @@
 
 [看板](https://sadami3066.github.io/finance-ml-group-project/#tasks) → 查同编号 Issue → 无人负责时留言认领，尚无 Issue 就新建。认领文字可写“我领 P03，重算费用和年化，交两条净值对照，请另一位同学复核”。以公开 Issue 首个有效认领为准。
 
+**优先复核修正后数据。** 原表仅用于复算历史版本。三人可各认领一行，交叉检查下一行。填写下方模板，报告数据版本、公式、差值和判断，未做的项目留空。
+
+| 方向 | 当前输入 | 独立复算 |
+| --- | --- | --- |
+| 数据 | [信号表](../../output/report/diagnosis/signals.csv)、[年度边界](../../output/report/diagnosis/fit_check.csv) | 按年平均三个因子的 IC，核对 2021 年负值月数、最后可用标签和训练样本数 |
+| 模型 | [逐月候选](../../output/report/models/candidates.csv)、[固定模型对照](../../output/report/diagnosis/years.csv) | 只取 202001–202212 的 12 组 Ridge 与森林列，重算均值和 0.0001 平局规则。对比固定模型、固定参数重训、重新选参 |
+| 组合 | [已知停牌](../../output/report/diagnosis/execution.csv)、[四条处理路径](../../output/report/diagnosis/controls.csv) | 逐月按相同月份相减再取均值，复算 P3、P4 和森林双控制净差。确认缓冲使用实际旧仓，单独列出缺少的成交证据 |
+
+## 历史基线
+
 只需 [汇总数据](../../output/tables)。用电子表格或独立脚本均可。已知答案不能取代计算过程。
 
 | 任务 | 怎么开始 | 交付和验收 |

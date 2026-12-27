@@ -170,7 +170,7 @@
     "title": "检查行业和规模暴露",
     "inputs": "历史行业、市值与四组得分",
     "acceptance": "统一处理四组得分并重排重放，交控制前后排序、持仓暴露、净值差。缺历史分类时停止解释。",
-    "evidence": "output/report/study/README.md"
+    "evidence": "output/report/diagnosis/README.md"
   },
   {
     "id": "M06",
@@ -245,7 +245,7 @@
     "title": "区分决策频率与执行频率",
     "inputs": "日行情、结算证据与交易规则",
     "acceptance": "先固定月信号比较执行安排，再固定 20 日预测期比较月、周、日决策。交重叠标签剔除和共同月历结果。",
-    "evidence": "output/report/study/README.md"
+    "evidence": "output/report/diagnosis/README.md"
   },
   {
     "id": "P06",
@@ -261,7 +261,7 @@
     "title": "还原受限成交与退出",
     "inputs": "缺方向性成交、公司行动和清算证据",
     "acceptance": "复核涨跌停、停复牌、退市及换股。受阻买入留现金、卖出留旧仓。缺结算不宣称可交易收益。",
-    "evidence": ""
+    "evidence": "output/report/diagnosis/README.md"
   },
   {
     "id": "P07",
@@ -314,7 +314,7 @@
     "title": "核对证据并冻结正式方案",
     "inputs": "所有主比较的风险、数据与复核结论",
     "acceptance": "列出纳入与放弃的扩展，记录数据和代码指纹、证据等级及可报告范围。证据不足走书面缩限，绝不自动打开测试。",
-    "evidence": ""
+    "evidence": "docs/PREFLIGHT.md"
   },
   {
     "id": "S00",

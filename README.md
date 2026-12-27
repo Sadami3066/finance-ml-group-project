@@ -41,7 +41,7 @@
 
 ## 接下来做什么？
 
-教师提供的数据可直接使用，提交时声明来源，免附原件。本轮来源核查暂告一段落，保留已知限制。[开发期实验记录](https://sadami3066.github.io/finance-ml-group-project/#study)已汇总主比较、换手分解、行业控制、成本惩罚和日线抽样。下一步由组员独立复算。详见[八组实验](https://sadami3066.github.io/finance-ml-group-project/#plan)。**2023–2025 年正式测试仍封存。**
+教师提供的数据可直接使用，提交时声明来源，免附原件。本轮来源核查暂告一段落，保留已知限制。[开发期实验记录](https://sadami3066.github.io/finance-ml-group-project/#study)已汇总主比较、换手分解、行业控制、成本惩罚和日线抽样。[2021 年诊断](https://sadami3066.github.io/finance-ml-group-project/#diagnosis)已核对信号方向、固定模型与实际持仓。组员按[正式测试预审](https://sadami3066.github.io/finance-ml-group-project/#preflight)独立复核。详见[八组实验](https://sadami3066.github.io/finance-ml-group-project/#plan)。**2023–2025 年正式测试仍封存。**
 
 ## 三个人怎样开始？
 

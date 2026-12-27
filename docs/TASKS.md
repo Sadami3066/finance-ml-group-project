@@ -22,7 +22,7 @@
 | [P01](https://sadami3066.github.io/finance-ml-group-project/#tasks/P01) 核对交易账本与现金守恒 | T1 | 待复核 · [依据](../output/tables/trades_base.csv) | 交易明细、费用和持仓规则。手算建仓、权重漂移、先卖后买和缓冲保留各一例，列出交易前后资产差。 |
 | [S02](https://sadami3066.github.io/finance-ml-group-project/#tasks/S02) 补齐文献阅读与方法对照 | 文献 | 进行中 · [依据](../records/SOURCES.md) | 文献索引及论文方法章节。交阅读卡，逐项记录基准、样本、成本、采用部分和差异。区分工作论文和正式发表研究。 |
 | [S03](https://sadami3066.github.io/finance-ml-group-project/#tasks/S03) 把排名、持仓和净收益对齐 | 诊断 | 待复核 · [依据](../output/report/study/README.md) | 六张开发表及基线复核说明。逐年整理 ICIR、正 IC 月份、毛净收益、同池主动收益与回撤。标记仍缺的分组、暴露和可交易性证据。 |
-| [S01](https://sadami3066.github.io/finance-ml-group-project/#tasks/S01) 核对证据并冻结正式方案 | 冻结 | 受阻 · 等待 D01、D02、D03、D05、M01、M02、M05、P01、P03、S02、S03 | 所有主比较的风险、数据与复核结论。列出纳入与放弃的扩展，记录数据和代码指纹、证据等级及可报告范围。证据不足走书面缩限，绝不自动打开测试。 |
+| [S01](https://sadami3066.github.io/finance-ml-group-project/#tasks/S01) 核对证据并冻结正式方案 | 冻结 | 受阻 · 等待 D01、D02、D03、D05、M01、M02、M05、P01、P03、S02、S03 · [依据](../docs/PREFLIGHT.md) | 所有主比较的风险、数据与复核结论。列出纳入与放弃的扩展，记录数据和代码指纹、证据等级及可报告范围。证据不足走书面缩限，绝不自动打开测试。 |
 | [S00](https://sadami3066.github.io/finance-ml-group-project/#tasks/S00) 保存初次验证证据 | B0 | 已完成 · [依据](../records/HISTORY.md) | 3918767 及 12 个结果指纹。归档完成仅指历史文件完整，独立复算另见 M01。 |
 
 ## 深化
@@ -30,17 +30,17 @@
 | 任务 | 实验 | 进度 | 输入与验收 |
 | --- | --- | --- | --- |
 | [F01](https://sadami3066.github.io/finance-ml-group-project/#tasks/F01) 逐组增加风险与流动性因子 | F1 | 进行中 · 等待 D03、D05 · [依据](../output/report/study/README.md) | 通过核查的日行情和共同池。先固定 Ridge，分别加入波动与反转、换手与非流动性。交原池旧模型、新池旧模型、新池新模型三列及覆盖。 |
-| [F02](https://sadami3066.github.io/finance-ml-group-project/#tasks/F02) 检查行业和规模暴露 | F2 | 进行中 · 等待 D05 · [依据](../output/report/study/README.md) | 历史行业、市值与四组得分。统一处理四组得分并重排重放，交控制前后排序、持仓暴露、净值差。缺历史分类时停止解释。 |
+| [F02](https://sadami3066.github.io/finance-ml-group-project/#tasks/F02) 检查行业和规模暴露 | F2 | 进行中 · 等待 D05 · [依据](../output/report/diagnosis/README.md) | 历史行业、市值与四组得分。统一处理四组得分并重排重放，交控制前后排序、持仓暴露、净值差。缺历史分类时停止解释。 |
 | [M06](https://sadami3066.github.io/finance-ml-group-project/#tasks/M06) 加入 LightGBM 回归 | M1 | 待复核 · 等待 M02、D05 · [依据](../output/report/models/README.md) | 共同三因子、相同时间折与已登记参数。先和 Ridge、森林比较。交六组候选的全表、逐月预测、拟合差距、排序与高分组收益。 |
 | [M03](https://sadami3066.github.io/finance-ml-group-project/#tasks/M03) 比较回归与 LambdaMART 排序 | M2 | 待复核 · 等待 M06 · [依据](../output/report/models/README.md) | 同一提升树框架和月份分组。只改学习目标。交分组单测、五级标签、排名相关、前 20% 命中、收益及换手。排序分不算收益误差。 |
 | [P04](https://sadami3066.github.io/finance-ml-group-project/#tasks/P04) 分解缓冲的收益和费用 | T1 | 待复核 · 等待 P01、P03 · [依据](../output/report/study/README.md) | 普通与缓冲的同源预测及交易路径。比较相邻月排名、前 20% 留存、买卖额、费用和毛净差。分清持仓变化与费用拖累。 |
 | [P05](https://sadami3066.github.io/finance-ml-group-project/#tasks/P05) 比较有无成本惩罚的组合 | T2 | 待复核 · 等待 P01、F02 · [依据](../output/report/study/README.md) | 校准收益、风险与上期真实模拟持仓。固定仓位、风险预算和成本，加入调仓惩罚。交样本外净表现、换手、暴露与不可行记录。 |
-| [P02](https://sadami3066.github.io/finance-ml-group-project/#tasks/P02) 区分决策频率与执行频率 | T2 | 进行中 · 等待 D03、D02、P01 · [依据](../output/report/study/README.md) | 日行情、结算证据与交易规则。先固定月信号比较执行安排，再固定 20 日预测期比较月、周、日决策。交重叠标签剔除和共同月历结果。 |
+| [P02](https://sadami3066.github.io/finance-ml-group-project/#tasks/P02) 区分决策频率与执行频率 | T2 | 进行中 · 等待 D03、D02、P01 · [依据](../output/report/diagnosis/README.md) | 日行情、结算证据与交易规则。先固定月信号比较执行安排，再固定 20 日预测期比较月、周、日决策。交重叠标签剔除和共同月历结果。 |
 
 ## 储备
 
 | 任务 | 实验 | 进度 | 输入与验收 |
 | --- | --- | --- | --- |
-| [P06](https://sadami3066.github.io/finance-ml-group-project/#tasks/P06) 还原受限成交与退出 | 实施 | 受阻 · 等待 D02、D03、P01 | 缺方向性成交、公司行动和清算证据。复核涨跌停、停复牌、退市及换股。受阻买入留现金、卖出留旧仓。缺结算不宣称可交易收益。 |
+| [P06](https://sadami3066.github.io/finance-ml-group-project/#tasks/P06) 还原受限成交与退出 | 实施 | 受阻 · 等待 D02、D03、P01 · [依据](../output/report/diagnosis/README.md) | 缺方向性成交、公司行动和清算证据。复核涨跌停、停复牌、退市及换股。受阻买入留现金、卖出留旧仓。缺结算不宣称可交易收益。 |
 | [P07](https://sadami3066.github.io/finance-ml-group-project/#tasks/P07) 评估冲击和容量敏感性 | 实施 | 受阻 · 等待 P06 | 缺成交量、冲击参数和实施证据。按参与率重放交易，报告假设、约束和失效范围，不能由固定比例费用推算真实容量。 |
 | [M07](https://sadami3066.github.io/finance-ml-group-project/#tasks/M07) 深度与序列模型的可行性 | 模型 | 受阻 · 等待 M06 | 缺足够序列、独立预算与新增信息依据。先交必要性说明、序列覆盖和试验预算，保留不开展的决定。未登记不得训练。 |
