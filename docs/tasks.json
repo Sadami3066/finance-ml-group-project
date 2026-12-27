@@ -16,24 +16,24 @@
     "module": "模型",
     "priority": "基础",
     "experiment": "B1",
-    "status": "计划",
+    "status": "待复核",
     "needs": [],
     "title": "独立复算信息与模型增量",
     "inputs": "monthly_ic、paired",
     "acceptance": "交 P1、P2 逐月差、分年均值、胜出月份和去掉最佳月的变化，保留负结果。",
-    "evidence": ""
+    "evidence": "output/report/study/README.md"
   },
   {
     "id": "P03",
     "module": "组合",
     "priority": "基础",
     "experiment": "T1",
-    "status": "计划",
+    "status": "待复核",
     "needs": [],
     "title": "独立复算净收益与换手",
     "inputs": "trades_base、portfolios",
     "acceptance": "交 P3、P4 月差、换手、毛净年化和费率对照，核对缺失假设是否改变方向。",
-    "evidence": ""
+    "evidence": "output/report/study/README.md"
   },
   {
     "id": "D06",
@@ -124,31 +124,31 @@
     "module": "统筹",
     "priority": "基础",
     "experiment": "文献",
-    "status": "计划",
+    "status": "进行中",
     "needs": [],
     "title": "补齐文献阅读与方法对照",
     "inputs": "文献索引及论文方法章节",
     "acceptance": "交阅读卡，逐项记录基准、样本、成本、采用部分和差异。区分工作论文和正式发表研究。",
-    "evidence": ""
+    "evidence": "records/SOURCES.md"
   },
   {
     "id": "S03",
     "module": "统筹",
     "priority": "基础",
     "experiment": "诊断",
-    "status": "计划",
+    "status": "待复核",
     "needs": [],
     "title": "把排名、持仓和净收益对齐",
     "inputs": "六张开发表及基线复核说明",
     "acceptance": "逐年整理 ICIR、正 IC 月份、毛净收益、同池主动收益与回撤。标记仍缺的分组、暴露和可交易性证据。",
-    "evidence": ""
+    "evidence": "output/report/study/README.md"
   },
   {
     "id": "F01",
     "module": "因子",
     "priority": "深化",
     "experiment": "F1",
-    "status": "计划",
+    "status": "进行中",
     "needs": [
       "D03",
       "D05"
@@ -156,21 +156,21 @@
     "title": "逐组增加风险与流动性因子",
     "inputs": "通过核查的日行情和共同池",
     "acceptance": "先固定 Ridge，分别加入波动与反转、换手与非流动性。交原池旧模型、新池旧模型、新池新模型三列及覆盖。",
-    "evidence": ""
+    "evidence": "output/report/study/README.md"
   },
   {
     "id": "F02",
     "module": "因子",
     "priority": "深化",
     "experiment": "F2",
-    "status": "计划",
+    "status": "进行中",
     "needs": [
       "D05"
     ],
     "title": "检查行业和规模暴露",
     "inputs": "历史行业、市值与四组得分",
     "acceptance": "统一处理四组得分并重排重放，交控制前后排序、持仓暴露、净值差。缺历史分类时停止解释。",
-    "evidence": ""
+    "evidence": "output/report/study/README.md"
   },
   {
     "id": "M06",
@@ -206,7 +206,7 @@
     "module": "组合",
     "priority": "深化",
     "experiment": "T1",
-    "status": "计划",
+    "status": "待复核",
     "needs": [
       "P01",
       "P03"
@@ -214,14 +214,14 @@
     "title": "分解缓冲的收益和费用",
     "inputs": "普通与缓冲的同源预测及交易路径",
     "acceptance": "比较相邻月排名、前 20% 留存、买卖额、费用和毛净差。分清持仓变化与费用拖累。",
-    "evidence": ""
+    "evidence": "output/report/study/README.md"
   },
   {
     "id": "P05",
     "module": "组合",
     "priority": "深化",
     "experiment": "T2",
-    "status": "计划",
+    "status": "待复核",
     "needs": [
       "P01",
       "F02"
@@ -229,14 +229,14 @@
     "title": "比较有无成本惩罚的组合",
     "inputs": "校准收益、风险与上期真实模拟持仓",
     "acceptance": "固定仓位、风险预算和成本，加入调仓惩罚。交样本外净表现、换手、暴露与不可行记录。",
-    "evidence": ""
+    "evidence": "output/report/study/README.md"
   },
   {
     "id": "P02",
     "module": "组合",
     "priority": "深化",
     "experiment": "T2",
-    "status": "计划",
+    "status": "进行中",
     "needs": [
       "D03",
       "D02",
@@ -245,7 +245,7 @@
     "title": "区分决策频率与执行频率",
     "inputs": "日行情、结算证据与交易规则",
     "acceptance": "先固定月信号比较执行安排，再固定 20 日预测期比较月、周、日决策。交重叠标签剔除和共同月历结果。",
-    "evidence": ""
+    "evidence": "output/report/study/README.md"
   },
   {
     "id": "P06",

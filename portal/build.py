@@ -39,6 +39,7 @@ def build():
         "roadmap": ROOT / "docs/README.md",
         "plan": ROOT / "docs/PLAN.md",
         "findings": ROOT / "output/README.md",
+        "study": ROOT / "output/report/study/README.md",
         "extension": ROOT / "output/report/models/README.md",
         "baseline": ROOT / "output/REVIEW.md",
         "work": ROOT / "CONTRIBUTING.md",
@@ -57,7 +58,7 @@ def build():
             ):
                 raise ValueError("Expected one bounded README overview")
             raw = "# 研究回顾与下一步\n\n" + raw.split(start)[1].split(end)[0].strip()
-        if name in ("roadmap", "baseline", "findings", "extension"):
+        if name in ("roadmap", "baseline", "findings", "extension", "study"):
 
             def public_link(m, base=path.parent):
                 target = (base / m[2]).resolve()

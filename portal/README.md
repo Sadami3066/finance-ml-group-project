@@ -17,6 +17,7 @@ python3 -m venv .venv-site
 | 看板与任务表 | `docs/tasks.json`，执行 `python3 tools/tasks.py --write` 刷新 |
 | 研究总纲、计划、概念、初次验证 | `docs/` 中的 README、PLAN、GUIDE、PILOT |
 | 当前结果和复核表 | `output/README.md` 与 `output/REVIEW.md`，后者用 `python3 tools/review_baseline.py --write` 生成 |
+| 开发期实验记录 | `output/report/study/README.md`，仅含汇总及复核链接 |
 | 排名、费用与缺失情景 | `output/tables/` 中的 paired、monthly_ic、portfolios |
 | 协作规范和历史交互报告 | `CONTRIBUTING.md` 与 `portal/validation.html`。后者已冻结，整段选参仅供对照 |
 

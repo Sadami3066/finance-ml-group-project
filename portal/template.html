@@ -585,6 +585,7 @@
         guide: "概念手册",
         findings: "当前结果",
         extension: "模型扩展",
+        study: "开发期实验记录",
         baseline: "基线复核表",
         pilot: "初次验证",
         results: "初次交互报告",
@@ -664,14 +665,14 @@
                 " ↗</a>",
             )
             .join("") +
-          '<a href="#extension">比较提升树和排序模型 →</a><a href="#plan">八组实验与验收 →</a></nav></div>' +
+          '<a href="#extension">比较提升树和排序模型 →</a><a href="#study">查看开发期实验记录 →</a></nav></div>' +
           '<div class="row"><h2>选股排得更准，扣费后能多赚多少？</h2><a href="#findings">查看当前结果 →</a></div>' +
           '<p class="muted" id="scope" style="margin:10px 0 16px"></p>' +
           '<div class="stats" id="stats"></div>' +
           '<div class="pair"><div class="box"><div class="row"><h2>月度 Rank IC</h2><a href="#guide">怎么看排名 →</a></div><nav><label>排序对照　<select id="model" aria-label="排序对照"><option value="P1">P1 · 增加因子</option><option value="P2" selected>P2 · 更换模型</option><option value="benchmark">参照 · 单 EP 与等权合成</option>' +
           '</select></label></nav><div id="legend"></div><svg id="graph" viewBox="0 0 600 254" role="img" aria-label="每月 Rank IC 曲线"></svg><input type="range" id="readout" min="0" max="35" value="35" aria-label="查看信号月"><output id="chartInfo"></output><small id="verdict"></small></div>' +
-          '<div class="box"><div class="row"><h2>可直接认领</h2><a href="#tasks">全部任务 →</a></div>' +
-          open
+          '<div class="box"><div class="row"><h2>优先复核</h2><a href="#tasks">全部任务 →</a></div>' +
+          tasks.filter((t) => t.status === "待复核")
             .slice(0, 3)
             .map(
               (t) =>

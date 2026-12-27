@@ -1,6 +1,6 @@
 # 多因子选股的预测能力与投资价值——模型比较、交易成本与换手控制的样本外研究
 
-[工作台](https://sadami3066.github.io/finance-ml-group-project/) · [认领任务](https://sadami3066.github.io/finance-ml-group-project/#tasks/ready) · [实验计划](docs/PLAN.md) · [当前结果](output/README.md) · [复现指南](Code/README.md) · [课程要求](docs/REQUIREMENTS.md)
+[工作台](https://sadami3066.github.io/finance-ml-group-project/) · [认领复核](https://sadami3066.github.io/finance-ml-group-project/#tasks/review) · [实验计划](docs/PLAN.md) · [当前结果](output/README.md) · [复现指南](Code/README.md) · [课程要求](docs/REQUIREMENTS.md)
 
 <!-- overview:start -->
 ## 我们想弄清什么？
@@ -41,7 +41,7 @@
 
 ## 接下来做什么？
 
-教师提供的数据可直接使用，提交时声明来源，免附原件。本轮来源核查暂告一段落，保留已知限制。下一步复核选参与交易账本，分解换手和费用，再检验行业及规模暴露。风险与流动性因子、成本优化和调仓频率仍待研究。详见[八组实验](https://sadami3066.github.io/finance-ml-group-project/#plan)。**2023–2025 年正式测试仍封存。**
+教师提供的数据可直接使用，提交时声明来源，免附原件。本轮来源核查暂告一段落，保留已知限制。[开发期实验记录](https://sadami3066.github.io/finance-ml-group-project/#study)已汇总主比较、换手分解、行业控制、成本惩罚和日线抽样。下一步由组员独立复算。详见[八组实验](https://sadami3066.github.io/finance-ml-group-project/#plan)。**2023–2025 年正式测试仍封存。**
 
 ## 三个人怎样开始？
 
@@ -51,7 +51,7 @@
 | 模型与预测 | [M05 复算排名改善](https://sadami3066.github.io/finance-ml-group-project/#tasks/M05) | 过拟合、提升树与排序模型 |
 | 组合与交易 | [P03 复算收益和换手](https://sadami3066.github.io/finance-ml-group-project/#tasks/P03) | 交易账本、成本优化与调仓频率 |
 
-先查[任务看板](https://sadami3066.github.io/finance-ml-group-project/#tasks/ready)与同编号 Issue，再留言认领。三项都可以用公开汇总表开始。保留输入、处理步骤、结果与局限，交另一位组员复核。
+先查[任务看板](https://sadami3066.github.io/finance-ml-group-project/#tasks/review)与同编号 Issue，再留言认领。三项都可以用公开汇总表开始。保留输入、处理步骤、结果与局限，交另一位组员复核。
 <!-- overview:end -->
 
 ## 从哪里入手
