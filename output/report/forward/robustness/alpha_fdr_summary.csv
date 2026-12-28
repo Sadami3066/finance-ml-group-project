@@ -1,0 +1,3 @@
+period,tests,nominal_norm_lt_05,nominal_norm_lt_05_positive,nominal_norm_lt_05_negative,fdr_norm_lt_05,fdr_t_lt_05,min_q_norm,min_q_t
+development,128,17,17,0,10,7,0.0142197670616,0.0420930447429
+holdout,128,6,0,6,0,0,0.8077027098,0.823088702444

@@ -1,0 +1,3 @@
+period,weight,gap_0bp_pp,gap_50bp_pp,share_of_0bp_gap_at_50bp,positive_all_grid
+holdout,EW,3.8862305872,2.6158872306,0.673116834399,True
+holdout,VW,2.1626393475,0.3148051685,0.145565264437,True
