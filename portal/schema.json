@@ -1,0 +1,416 @@
+{
+  "holdout": {
+    "core_folds": [
+      "year",
+      "rows",
+      "last_exit",
+      "asof",
+      "scored"
+    ],
+    "core_monthly": [
+      "ym",
+      "score",
+      "mode",
+      "bps",
+      "assumption",
+      "nav",
+      "ret",
+      "cash",
+      "turnover",
+      "retention",
+      "missing",
+      "ic"
+    ],
+    "core_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
+    ],
+    "costs": [
+      "score",
+      "policy",
+      "bps",
+      "assumption",
+      "months",
+      "nav",
+      "turnover",
+      "mean_ret",
+      "vol",
+      "missing",
+      "retention",
+      "cagr",
+      "drawdown"
+    ],
+    "differences": [
+      "ym",
+      "P1",
+      "P2",
+      "P3_sim",
+      "P4_sim"
+    ],
+    "execution_audit": [
+      "score",
+      "policy",
+      "seats",
+      "missing_labels",
+      "no_entry_print",
+      "no_exit_print"
+    ],
+    "extra_folds": [
+      "year",
+      "rows",
+      "last_exit",
+      "asof",
+      "scored"
+    ],
+    "extra_monthly": [
+      "ym",
+      "ret",
+      "turnover",
+      "nav",
+      "mode",
+      "score",
+      "ic"
+    ],
+    "extra_pairs": [
+      "mode",
+      "left",
+      "right",
+      "metric",
+      "mean",
+      "wins",
+      "tied",
+      "without_best",
+      "low",
+      "high",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "extra_style_pairs": [
+      "mode",
+      "left",
+      "right",
+      "metric",
+      "mean",
+      "wins",
+      "tied",
+      "without_best",
+      "low",
+      "high",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "extra_style_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
+    ],
+    "extra_styles": [
+      "ym",
+      "ret",
+      "turnover",
+      "nav",
+      "mode",
+      "score",
+      "ic"
+    ],
+    "extra_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
+    ],
+    "inference": [
+      "pair",
+      "n",
+      "reason",
+      "mean",
+      "se",
+      "z",
+      "p",
+      "low",
+      "high",
+      "block_low",
+      "block_high",
+      "holm"
+    ],
+    "paired": [
+      "pair",
+      "mean",
+      "wins",
+      "tied",
+      "without_best",
+      "low",
+      "high",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "sample": [
+      "ym",
+      "known",
+      "fund",
+      "liquid",
+      "revision",
+      "extra_revision",
+      "pool",
+      "extra",
+      "extra_known"
+    ],
+    "style_pairs": [
+      "mode",
+      "left",
+      "right",
+      "metric",
+      "mean",
+      "wins",
+      "tied",
+      "without_best",
+      "low",
+      "high",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "style_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
+    ],
+    "styles": [
+      "ym",
+      "ret",
+      "turnover",
+      "nav",
+      "mode",
+      "score",
+      "ic"
+    ],
+    "trades": [
+      "ym",
+      "score",
+      "policy",
+      "bps",
+      "assumption",
+      "nav",
+      "ret",
+      "cash",
+      "turnover",
+      "retention",
+      "missing"
+    ]
+  },
+  "development": {
+    "core_folds": [
+      "year",
+      "rows",
+      "last_exit",
+      "asof",
+      "scored"
+    ],
+    "core_monthly": [
+      "ym",
+      "score",
+      "mode",
+      "bps",
+      "assumption",
+      "nav",
+      "ret",
+      "cash",
+      "turnover",
+      "retention",
+      "missing",
+      "ic"
+    ],
+    "core_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
+    ],
+    "costs": [
+      "score",
+      "policy",
+      "bps",
+      "assumption",
+      "months",
+      "nav",
+      "turnover",
+      "mean_ret",
+      "vol",
+      "missing",
+      "retention",
+      "cagr",
+      "drawdown"
+    ],
+    "differences": [
+      "ym",
+      "P1",
+      "P2",
+      "P3_sim",
+      "P4_sim"
+    ],
+    "execution_audit": [
+      "score",
+      "policy",
+      "seats",
+      "missing_labels",
+      "no_entry_print",
+      "no_exit_print"
+    ],
+    "extra_folds": [
+      "year",
+      "rows",
+      "last_exit",
+      "asof",
+      "scored"
+    ],
+    "extra_monthly": [
+      "ym",
+      "ret",
+      "turnover",
+      "nav",
+      "mode",
+      "score",
+      "ic"
+    ],
+    "extra_pairs": [
+      "mode",
+      "left",
+      "right",
+      "metric",
+      "mean",
+      "wins",
+      "tied",
+      "without_best",
+      "low",
+      "high",
+      "2020",
+      "2021",
+      "2022"
+    ],
+    "extra_style_pairs": [
+      "mode",
+      "left",
+      "right",
+      "metric",
+      "mean",
+      "wins",
+      "tied",
+      "without_best",
+      "low",
+      "high",
+      "2020",
+      "2021",
+      "2022"
+    ],
+    "extra_style_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
+    ],
+    "extra_styles": [
+      "ym",
+      "ret",
+      "turnover",
+      "nav",
+      "mode",
+      "score",
+      "ic"
+    ],
+    "extra_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
+    ],
+    "paired": [
+      "pair",
+      "mean",
+      "wins",
+      "tied",
+      "without_best",
+      "low",
+      "high",
+      "2020",
+      "2021",
+      "2022"
+    ],
+    "sample": [
+      "ym",
+      "known",
+      "fund",
+      "liquid",
+      "revision",
+      "extra_revision",
+      "pool",
+      "extra",
+      "extra_known"
+    ],
+    "style_pairs": [
+      "mode",
+      "left",
+      "right",
+      "metric",
+      "mean",
+      "wins",
+      "tied",
+      "without_best",
+      "low",
+      "high",
+      "2020",
+      "2021",
+      "2022"
+    ],
+    "style_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
+    ],
+    "styles": [
+      "ym",
+      "ret",
+      "turnover",
+      "nav",
+      "mode",
+      "score",
+      "ic"
+    ],
+    "trades": [
+      "ym",
+      "score",
+      "policy",
+      "bps",
+      "assumption",
+      "nav",
+      "ret",
+      "cash",
+      "turnover",
+      "retention",
+      "missing"
+    ]
+  }
+}

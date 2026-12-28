@@ -2,7 +2,7 @@
 
 **模型比较、交易成本与换手控制的样本外研究**
 
-[交互展示](https://sadami3066.github.io/finance-ml-group-project/) · [完整研究结果](output/report/forward/README.md) · [复算说明](records/operations/forward.md)
+[交互展示](https://sadami3066.github.io/finance-ml-group-project/) · [研究设计](https://sadami3066.github.io/finance-ml-group-project/design.html) · [数据](https://sadami3066.github.io/finance-ml-group-project/tables.html) · [代码](https://sadami3066.github.io/finance-ml-group-project/code.html) · [完整研究结果](output/report/forward/README.md) · [复算说明](records/operations/forward.md)
 
 在沪深 A 股上，机器学习能否比简单因子排得更准？把排名变成持仓后，收益有多少来自市值配置？
 
@@ -33,6 +33,6 @@
 | 理解方法 | [研究总纲](docs/README.md) · [实验登记](records/decisions/015-forward.md) · [文献](docs/REFERENCES.md) |
 | 复现研究 | [基础环境](Code/README.md) · [样本外流程](records/operations/forward.md) · [测试](tests/) |
 | 团队协作 | [任务表](docs/TASKS.md) · [协作规范](CONTRIBUTING.md) · [课程要求](docs/REQUIREMENTS.md) · [历史](records/HISTORY.md) |
-| 维护展示 | [单页构建](portal/README.md) · [公开汇总](output/README.md) |
+| 维护展示 | [展示站构建](portal/README.md) · [公开汇总](output/README.md) |
 
 在根目录运行 `python3 tools/check.py` 核对文档和汇总。原始行情、逐股记录、完整日志和个人材料保留在本地。

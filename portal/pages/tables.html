@@ -1,0 +1,15 @@
+<section><div class="row"><h2>数据浏览器</h2><button class="action" id="download">下载筛选结果 ↓</button></div>
+<div class="tools"><label>时期<select id="period"><option value="holdout">2023–2025 留出期</option><option value="development">2020–2022 开发期</option></select></label>
+<label>表格<select id="dataset"></select></label></div>
+<div class="tools"><select id="field" aria-label="筛选字段"></select><input type="search" id="query" placeholder="输入模型、月份或数值" aria-label="按值搜索"><button id="clear">重置筛选</button></div>
+<p id="status" class="note" aria-live="polite"></p>
+<div id="grid" class="scroll" role="region" aria-label="汇总表，可横向滚动"></div>
+<div class="pager"><button id="prev">← 上一页</button><label>第 <select id="page" aria-label="页码"></select> 页</label><button id="next">下一页 →</button></div>
+<p class="note">点击列名排序。表中小数按需缩短，悬停或下载 CSV 可查完整精度。收益、回撤和换手以小数表示，0.01 代表 1%。空值显示为横线。</p></section>
+<section><h2>怎样读这些表？</h2>
+<div class="findings">
+<article><small>样本</small><h3>主池与子池</h3><p>主池要求 EP、ROE 和动量可得。扩展子池还要求两项基本面和两项流动性完整。后缀 _all 表示原池结果。每月先选股，再判断能否评价收益。</p></article>
+<article><small>模型</small><h3>R、RF、GB、LM</h3><p>依次表示岭回归、随机森林、LightGBM 回归、LambdaMART。数字表示列数，9F 和 9L 分别为增加基本面和流动性。EQ3 为三因子等权，POOL 为股票池等权。</p></article>
+<article><small>选股与交易</small><h3>mode 与 policy</h3><p>standard 为普通，buffer 为缓冲。raw 为全池排名，within 指市值组内，exclude_small 剔除最小组，neutral 剔除行业和市值线性影响。subset 表示同一扩展子池。</p></article>
+<article><small>统计口径</small><h3>配对与区间</h3><p>效应方向为左减右，wins 是严格为正的月份数。正式排名推断表的 low 和 high 是 HAC 区间，其他配对表是连续 6 月块重抽区间。P3、P4 的正式推断空缺，模拟列用 _sim 标记。</p></article></div>
+<div class="refs"><a href="design.html">研究设计</a><a href="code.html#primary_statistics">统计实现</a></div></section>

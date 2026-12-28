@@ -1,0 +1,27 @@
+<section><div class="tools"><label>研究步骤<select id="fn"></select></label><button class="action" id="copy">复制函数</button></div>
+<h2 id="title"></h2><p id="desc"></p>
+<p><a id="sourceLink"></a></p>
+<div class="codebox" tabindex="0" aria-label="带行号的 Python 源码" id="source"></div>
+<div class="pager"><button id="prev">← 上一段</button><span id="num"></span><button id="next">下一段 →</button></div>
+<p class="note">显示的是项目函数，运行还需源文件中的导入、配置和数据。行号对应冻结研究代码版本，复制时仅包含函数正文。</p></section>
+<section><h2>如何从公开结果开始复核？</h2>
+<p>无需取得原始行情就可以利用公开汇总表检查样本量、复合净值、排名差和区间。先在仓库根目录准备 Python 3.12 环境。</p>
+<pre>python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python tools/check.py
+.venv/bin/python -m pytest -q tests/test_forward_study.py</pre>
+<h3>独立核算一次净年化</h3><p>从数据页下载未筛选的留出期主样本逐月表现。在下载目录执行以下代码，使用月收益连乘复算三因子随机森林的普通持仓。结果应约为 19.68%。</p>
+<pre>import csv
+from math import prod
+
+with open("holdout-core_monthly.csv") as file:
+    values = [
+        float(r["ret"]) for r in csv.DictReader(file)
+        if r["score"] == "RF3" and r["mode"] == "standard"
+    ]
+assert len(values) == 36
+annual = prod(1 + v for v in values) ** (12 / len(values)) - 1
+print(f"{annual:.2%}")</pre>
+<div class="refs"><a href="tables.html#holdout/core_monthly">查阅并下载逐月表</a><a href="https://github.com/Sadami3066/finance-ml-group-project/blob/main/tests/test_forward_study.py">相关测试</a></div></section>
+<section><h2>完整复跑需要什么？</h2><p>研究使用课堂面板、年报快照和日行情。全部训练还需 LightGBM 4.6.0 和 DuckDB 1.4.3。原始资料由有权限的复核者单独准备。先比对数据哈希，再复核开发期，最后按既定参数重放已公布的留出期预测。重放同一段数据不能产生新的独立检验。</p>
+<div class="refs"><a href="https://github.com/Sadami3066/finance-ml-group-project/blob/main/records/operations/forward.md">完整环境与复跑步骤</a><a href="https://github.com/Sadami3066/finance-ml-group-project/blob/main/output/report/forward/freeze.json">冻结清单</a><a href="https://github.com/Sadami3066/finance-ml-group-project/blob/main/records/decisions/015-forward.md">实验登记</a></div></section>

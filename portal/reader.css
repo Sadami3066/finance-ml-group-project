@@ -1,0 +1,392 @@
+.reader h1 {
+  font-size: clamp(30px, 3.7vw, 52px);
+  letter-spacing: -0.035em;
+}
+.reader .hero {
+  padding: 48px 0 34px;
+  max-width: 960px;
+}
+.reader .hero p {
+  max-width: 850px;
+}
+.reader section:first-of-type {
+  border-top: 2px solid var(--ink);
+}
+.reader section {
+  padding: 34px 0 40px;
+}
+.reader section > p,
+.reader article p,
+.reader li {
+  max-width: 860px;
+  color: #405751;
+  line-height: 1.95;
+  margin-top: 14px;
+}
+.reader h2 {
+  margin-bottom: 20px;
+}
+.reader .row h2 {
+  margin: 0;
+}
+.reader .row {
+  margin-bottom: 22px;
+}
+.reader main a {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-color: #9eb9ae;
+  text-underline-offset: 4px;
+}
+.reader main a:hover {
+  color: var(--orange);
+}
+.reader .note {
+  color: var(--muted);
+  font-size: 14px;
+}
+.reader .lead {
+  font-size: 21px;
+  line-height: 1.65;
+}
+.reader .findings {
+  margin: 22px 0;
+}
+.reader .findings p {
+  margin-top: 6px;
+}
+.tools,
+.pager,
+.refs {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tools {
+  margin: 18px 0 24px;
+}
+.tools label {
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+select,
+input,
+.action,
+.pager button {
+  max-width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #b6c4bb;
+  padding: 9px 13px;
+  font: inherit;
+  font-size: 14px;
+  border-radius: 6px;
+}
+select,
+.action {
+  cursor: pointer;
+}
+.action {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.action:hover {
+  background: var(--green);
+  color: white;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.refs {
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.refs a:after {
+  content: " ↗";
+}
+.scroll {
+  overflow: auto;
+  margin: 20px 0;
+  max-width: 100%;
+}
+.reader table {
+  white-space: nowrap;
+}
+.reader table tbody tr:last-child {
+  background: none;
+}
+.reader table tr:hover td {
+  background: #eaf1e8;
+}
+.reader td:nth-child(3) {
+  font-weight: inherit;
+  color: inherit;
+}
+.reader th {
+  color: var(--muted);
+  font-size: 14px;
+  padding-top: 8px;
+}
+.reader td:first-child {
+  font-weight: 600;
+}
+.reader td {
+  font-size: 15px;
+  padding: 10px;
+}
+.formula,
+.callout {
+  background: #edf1e9;
+  border-left: 3px solid var(--green);
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.formula {
+  font: 18px/1.8 var(--serif);
+}
+.callout b {
+  color: var(--green);
+}
+.reader h3 {
+  margin: 20px 0 8px;
+}
+.reader article h3 {
+  margin-top: 4px;
+}
+.reader .stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 25px 0;
+}
+.stats small {
+  color: var(--muted);
+  letter-spacing: 0.025em;
+}
+.stats strong {
+  display: block;
+  font-size: clamp(22px, 3.1vw, 42px);
+}
+.stats div {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.rail {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.rail span {
+  flex: 0 0 160px;
+}
+.rail div {
+  height: 12px;
+  flex: 1;
+  background: #e8eae3;
+}
+.rail i {
+  display: block;
+  margin: 0;
+  height: 100%;
+  background: var(--green);
+}
+.rail:nth-child(even) i {
+  background: #dd673f;
+}
+.rail output {
+  width: 72px;
+  text-align: right;
+  font-weight: 600;
+}
+.heat {
+  display: grid;
+  grid-template-columns: 62px repeat(12, 1fr);
+  gap: 5px;
+  font-size: 13px;
+  align-items: center;
+  margin: 20px 0;
+}
+.heat span {
+  text-align: center;
+  color: var(--muted);
+}
+.heat button {
+  border-radius: 3px;
+  font-size: 13px;
+  padding: 12px 0;
+  color: var(--ink);
+}
+.heat button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  font-weight: bold;
+}
+.heat button:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.codebox,
+pre {
+  background: #102f2a;
+  color: #eaf4ed;
+  overflow: auto;
+  padding: 22px;
+  border-radius: 6px;
+  font:
+    14px/1.85 ui-monospace,
+    Consolas,
+    monospace;
+  tab-size: 4;
+}
+.codebox {
+  max-height: 610px;
+  counter-reset: line var(--start);
+}
+.codebox div {
+  white-space: pre;
+  counter-increment: line;
+}
+.codebox div:before {
+  content: counter(line);
+  display: inline-block;
+  text-align: right;
+  width: 3em;
+  padding-right: 20px;
+  color: #96b3ac;
+  user-select: none;
+}
+.codebox .word {
+  color: #ffb28a;
+}
+.codebox .str {
+  color: #c6e68d;
+}
+.codebox .comment {
+  color: #9eb9b1;
+}
+.reader pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pager {
+  justify-content: space-between;
+  font-size: 14px;
+}
+#grid {
+  max-height: 600px;
+  border-bottom: 1px solid var(--rule);
+}
+#grid th {
+  position: sticky;
+  top: 0;
+  background: #e9eee6;
+  z-index: 1;
+}
+#grid th button {
+  padding: 0;
+  color: var(--ink);
+}
+#grid td {
+  font: 13px/1.6 monospace;
+}
+#grid td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+}
+#grid th:first-child {
+  left: 0;
+  z-index: 2;
+}
+#grid th small {
+  display: block;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+#sourceLink {
+  overflow-wrap: anywhere;
+}
+.reader footer a {
+  padding: 5px 0;
+}
+@media (max-width: 740px) {
+  .reader .hero {
+    padding: 30px 0;
+  }
+  .reader h1 {
+    font-size: 28px;
+  }
+  .reader section {
+    padding: 25px 0;
+  }
+  .reader .row {
+    gap: 16px;
+  }
+  .reader .lead {
+    font-size: 18px;
+  }
+  .heat {
+    grid-template-columns: 34px repeat(12, 1fr);
+    gap: 3px;
+    font-size: 10px;
+  }
+  .heat button {
+    font-size: 0;
+    height: 32px;
+    padding: 0;
+  }
+  .rail span {
+    flex-basis: 106px;
+  }
+  .rail {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .stats small {
+    font-size: 11px;
+  }
+  .stats strong {
+    font-size: 21px;
+  }
+  .reader .stats {
+    gap: 6px;
+  }
+  .reader td,
+  .reader th {
+    padding: 8px 5px;
+    font-size: 13px;
+  }
+  .tools {
+    gap: 10px;
+  }
+  .tools label {
+    max-width: 100%;
+    white-space: nowrap;
+  }
+  .tools .action {
+    flex: 0 0 auto;
+  }
+  .formula,
+  .callout {
+    padding: 15px;
+  }
+  .codebox {
+    padding: 14px 6px;
+    font-size: 12px;
+  }
+  .pager {
+    gap: 6px;
+  }
+  .pager button {
+    padding: 6px;
+  }
+}

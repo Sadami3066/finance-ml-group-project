@@ -1,9 +1,14 @@
-"""Publish one offline HTML file from explicitly selected holdout aggregates."""
+"""Publish offline chapters from explicitly selected holdout aggregates."""
 
 import csv
 import json
 import math
 from pathlib import Path
+
+if __package__:
+    from . import chapters
+else:
+    import chapters
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "output/report/forward/holdout"
@@ -62,20 +67,58 @@ def data():
     ]
     if any(round(x, 4) != expected for x, expected in checks):
         raise ValueError("Review narrative against new data")
-    return {"paths": paths, "factors": factors}
+    core = read("core_monthly")
+    main = {}
+    stats = read("core_summary")
+    for mode, pairs in {
+        "P1": [("R3", "standard"), ("R1", "standard")],
+        "P2": [("RF3", "standard"), ("R3", "standard")],
+        "P3": [("RF3", "standard"), ("R3", "standard")],
+        "P4": [("RF3", "buffer"), ("RF3", "standard")],
+    }.items():
+        main[mode] = []
+        for score, policy in pairs:
+            rows = [r for r in core if r["score"] == score and r["mode"] == policy]
+            if [r["ym"] for r in rows] != MONTHS:
+                raise ValueError("Missing month")
+            ic = mode in ("P1", "P2")
+            values = [float(r["ic" if ic else "nav"]) for r in rows]
+            net = sum(values) / 36 if ic else values[-1] ** (1 / 3) - 1
+            expected = one(stats, mode=policy, score=score)
+            if not math.isclose(net, float(expected["ic" if ic else "net"])):
+                raise ValueError("Core summary mismatch")
+            if not ic and any(
+                not math.isclose(v, prior * (1 + float(r["ret"])))
+                for prior, r, v in zip([1] + values[:-1], rows, values, strict=True)
+            ):
+                raise ValueError("Core NAV reconciliation failed")
+            main[mode].append({"nav": values if ic else [1] + values, "net": net})
+    return {"paths": main, "factors": factors}
 
 
 def build(out):
     folder = Path(__file__).parent
     html = (folder / "template.html").read_text()
-    for key, file in [("CSS", "style.css"), ("JS", "chart.js")]:
+    db = chapters.datasets()
+    pages = {
+        key + ".html": chapters.render(key, html, db)
+        for key in chapters.PAGES
+        if key != "index"
+    }
+    html = html.replace("{{NAV}}", chapters.nav("index"))
+    for key, file in [
+        ("CSS", "style.css"),
+        ("GRAPH", "plot.js"),
+        ("PLOT", "plot.html"),
+        ("JS", "chart.js"),
+    ]:
         html = html.replace("{{" + key + "}}", (folder / file).read_text())
     html = html.replace(
         "{{DATA}}", json.dumps(data(), allow_nan=False, separators=(",", ":"))
     )
     out.mkdir(exist_ok=True)
     if any(
-        p.name not in {"index.html", "validation.html"} or p.is_symlink()
+        p.name not in {*pages, "index.html", "validation.html"} or p.is_symlink()
         for p in out.iterdir()
     ):
         raise ValueError("Unexpected file in publication directory")
@@ -88,7 +131,9 @@ def build(out):
             raise ValueError("Unrecognized legacy output")
         legacy.unlink()
     (out / "index.html").write_text(html, encoding="utf-8")
-    print("Research page built", len(html.encode()), "bytes")
+    for name, content in pages.items():
+        (out / name).write_text(content, encoding="utf-8")
+    print("Research chapters built", 1 + len(pages))
 
 
 if __name__ == "__main__":

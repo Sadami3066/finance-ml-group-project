@@ -1,0 +1,24 @@
+<section><h2><em>01</em>排名与收益怎样逐月分开？</h2>
+<p>每个月，把预测得分和下期实际收益分别从低到高排序，同分取平均名次。只在当月有收益的股票上计算两组名次的相关系数。越接近 1，排序越一致。再把 36 个月的相关系数等权平均。</p>
+<div class="formula">Rank IC = 当月预测名次与当月实际收益名次的相关系数</div>
+<p>例如，四只股票的预测名次为 1、2、3、4，实际名次为 1、2、4、3。Rank IC 为 0.8，预测收益最高的第四只股票却没有拿到最高收益。只买头部股票时，整体排序和持仓收益回答不同问题。</p>
+<div class="tools"><select id="period" aria-label="时期"><option value="holdout">留出期</option><option value="development">开发期</option></select><select id="pair" aria-label="比较"><option value="P2">P2　森林与岭回归</option><option value="P1">P1　三因子与单因子</option><option value="P3_sim">P3　森林与岭回归净差</option><option value="P4_sim">P4　缓冲与普通净差</option></select></div>
+<div class="stats" id="summary"></div><div id="heat" class="heat"></div>
+<p class="note">绿色代表左侧领先，橙色代表右侧领先，灰色为持平。颜色深浅按本组最大绝对差缩放。选择月份查看具体数值。</p>
+<div id="inspect" class="callout" aria-live="polite"></div>
+<div class="refs"><a href="tables.html#holdout/differences">逐月数据</a><a href="code.html#rank_ic">排名算法</a></div></section>
+<section><h2><em>02</em>模型看到了哪些相同的信息？</h2>
+<div class="findings">
+<article><small>Ridge · 线性回归</small><h3>用惩罚限制系数幅度</h3><p>将各列的线性组合拟合到未来收益。平方误差之外，对较大的系数施加惩罚。留出期固定 λ = 0.001，单因子与三因子共享设置。</p></article>
+<article><small>Random forest · 随机森林</small><h3>平均 300 棵树的预测</h3><p>每棵树有放回抽取约 80% 的训练行数，深度上限 5，叶节点至少 500 个样本。树可以按前面变量的取值继续分支，捕捉非线性关系。</p></article>
+<article><small>LightGBM · 提升回归树</small><h3>逐轮修正收益预测误差</h3><p>150 轮、学习率 0.05、最多 7 叶，每叶至少 500 个样本。最终按预测收益高低选股，对比新增特征是否提高预测能力。</p></article>
+<article><small>LambdaMART · 排序学习</small><h3>直接学习同月相对名次</h3><p>每月为一组，收益名次分五档。采用 31 叶、每叶至少 100 个样本。训练时强调前 30 个位置，与组合买前 20% 的目标并不完全一致。模型分数没有收益率单位。</p></article></div>
+<p>同一训练月的每只股票分到相同权重。每个月权重总和相等，避免后期股票数量多的月份主导拟合。原三因子候选只用首次留出信号前已到期的 35 个验证月选参，提升树沿用开发期末已选设置。</p>
+<div class="tools"><label>比较范围<select id="pool"><option value="core">主样本 · 普通持仓</option><option value="extra">新增信息齐备的子池</option></select></label></div>
+<div id="modelsTable" class="scroll"></div><p class="note">表中使用上方所选时期。净年化与回撤均按理想成交、单边 10 个基点计算。全池等权没有预测得分。</p>
+<div class="refs"><a href="code.html#predict">模型实现</a><a href="code.html#query_labels">排序标签</a><a href="tables.html#holdout/extra_pairs">因子增量表</a></div></section>
+<section><h2><em>03</em>怎样判断结果是否可靠？</h2>
+<p>每项检验对同一个月的两种方法做差。时间推断使用 36 个配对月份，不能把十万条股票月当成十万次独立实验。均值标准误允许四阶序列相关与异方差，采用双侧检验。四项主问题按 Holm 方法控制多重检验，未完成项只在校正时按 1 占位。</p>
+<div class="scroll"><table><thead><tr><th>留出期排名检验</th><th>平均差</th><th>95% HAC 区间</th><th>原始 p</th><th>校正 p</th></tr></thead><tbody><tr><td>P1 信息增量</td><td>0.00051</td><td>−0.01817 至 0.01920</td><td>0.9571</td><td>1.0000</td></tr><tr><td>P2 模型增量</td><td>0.01407</td><td>0.00425 至 0.02388</td><td>0.0050</td><td>0.0199</td></tr></tbody></table></div>
+<p>P2 的方向在留出期三个年度一致。P1 没有足够证据确认改善，也不能据此断言两个模型等效。交易端缺完整结算证据，P3 和 P4 只报告理想成交的配对差与重抽区间。</p>
+<div class="refs"><a href="tables.html#holdout/inference">统计明细</a><a href="code.html#primary_statistics">推断代码</a></div></section>

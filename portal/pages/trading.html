@@ -1,0 +1,16 @@
+<section><h2><em>01</em>同一条预测，为什么会有两份持仓？</h2>
+<p>假设当月只有十只股票，按预测从高到低依次为 A 到 J，上月持有 B 和 C。普通规则选前两名 A 和 B，卖掉 C。缓冲规则先看前三名里的旧仓，B 和 C 都留下，A 没有空位进入。</p>
+<div class="timeline"><div><b>上月末</b>持有 B、C</div><div><b>普通规则</b>买入 A，留 B，卖 C</div><div><b>缓冲规则</b>保留 B、C，再平衡权重</div></div>
+<p>即使名单不变，价格涨跌也会让权重偏离等权，仍可能产生交易费。先卖出超配仓位，再用扣费后的现金补足买单。如果现金不足，按比例缩小买入额。</p>
+<div class="formula">双边换手 =（买入金额 ＋ 卖出金额）÷ 调仓前资产<br>当期费用 =（买入金额 ＋ 卖出金额）× 单边费率</div>
+<div class="refs"><a href="code.html#select">保留规则</a><a href="code.html#rebalance">现金与费用</a></div></section>
+<section><h2><em>02</em>交易费用和缺失收益压力测试</h2>
+<p>选择模型和估值情景，比较五档单边费用下的普通与缓冲组合。每档从现金重新模拟。首期计建仓费，期末估值，不强制清仓。</p>
+<div class="tools"><select id="period" aria-label="时期"><option value="holdout">留出期</option><option value="development">开发期</option></select><select id="model" aria-label="模型"></select><select id="shock" aria-label="缺失收益处理"><option value="median">缺失按月中位数</option><option value="down30">缺失按 −30%</option><option value="up30">缺失按 +30%</option></select></div>
+<div id="fees" class="scroll"></div><div class="callout" id="diff" aria-live="polite"></div>
+<p class="note">1 bp = 0.01%。压力假设只用于估值，不改变已选名单。实际交易还可能受整手、最低佣金、涨跌停与冲击成本影响。</p>
+<div class="refs"><a href="tables.html#holdout/costs">全部费用情景</a><a href="tables.html#holdout/trades">每月交易路径</a></div></section>
+<section><h2><em>03</em>为什么只报告模拟收益？</h2>
+<p>对当前选中模型核对目标股票在买入和退出日能否找到开盘价、成交额均为正的行情。计数单位是股票月席位，两种缺口可能重叠。找到日行情也不保证订单能按开盘价成交。</p><div id="audit" class="scroll"></div>
+<p>原三因子森林的缓冲减普通月均净差，在开发期为 +4.99 bp，留出期变成 −2.66 bp。因历史交易权限、公司行动和退出估值没有完整结算证据，这一比较没有用于正式显著性推断。</p>
+<div class="refs"><a href="tables.html#holdout/execution_audit">成交核对表</a></div></section>

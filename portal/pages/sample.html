@@ -1,0 +1,29 @@
+<section><h2><em>01</em>从一张月末名单读懂时间边界</h2>
+<p class="lead">2023 年 1 月 31 日收盘时，2022 年 12 月那张名单的持有期还没有结束。最近能用于训练的是 2022 年 11 月名单对应的收益。</p>
+<div class="timeline"><div><b>2023.01.03</b>上一笔可用训练收益结算</div><div><b>2023.01.31</b>用历史数据拟合，形成新名单</div><div><b>2023.02.01</b>前一张名单退出，新名单建仓</div></div>
+<p>同一个月的每只股票各占一行，股票代码与信号月共同标识一行。预测时不能知道下一期是否有收益标签。以下可以查看任一信号月的覆盖情况。</p>
+<div class="tools"><label>时期<select id="period"><option value="holdout">留出期</option><option value="development">开发期</option></select></label><label>信号月<select id="month"></select></label></div>
+<div class="stats" id="counts"></div><p id="loss" class="callout"></p>
+<div class="scroll" id="folds"></div>
+<p class="note">上表为主样本的年度拟合。训练行数按有效标签计，打分行数含未知标签。股票月数量不等于独立市场周期数量。</p>
+<div class="refs"><a href="tables.html#holdout/sample">全部样本记录</a><a href="code.html#asof_roe">财报匹配代码</a></div></section>
+<section><h2><em>02</em>十一项因子各自告诉模型什么？</h2><p>基础三列衡量估值、盈利和过去走势。新增四列提供市值结构和价格特征。在七列基础上分别加两项财务、两项流动性，再合并成十一列。</p>
+<div class="scroll"><table><thead><tr><th>因子</th><th>计算口径</th><th>经济含义</th></tr></thead><tbody>
+<tr><td>EP</td><td>课堂已处理的行业与市值中性化盈利收益率</td><td>相对估值</td></tr>
+<tr><td>ROE</td><td>最近可用年报的加权净资产收益率</td><td>股东资本盈利能力</td></tr>
+<tr><td>动量</td><td>信号月前第 12 至第 2 月的 11 期收益连乘</td><td>中期走势</td></tr>
+<tr><td>规模</td><td>总市值自然对数</td><td>公司规模</td></tr>
+<tr><td>流通占比</td><td>流通市值 ÷ 总市值</td><td>可流通部分的比例</td></tr>
+<tr><td>反转</td><td>最近已结算的一期收益取负</td><td>短期涨跌的反向信号</td></tr>
+<tr><td>波动</td><td>同期 11 个月收益的样本标准差</td><td>历史收益不稳定程度</td></tr>
+<tr><td>营收增长</td><td>已公告年度营业收入同比增速</td><td>业务增长</td></tr>
+<tr><td>现金流</td><td>每股经营现金流 ÷ 正每股净资产</td><td>权益对应的现金创造能力</td></tr>
+<tr><td>日均换手</td><td>近 20 个交易日日换手率均值</td><td>股票交易活跃度</td></tr>
+<tr><td>成交额</td><td>近 20 个交易日日均成交额的自然对数</td><td>交易规模</td></tr>
+</tbody></table></div>
+<p>月度收益采用开盘到开盘口径。日线窗口含信号日，成交额和换手率同时为正且有效的天数至少为 15。年报限公告后 1 至 550 天。除已处理的 EP 外，每列先在当月把两端数值限制在 1% 与 99% 分位之间，再将所有列按当月均值和总体标准差标准化。</p>
+<div class="formula">标准化得分 =（该股当月数值 − 当月截面均值）÷ 当月截面标准差</div>
+<p>扩展样本要求新增四列都可用，并在同一子池重新训练七因子基准。留出期原池七因子 LightGBM 净年化 22.69%，子池重算为 22.65%。后者才是判断新增因子贡献的起点。</p>
+<div class="refs"><a href="code.html#standardize">标准化代码</a><a href="code.html#history">历史收益窗口</a><a href="code.html#liquidity">流动性计算</a></div></section>
+<section><h2><em>03</em>数据质量与可用范围</h2><p>沪深股票池、EP、信号日期和持有收益来自课程面板。东方财富年报按公告时间连接，现行数据库更新时间均不早于留出期相应信号日，存在版本风险。已知历史两期更正涉及的新增财务列不进入扩展样本。</p>
+<p><a href="https://huggingface.co/datasets/qinglengfengbao/ashare-market-base/tree/9000debd4042a5438a97e1b3a323156407213b55/base">日行情快照</a>在 2021 年前后有来源切换。与既有归档重合的 1,855 条股票月中，1,828 条同时满足金额相对差不超过 1%、换手率差不超过 0.01 个百分点。来源部分重合，不能视为完全独立复核。</p></section>

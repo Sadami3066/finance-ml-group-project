@@ -10,54 +10,52 @@
 <body id="top">
 <header><div class="wrap head">
 <a class="brand" href="#top"><svg width="31" height="30" viewBox="0 0 31 30" aria-hidden="true"><path fill="currentColor" d="M0 27V16L8 8v19zm11 0V11l8-8v24z"/><path fill="#e65b32" d="M22 27V8l8-8v27z"/></svg>金融机器学习</a>
-<nav aria-label="研究目录"><a href="#style">市值风格</a><a href="#factor">因子增量</a><a href="#evidence">主检验</a><a href="#method">方法</a></nav>
+{{NAV}}
 <a class="source" href="https://github.com/Sadami3066/finance-ml-group-project">研究仓库 ↗</a>
 </div></header>
 <main class="wrap">
 <div class="hero">
-<div class="eyebrow"><i></i> 沪深 A 股 &nbsp; / &nbsp; 样本外研究 &nbsp; / &nbsp; 2023 — 2025</div>
+<div class="eyebrow"><i></i>沪深 A 股　/　模型比较、交易成本与换手控制</div>
 <h1>多因子选股的预测能力<span>与投资价值</span></h1>
-<p>三因子随机森林比岭回归排得更准。按市值分组后，七因子 LightGBM 相对单 EP 的收益优势消失了。</p>
+<p>增加因子、换用机器学习，能把股票排得更准吗？把排名变成持仓，扣完交易费还能多赚吗？</p>
+<p class="takeaway">样本外的 36 个月里，三因子随机森林有 25 个月比岭回归排得更准。模拟扣费后，月均收益高 0.26 个百分点，但估计区间仍包含零。</p>
+<div class="timeline"><div><b>2016 — 2019</b>积累训练样本</div><div><b>2020 — 2022</b>验证方法与选择参数</div><div><b>2023 — 2025</b>样本外检验 · 100,427 个股票月</div></div>
 </div>
-<section id="style" aria-labelledby="styleHeading">
-<div class="row"><h2 id="styleHeading"><em>01</em>市值如何影响选股收益？</h2>
-<div class="switch" id="modes" role="group" aria-label="选股规则"><button data-id="raw" aria-pressed="true">全池排名</button><button data-id="within" aria-pressed="false">市值分组</button><button data-id="exclude_small" aria-pressed="false">剔除小盘</button><button data-id="neutral" aria-pressed="false">得分中性化</button></div></div>
-<div class="figure">
-<div class="plot">
-<div class="label">模拟净值 <span>起始值 1.00</span></div>
-<div id="graph" tabindex="0" role="group" aria-label="36 个月模拟净值，按左右方向键逐月查看，Esc 退出"><svg id="svg" aria-hidden="true"></svg><div id="tip" hidden aria-live="polite"></div></div>
+<section id="evidence">
+<div class="row"><h2><em>01</em>从股票排名到投资收益</h2>
+<div class="switch" id="modes" role="group" aria-label="四项主检验"><button data-id="P1" aria-pressed="false">增加因子</button><button data-id="P2" aria-pressed="false">更换模型</button><button data-id="P3" aria-pressed="true">扣费收益</button><button data-id="P4" aria-pressed="false">控制换手</button></div></div>
+<p class="overview">从盈利收益率（EP）开始，加入净资产收益率（ROE）和动量，比较岭回归与随机森林。每月末给股票打分，次月首个交易日开盘等权买入前 20%，再检验保留部分旧仓能否节省换仓成本。</p>
+{{PLOT}}
+<p class="note">横轴为 2023–2025 年信号月。Rank IC 衡量预测排名与下期收益排名的一致程度。净值模拟按买卖各 0.1% 计费，缺失收益按月内中位数估值。</p>
+<a class="more" href="models.html">逐月分析四项比较</a><a class="more" href="tables.html#holdout/differences">查看原始差值</a></section>
+<section id="answers">
+<h2><em>02</em>四项主检验的结果</h2>
+<div class="findings">
+<article><small>P1　信息增量</small><h3>三因子没有明显胜过单因子</h3><p>固定岭回归，给 EP 加上 ROE 和动量，月均 Rank IC 只提高 0.00051，校正后 p = 1.000。</p></article>
+<article><small>P2　模型增量</small><h3>随机森林在 25 个月排得更准</h3><p>同样用三个因子，森林比岭回归的月均 Rank IC 高 0.01407。三个年度的平均差均为正，校正后 p = 0.0199。</p></article>
+<article><small>P3　投资价值 · 模拟</small><h3>排名改善，收益优势仍不确定</h3><p>普通持仓下，三因子森林比岭回归月均多赚 25.54 个基点，分块重抽区间从 −4.38 到 +40.33 个基点。</p></article>
+<article><small>P4　换手控制 · 模拟</small><h3>少换股票，未必多赚</h3><p>允许排在前 30% 的旧仓继续持有，三因子森林月均双边换手从 60.34% 降至 33.26%，月均净收益反而少了 2.66 个基点。</p></article>
 </div>
-<aside aria-live="polite"><div class="label">扣费后年化收益</div>
-<div class="metric"><div><b></b>七因子 LightGBM</div><strong id="gb">22.69%</strong></div>
-<div class="metric"><div><b class="ep"></b>单 EP</div><strong id="ep">15.62%</strong></div>
-<div class="delta">年化差 <span id="delta">+7.07 个百分点</span></div>
-<p id="explain">全池统一排名，等权买入前 20%。两种方法可以自由选择不同市值的股票。</p>
-</aside></div>
-<p class="note">横轴为信号月，每月调仓，买卖各收 0.1%。按理想成交模拟，缺失收益用当月池内中位数估值。</p>
-</section>
+<a class="more" href="design.html">研究设计与文献</a><a class="more" href="design.html#experiments">八组实验</a><a class="more" href="trading.html">模拟换仓与交易费</a></section>
+<section id="style"><h2><em>03</em>扩展一　模型收益有多少来自市值偏好？</h2>
+<div class="split"><div><p class="lead">在三因子之外，加入规模、流通占比、反转和波动率，比较四种模型。</p><p>七因子 LightGBM 自由选股时，年化收益比单 EP 高 7.07 个百分点。按市值分组后，差距变成 −0.46 个百分点。持仓偏好会改变模型的相对表现。</p></div>
+<div><table><thead><tr><th>普通持仓</th><th>单 EP</th><th>七因子 LightGBM</th></tr></thead><tbody><tr><td>全池排名</td><td>15.62%</td><td>22.69%</td></tr><tr><td>剔除最小组</td><td>13.60%</td><td>13.84%</td></tr><tr><td>市值组内选股</td><td>16.07%</td><td>15.61%</td></tr></tbody></table><p class="note">样本外模拟净年化。同一行的两种模型使用相同的选股限制。</p></div></div>
+<a class="more" href="style.html">对照四种风格限制</a></section>
 <section id="factor" aria-labelledby="factorHeading">
-<div class="row"><h2 id="factorHeading"><em>02</em>多加四个因子，改善来自哪里？</h2>
+<div class="row"><h2 id="factorHeading"><em>04</em>扩展二　从七因子到十一因子</h2>
 <div class="switch" id="models" role="group" aria-label="模型"><button data-id="GB" aria-pressed="true">LightGBM</button><button data-id="R" aria-pressed="false">Ridge</button></div></div>
 <div class="split"><div><p class="lead" id="factorText" aria-live="polite"></p><p>基础七项包括盈利收益率（EP）、净资产收益率（ROE）、动量、市值、流通市值占比、短期反转和波动率。</p>
 <p>基本面增加营收增速、经营现金流相对净资产的比例。流动性增加近 20 个交易日的平均换手率和日均成交额对数。</p></div>
 <div><table aria-label="不同因子组合的排名与投资表现"><thead><tr><th>输入</th><th>Rank IC</th><th>净年化</th><th>最大回撤</th></tr></thead><tbody id="factors"></tbody></table>
 <p class="note">同一子池的 100,385 条股票月记录。Rank IC 衡量预测排名与下期收益排名的一致程度，表中取 36 个月的平均值。</p></div></div>
-</section>
-<section id="evidence">
-<h2><em>03</em>四个研究问题，哪些有了答案？</h2>
-<div class="findings">
-<article><small>信息增量</small><h3>三因子没有明显胜过单因子</h3><p>固定岭回归，给 EP 加上 ROE 和动量，月均 Rank IC 只提高 0.00051，校正后 p = 1.000。</p></article>
-<article><small>模型增量</small><h3>随机森林在 25 个月排得更准</h3><p>同样用三个因子，森林比岭回归的月均 Rank IC 高 0.01407。三个年度均为正，校正后 p = 0.0199。</p></article>
-<article><small>投资价值 · 模拟</small><h3>排名改善，收益优势仍不确定</h3><p>普通持仓下，三因子森林比岭回归月均多赚 25.54 个基点，重抽区间从 −4.38 到 +40.33 个基点。</p></article>
-<article><small>换手控制 · 模拟</small><h3>少换股票，未必多赚</h3><p>允许排在前 30% 的旧仓继续持有，三因子森林月均双边换手从 60.34% 降至 33.26%，月均净收益反而少了 2.66 个基点。</p></article>
-</div>
-</section>
+<a class="more" href="sample.html">十一因子如何构造</a><a class="more" href="models.html">比较全部模型</a></section>
 <section id="method">
 <h2>数据与方法</h2>
 <p>沪深 A 股共 100,427 条股票月记录，覆盖 36 个信号月。数据来自课堂面板、东方财富年报和日行情。2016 年起训练，每年只用当时已结算的收益重新拟合。最后一个持有期于 2026 年 2 月 2 日结束。</p>
-<p>有 120 条收益缺失，财报原始版本与实际成交条件未能完整核实。排名检验采用四阶 HAC 和 Holm 校正。收益差区间按连续 6 个月分块重抽 2,000 次，仅作描述。因子和风格比较属于扩展研究。</p>
-</section>
+<p>课堂曾展示后期 EP 表现，留出期已用于本次评价。主样本有 120 条收益缺失，财报原始版本与实际成交条件未能完整核实。排名检验采用四阶 HAC 和 Holm 校正。收益差区间按连续 6 个月分块重抽 2,000 次，仅作描述。因子和风格比较属于扩展研究。</p>
+<a class="more" href="tables.html">浏览与下载数据</a><a class="more" href="code.html">阅读代码与复现</a></section>
 </main>
 <footer class="wrap"><a href="https://github.com/Sadami3066/finance-ml-group-project/tree/main/output/report/forward">完整结果与复算说明 ↗</a><a href="#top">回到顶部 ↑</a></footer>
-<script>const study={{DATA}};{{JS}}</script>
+<script>const study={{DATA}};{{GRAPH}}
+{{JS}}</script>
 </body></html>
