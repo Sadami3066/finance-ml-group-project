@@ -53,19 +53,40 @@ function render() {
     $("heat").append(b);
   }
   $("heat").querySelector("button").click();
-  const rows2 = d[$("pool").value + "_summary"].filter(
-    (x) => x.mode !== "buffer" && !x.score.endsWith("_all"),
-  );
+
+  const w = $("weight").value;
+  const order = ["EP", "R3", "RF3", "R7", "RF7", "GB7", "EQ3", "POOL"];
+  const r2Map = Object.fromEntries(d.r2_oos.map((x) => [x.score, +x.r2_oos]));
+  const rows2 = order
+    .map((s) => d.weighting_summary.find((x) => x.weight === w && x.bps === "10" && x.score === s))
+    .filter(Boolean);
   table(
     "modelsTable",
-    ["模型", "月均 IC", "净年化", "双边换手", "最大回撤"],
+    ["模型", "月均 IC", "样本外 R²", "净年化", "信息比率", "双边换手", "最大回撤"],
     rows2.map((x) => [
-      label[x.score],
+      label[x.score] || x.score,
       x.ic ? fixed(x.ic) : "—",
-      pct(x.net),
+      Object.hasOwn(r2Map, x.score) ? (r2Map[x.score] * 100).toFixed(3) + "%" : "—",
+      pct(x.cagr),
+      x.ir ? Number(x.ir).toFixed(2) : "—",
       pct(x.turnover),
       pct(x.drawdown),
     ]),
   );
+
+  const feat = $("mechFeat").value;
+  const mRows = d.mechanism_1d.filter((x) => x.feature === feat);
+  table(
+    "mechTable",
+    ["五分组", "实际月均收益", "R3 平均预测", "RF3 平均预测", "R3 选股占比", "RF3 选股占比"],
+    mRows.map((x) => [
+      "Q" + x.quintile,
+      pct(x.realized_ret),
+      pct(x.r3_score),
+      pct(x.rf3_score),
+      pct(x.r3_top20_share),
+      pct(x.rf3_top20_share),
+    ]),
+  );
 }
-bind(["period", "pair", "pool"], render);
+bind(["period", "pair", "weight", "mechFeat"], render);

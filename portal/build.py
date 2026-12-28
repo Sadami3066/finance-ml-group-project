@@ -1,4 +1,4 @@
-"""Publish offline chapters from explicitly selected holdout aggregates."""
+"""Publish offline chapters from frozen 015 holdout aggregates and 016 diagnostics."""
 
 import csv
 import json
@@ -12,12 +12,18 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "output/report/forward/holdout"
+DIAG = ROOT / "output/report/forward/diagnostics"
 MONTHS = [f"{y}{m:02}" for y in (2023, 2024, 2025) for m in range(1, 13)]
 MODES = ["raw", "within", "exclude_small", "neutral"]
 
 
 def read(name):
     with (DATA / f"{name}.csv").open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def read_diag(name):
+    with (DIAG / f"{name}.csv").open(encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -46,27 +52,49 @@ def data():
             if not math.isclose(nav[-1] ** (1 / 3) - 1, net):
                 raise ValueError("Annualization changed")
             paths[mode].append({"nav": nav, "net": net})
-    extra = read("extra_summary")
-    factors = {
-        m: [
-            [float(one(extra, score=m + k)[col]) for col in ("ic", "net", "drawdown")]
-            for k in ("7", "9F", "9L", "11")
+
+    ws = [
+        r
+        for r in read_diag("weighting_summary")
+        if r["period"] == "holdout" and r["bps"] == "10"
+    ]
+    ar = [
+        r
+        for r in read_diag("alpha_regression")
+        if r["period"] == "holdout"
+        and r["bps"] == "10"
+        and r["factor_set"] == "VW"
+        and r["spec"] == "three_factor"
+    ]
+    order = ["EP", "R3", "RF3", "R7", "RF7", "GB7"]
+    weighting = {
+        w: [
+            [
+                float(one(ws, weight=w, score=s)["cagr"]),
+                float(one(ws, weight=w, score=s)["ir"]),
+                float(one(ar, weight=w, score=s)["alpha_ann"]),
+                float(one(ws, weight=w, score=s)["drawdown"]),
+            ]
+            for s in order
         ]
-        for m in ("GB", "R")
+        for w in ("VW", "EW")
     }
+
     # Refuse to silently reuse the written interpretation after a data change.
     checks = [
         (paths["raw"][0]["net"], 0.2269),
         (paths["raw"][1]["net"], 0.1562),
         (paths["within"][0]["net"], 0.1561),
         (paths["within"][1]["net"], 0.1607),
-        (factors["GB"][3][1], 0.2495),
-        (factors["R"][3][1], 0.1980),
+        (weighting["VW"][2][0], 0.1778),
+        (weighting["VW"][5][0], 0.0739),
+        (weighting["VW"][4][0], 0.2091),
         (float(one(read("inference"), pair="P2")["holm"]), 0.0199),
         (float(one(read("inference"), pair="P1")["holm"]), 1),
     ]
     if any(round(x, 4) != expected for x, expected in checks):
         raise ValueError("Review narrative against new data")
+
     core = read("core_monthly")
     main = {}
     stats = read("core_summary")
@@ -93,7 +121,7 @@ def data():
             ):
                 raise ValueError("Core NAV reconciliation failed")
             main[mode].append({"nav": values if ic else [1] + values, "net": net})
-    return {"paths": main, "factors": factors}
+    return {"paths": main, "weighting": weighting}
 
 
 def build(out):

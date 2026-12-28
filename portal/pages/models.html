@@ -1,24 +1,25 @@
 <section><h2><em>01</em>排名与收益怎样逐月分开？</h2>
-<p>每个月，把预测得分和下期实际收益分别从低到高排序，同分取平均名次。只在当月有收益的股票上计算两组名次的相关系数。越接近 1，排序越一致。再把 36 个月的相关系数等权平均。</p>
+<p>每个月，把预测得分和下期实际收益分别从低到高排序，同分取平均名次。只在当月有收益的股票上计算两组名次的相关系数，再把 36 个月等权平均。</p>
 <div class="formula">Rank IC = 当月预测名次与当月实际收益名次的相关系数</div>
-<p>例如，四只股票的预测名次为 1、2、3、4，实际名次为 1、2、4、3。Rank IC 为 0.8，预测收益最高的第四只股票却没有拿到最高收益。只买头部股票时，整体排序和持仓收益回答不同问题。</p>
+<p>只买前 20% 时，整体排序（Rank IC）、绝对收益预测误差（R²）与持仓净收益回答三个不同的问题。</p>
 <div class="tools"><select id="period" aria-label="时期"><option value="holdout">留出期</option><option value="development">开发期</option></select><select id="pair" aria-label="比较"><option value="P2">P2　森林与岭回归</option><option value="P1">P1　三因子与单因子</option><option value="P3_sim">P3　森林与岭回归净差</option><option value="P4_sim">P4　缓冲与普通净差</option></select></div>
 <div class="stats" id="summary"></div><div id="heat" class="heat"></div>
 <p class="note">绿色代表左侧领先，橙色代表右侧领先，灰色为持平。颜色深浅按本组最大绝对差缩放。选择月份查看具体数值。</p>
 <div id="inspect" class="callout" aria-live="polite"></div>
 <div class="refs"><a href="tables.html#holdout/differences">逐月数据</a><a href="code.html#rank_ic">排名算法</a></div></section>
-<section><h2><em>02</em>模型看到了哪些相同的信息？</h2>
+<section><h2><em>02</em>三因子与七因子模型全景（等权 vs 市值加权）</h2>
 <div class="findings">
-<article><small>Ridge · 线性回归</small><h3>用惩罚限制系数幅度</h3><p>将各列的线性组合拟合到未来收益。平方误差之外，对较大的系数施加惩罚。留出期固定 λ = 0.001，单因子与三因子共享设置。</p></article>
-<article><small>Random forest · 随机森林</small><h3>平均 300 棵树的预测</h3><p>每棵树有放回抽取约 80% 的训练行数，深度上限 5，叶节点至少 500 个样本。树可以按前面变量的取值继续分支，捕捉非线性关系。</p></article>
-<article><small>LightGBM · 提升回归树</small><h3>逐轮修正收益预测误差</h3><p>150 轮、学习率 0.05、最多 7 叶，每叶至少 500 个样本。最终按预测收益高低选股，对比新增特征是否提高预测能力。</p></article>
-<article><small>LambdaMART · 排序学习</small><h3>直接学习同月相对名次</h3><p>每月为一组，收益名次分五档。采用 31 叶、每叶至少 100 个样本。训练时强调前 30 个位置，与组合买前 20% 的目标并不完全一致。模型分数没有收益率单位。</p></article></div>
-<p>同一训练月的每只股票分到相同权重。每个月权重总和相等，避免后期股票数量多的月份主导拟合。原三因子候选只用首次留出信号前已到期的 35 个验证月选参，提升树沿用开发期末已选设置。</p>
-<div class="tools"><label>比较范围<select id="pool"><option value="core">主样本 · 普通持仓</option><option value="extra">新增信息齐备的子池</option></select></label></div>
-<div id="modelsTable" class="scroll"></div><p class="note">表中使用上方所选时期。净年化与回撤均按理想成交、单边 10 个基点计算。全池等权没有预测得分。</p>
-<div class="refs"><a href="code.html#predict">模型实现</a><a href="code.html#query_labels">排序标签</a><a href="tables.html#holdout/extra_pairs">因子增量表</a></div></section>
-<section><h2><em>03</em>怎样判断结果是否可靠？</h2>
-<p>每项检验对同一个月的两种方法做差。时间推断使用 36 个配对月份，不能把十万条股票月当成十万次独立实验。均值标准误允许四阶序列相关与异方差，采用双侧检验。四项主问题按 Holm 方法控制多重检验，未完成项只在校正时按 1 占位。</p>
-<div class="scroll"><table><thead><tr><th>留出期排名检验</th><th>平均差</th><th>95% HAC 区间</th><th>原始 p</th><th>校正 p</th></tr></thead><tbody><tr><td>P1 信息增量</td><td>0.00051</td><td>−0.01817 至 0.01920</td><td>0.9571</td><td>1.0000</td></tr><tr><td>P2 模型增量</td><td>0.01407</td><td>0.00425 至 0.02388</td><td>0.0050</td><td>0.0199</td></tr></tbody></table></div>
-<p>P2 的方向在留出期三个年度一致。P1 没有足够证据确认改善，也不能据此断言两个模型等效。交易端缺完整结算证据，P3 和 P4 只报告理想成交的配对差与重抽区间。</p>
-<div class="refs"><a href="tables.html#holdout/inference">统计明细</a><a href="code.html#primary_statistics">推断代码</a></div></section>
+<article><small>Ridge (R3 / R7) · 线性回归</small><h3>固定斜率的线性加权</h3><p>将特征线性组合拟合未来收益，留出期固定 λ = 0.001。只能表达单调直线关系，无法在极端过热端拐弯。</p></article>
+<article><small>Random forest (RF3 / RF7) · 随机森林</small><h3>平均 300 棵浅树</h3><p>每棵树有放回抽取约 80% 样本，深度 5，最小叶 500。三因子森林（RF3）捕捉非线性后在等权与市值加权下均稳健领先。</p></article>
+<article><small>LightGBM (GB7) · 梯度提升树</small><h3>逐轮拟合收益残差</h3><p>150 轮、学习率 0.05、最多 7 叶、最小叶 500。七因子等权年化 22.69%，但极度依赖小盘股，市值加权下崩至 7.39%。</p></article>
+<article><small>LambdaMART (LM7) · 负面案例归档</small><h3>截断错配导致尾部亏损</h3><p>训练仅盯前 30 名（Top 1%）而组合买前 20%（约 560 只），留出期 IC 仅 0.0035。按 016 降级为负面方法案例，不列主表。</p></article></div>
+<div class="tools"><label>持仓权重<select id="weight"><option value="EW">等权（EW，10 bp）</option><option value="VW">市值加权（VW，10 bp）</option></select></label></div>
+<div id="modelsTable" class="scroll"></div><p class="note">表中使用上方所选时期（016 事后诊断汇总）。R²_oos 相对各年拟合前历史等月均值；全池与单 EP 不适用收益预测 R²。</p>
+<div class="refs"><a href="code.html#predict">模型实现</a><a href="tables.html#holdout/weighting_summary">EW/VW 完整汇总</a><a href="tables.html#holdout/r2_oos">样本外 R²</a></div></section>
+<section><h2><em>03</em>打开 P2 黑箱：为什么三因子随机森林能赢岭回归？</h2>
+<p>在相同三因子（EP、ROE、动量）上，P2 是唯一通过正式多重检验的主结论（留出期校正 p = 0.0199）。把三个输入各自按月分为五组（Q1 最低至 Q5 最高），对照实际月均收益与 R3、RF3 前 20% 选股落入各组的占比：</p>
+<div class="tools"><label>查看因子响应<select id="mechFeat"><option value="z_mom">动量（z_mom · 倒 U 型）</option><option value="z_ep">盈利收益率（z_ep · Q4 > Q5 边际递减）</option><option value="z_roe">净资产收益率（z_roe · 避开 Q5 拥挤）</option></select></label></div>
+<div id="mechTable" class="scroll"></div>
+<p class="note">线性岭回归（R3）只能单调外推，把 36.0% 仓位押在过热动量 Q5、61.3% 押在极高 EP 的 Q5；随机森林（RF3）自动压低两端过热暴露，使五分组实际收益在留出期达到严格单调（ρ = 1.00）。</p>
+<div class="scroll"><table><thead><tr><th>留出期排名检验</th><th>平均差</th><th>95% HAC 区间</th><th>原始 p</th><th>校正 p</th></tr></thead><tbody><tr><td>P1 信息增量（R3 − R1）</td><td>0.00051</td><td>−0.01817 至 0.01920</td><td>0.9571</td><td>1.0000</td></tr><tr><td>P2 模型增量（RF3 − R3）</td><td>0.01407</td><td>0.00425 至 0.02388</td><td>0.0050</td><td>0.0199</td></tr></tbody></table></div>
+<div class="refs"><a href="tables.html#holdout/mechanism_1d">单因子机制表</a><a href="tables.html#holdout/quintiles">五分组单调性</a><a href="tables.html#holdout/inference">统计明细</a></div></section>

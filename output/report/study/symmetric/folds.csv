@@ -1,0 +1,4 @@
+year,train_rows,last_exit,inner_months,ridge,forest
+2020,64615,2020-01-02,23,ridge_10.0,rf_8_100
+2021,90614,2021-01-04,35,ridge_10.0,rf_5_100
+2022,117168,2022-01-04,47,ridge_10.0,rf_5_100

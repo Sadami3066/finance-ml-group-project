@@ -40,18 +40,42 @@ def check_readme(text):
     source = OUT / "report/forward/holdout/core_summary.csv"
     with source.open(encoding="utf-8") as f:
         paths = {r["score"]: r for r in csv.DictReader(f) if r["mode"] == "standard"}
+    vw_source = OUT / "report/forward/diagnostics/weighting_summary.csv"
+    with vw_source.open(encoding="utf-8") as f:
+        vw = {
+            r["score"]: r
+            for r in csv.DictReader(f)
+            if r["period"] == "holdout" and r["weight"] == "VW" and r["bps"] == "10"
+        }
+    alpha_source = OUT / "report/forward/diagnostics/alpha_regression.csv"
+    with alpha_source.open(encoding="utf-8") as f:
+        alphas = {
+            r["score"]: r
+            for r in csv.DictReader(f)
+            if r["period"] == "holdout"
+            and r["weight"] == "VW"
+            and r["bps"] == "10"
+            and r["factor_set"] == "VW"
+            and r["spec"] == "three_factor"
+        }
     for label, score in [
         ("单 EP", "EP"),
         ("三因子 Ridge", "R3"),
         ("三因子随机森林", "RF3"),
+        ("七因子 Ridge", "R7"),
+        ("七因子随机森林", "RF7"),
         ("七因子 LightGBM", "GB7"),
         ("全池等权持有", "POOL"),
     ]:
         row = paths[score]
         rank = "—" if score == "POOL" else f"{float(row['ic']):.4f}"
-        values = [label, rank] + [
-            f"{float(row[k]):.2%}" for k in ("net", "turnover", "drawdown")
-        ]
+        vw_net = f"{float(vw[score]['cagr']):.2%}"
+        alpha_str = "—" if score == "POOL" else f"{float(alphas[score]['alpha_ann']):+.2%}"
+        values = (
+            [label, rank]
+            + [f"{float(row[k]):.2%}" for k in ("net", "turnover", "drawdown")]
+            + [vw_net, alpha_str]
+        )
         expected = "| " + " | ".join(values) + " |"
         if text.replace("−", "-").splitlines().count(expected) != 1:
             raise ValueError(f"Review README against holdout: {expected}")

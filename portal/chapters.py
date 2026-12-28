@@ -1,4 +1,4 @@
-"""Render a self-contained chapter from the current research snapshot."""
+"""Render a self-contained chapter from the current 3+7 research snapshot and 016 diagnostics."""
 
 import ast
 import csv
@@ -21,62 +21,83 @@ PAGES = {
     "sample": (
         "因子",
         "一条股票月记录是怎样形成的？",
-        "用一次真实的选股日历，追踪财报、行情和收益在什么时间变得可用。再看十一项输入各自表达了什么。",
+        "用一次真实的选股日历，追踪财报、行情和收益在什么时间变得可用。再看三因子与七因子各自表达了什么。",
     ),
     "models": (
         "模型",
         "模型排得更准，组合就赚得更多吗？",
-        "逐月对照预测排名与持仓收益。三因子模型用于主检验，七因子与十一因子模型用来检验扩展信息的价值。",
+        "逐月对照预测排名与持仓收益，打开三因子随机森林胜过岭回归的黑箱，并比较七因子扩展。",
     ),
     "style": (
         "风格",
         "收益来自选股，还是偏好小盘股？",
-        "固定每只股票的预测分数，只改变哪些股票可以入选、怎样分组，以及是否调整行业和市值暴露。",
+        "固定每只股票的预测分数，依次用市值分组、剔除小盘、得分中性化、市值加权与三因子 Alpha 检验真实选股能力。",
     ),
     "trading": (
         "交易",
         "少换一次仓，能省下多少钱？",
-        "持仓缓冲会节省交易费，也会让组合继续持有部分排名下滑的股票。两种变化共同决定最后的收益。",
+        "持仓缓冲会节省交易费，也会让组合继续持有部分排名下滑的股票。结合信号衰减与成本网格评估净收益。",
     ),
     "tables": (
         "数据",
         "公开数据与复核表",
-        "查阅开发期与留出期的 39 张汇总表。可按模型、月份或字段值筛选，下载当前结果。公开数据不含逐股明细。",
+        "查阅开发期与留出期的 45 张汇总表（含 015 主表与 016 事后金融诊断）。可按字段筛选和下载，不含逐股明细。",
     ),
     "code": (
         "代码",
         "从数据处理到统计检验",
-        "按研究步骤阅读实际运行的 Python 函数。每段代码都能跳转到对应版本的源文件，底部列出复现顺序和数据条件。",
+        "按研究步骤阅读实际运行的 Python 函数。每段代码均校验冻结哈希并跳转到对应版本的源文件。",
     ),
 }
-TABLES = {
+CORE_TABLES = {
     "sample": "逐月样本覆盖",
     "core_folds": "主样本训练边界",
-    "extra_folds": "扩展池训练边界",
     "core_summary": "主样本模型汇总",
     "core_monthly": "主样本逐月表现",
     "differences": "四项逐月差",
     "paired": "四项差异与分年结果",
     "inference": "正式排名推断",
-    "extra_summary": "因子扩展汇总",
-    "extra_monthly": "因子扩展逐月表现",
-    "extra_pairs": "同池因子增量",
-    "styles": "风格逐月路径",
-    "style_summary": "风格对照汇总",
-    "style_pairs": "相对 EP 的风格差异",
-    "extra_styles": "扩展池风格路径",
-    "extra_style_summary": "扩展池风格汇总",
-    "extra_style_pairs": "各风格下的因子增量",
+    "styles": "七因子风格逐月路径",
+    "style_summary": "七因子风格对照汇总",
+    "style_pairs": "七因子相对 EP 的风格差异",
     "trades": "交易与留存",
     "costs": "费率和缺失压力",
     "execution_audit": "成交行情核查",
 }
+DIAG_TABLES = {
+    "weighting_summary": "016 · 等权与市值加权汇总",
+    "alpha_regression": "016 · 面板内三因子 Alpha 回归",
+    "p2_style_summary": "016 · 主比较 RF3/R3 风格汇总",
+    "p2_style_pairs": "016 · 主比较 RF3/R3 风格配对差",
+    "size_weights": "016 · 持仓市值五分组权重",
+    "mechanism_1d": "016 · P2 单因子五分组响应机制",
+    "r2_oos": "016 · 样本外收益预测 R²",
+    "quintiles": "016 · 五分组收益与单调性",
+    "ic_decay": "016 · 远期非重叠 IC 衰减",
+    "stress_events": "016 · 2021 与 2024 极端冲击切片",
+}
+TABLES = {**CORE_TABLES, **DIAG_TABLES}
 SCRIPTS = {
     "design": ["paired", "inference"],
-    "sample": ["sample", "core_folds", "extra_folds"],
-    "models": ["core_summary", "extra_summary", "differences", "paired", "extra_pairs"],
-    "style": ["style_summary", "extra_style_summary", "styles", "extra_styles"],
-    "trading": ["costs", "execution_audit"],
+    "sample": ["sample", "core_folds"],
+    "models": [
+        "core_summary",
+        "differences",
+        "paired",
+        "weighting_summary",
+        "mechanism_1d",
+        "r2_oos",
+        "quintiles",
+    ],
+    "style": [
+        "style_summary",
+        "styles",
+        "p2_style_summary",
+        "weighting_summary",
+        "alpha_regression",
+        "size_weights",
+    ],
+    "trading": ["costs", "execution_audit", "ic_decay"],
     "tables": list(TABLES),
 }
 FUNCTIONS = [
@@ -89,20 +110,14 @@ FUNCTIONS = [
     (
         "tools/forward/data.py",
         "history",
-        "反转与波动",
+        "滞后反转与波动",
         "收益矩阵回退两个月，取连续 11 个已结算月份，并用复利乘积核对动量。",
-    ),
-    (
-        "tools/forward/data.py",
-        "liquidity",
-        "流动性窗口",
-        "日行情按日期与股票匹配，要求成交额和换手率同时为正。最后检查有效天数和覆盖率。",
     ),
     (
         "tools/forward/data.py",
         "standardize",
         "逐月预处理",
-        "每列按当月截面处理。EP 已经缩尾，其余先裁剪至 1% 和 99% 分位。",
+        "每列按当月截面处理。EP 已经缩尾，其余先裁剪至 1% 和 99% 分位再标准化。",
     ),
     (
         "tools/forward/score.py",
@@ -119,7 +134,7 @@ FUNCTIONS = [
     (
         "tools/models/fit.py",
         "query_labels",
-        "排序学习标签",
+        "排序学习标签（负面案例）",
         "以月份为查询组，将已结算收益按平均名次分为五档，验证分组边界。",
     ),
     (
@@ -205,8 +220,21 @@ def datasets():
         for name in TABLES:
             if name == "inference" and period == "development":
                 continue
-            with (FORWARD / period / (name + ".csv")).open(encoding="utf8") as f:
-                head, *rows = csv.reader(f)
+            if name in CORE_TABLES:
+                csv_path = FORWARD / period / (name + ".csv")
+                with csv_path.open(encoding="utf8") as f:
+                    head, *rows = csv.reader(f)
+            else:
+                csv_path = FORWARD / "diagnostics" / (name + ".csv")
+                with csv_path.open(encoding="utf8") as f:
+                    raw_head, *raw_rows = csv.reader(f)
+                p_idx = raw_head.index("period")
+                head = [c for i, c in enumerate(raw_head) if i != p_idx]
+                rows = [
+                    [v for i, v in enumerate(r) if i != p_idx]
+                    for r in raw_rows
+                    if r[p_idx] == period
+                ]
             if head != schema[period][name] or not rows:
                 raise ValueError("Unexpected public schema: " + name)
             for row in rows:

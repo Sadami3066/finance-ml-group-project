@@ -1,11 +1,30 @@
 {
   "holdout": {
+    "sample": [
+      "ym",
+      "known",
+      "fund",
+      "liquid",
+      "revision",
+      "extra_revision",
+      "pool",
+      "extra",
+      "extra_known"
+    ],
     "core_folds": [
       "year",
       "rows",
       "last_exit",
       "asof",
       "scored"
+    ],
+    "core_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
     ],
     "core_monthly": [
       "ym",
@@ -21,29 +40,6 @@
       "missing",
       "ic"
     ],
-    "core_summary": [
-      "mode",
-      "score",
-      "ic",
-      "turnover",
-      "net",
-      "drawdown"
-    ],
-    "costs": [
-      "score",
-      "policy",
-      "bps",
-      "assumption",
-      "months",
-      "nav",
-      "turnover",
-      "mean_ret",
-      "vol",
-      "missing",
-      "retention",
-      "cagr",
-      "drawdown"
-    ],
     "differences": [
       "ym",
       "P1",
@@ -51,35 +47,8 @@
       "P3_sim",
       "P4_sim"
     ],
-    "execution_audit": [
-      "score",
-      "policy",
-      "seats",
-      "missing_labels",
-      "no_entry_print",
-      "no_exit_print"
-    ],
-    "extra_folds": [
-      "year",
-      "rows",
-      "last_exit",
-      "asof",
-      "scored"
-    ],
-    "extra_monthly": [
-      "ym",
-      "ret",
-      "turnover",
-      "nav",
-      "mode",
-      "score",
-      "ic"
-    ],
-    "extra_pairs": [
-      "mode",
-      "left",
-      "right",
-      "metric",
+    "paired": [
+      "pair",
       "mean",
       "wins",
       "tied",
@@ -89,46 +58,6 @@
       "2023",
       "2024",
       "2025"
-    ],
-    "extra_style_pairs": [
-      "mode",
-      "left",
-      "right",
-      "metric",
-      "mean",
-      "wins",
-      "tied",
-      "without_best",
-      "low",
-      "high",
-      "2023",
-      "2024",
-      "2025"
-    ],
-    "extra_style_summary": [
-      "mode",
-      "score",
-      "ic",
-      "turnover",
-      "net",
-      "drawdown"
-    ],
-    "extra_styles": [
-      "ym",
-      "ret",
-      "turnover",
-      "nav",
-      "mode",
-      "score",
-      "ic"
-    ],
-    "extra_summary": [
-      "mode",
-      "score",
-      "ic",
-      "turnover",
-      "net",
-      "drawdown"
     ],
     "inference": [
       "pair",
@@ -144,28 +73,22 @@
       "block_high",
       "holm"
     ],
-    "paired": [
-      "pair",
-      "mean",
-      "wins",
-      "tied",
-      "without_best",
-      "low",
-      "high",
-      "2023",
-      "2024",
-      "2025"
-    ],
-    "sample": [
+    "styles": [
       "ym",
-      "known",
-      "fund",
-      "liquid",
-      "revision",
-      "extra_revision",
-      "pool",
-      "extra",
-      "extra_known"
+      "ret",
+      "turnover",
+      "nav",
+      "mode",
+      "score",
+      "ic"
+    ],
+    "style_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
     ],
     "style_pairs": [
       "mode",
@@ -182,23 +105,6 @@
       "2024",
       "2025"
     ],
-    "style_summary": [
-      "mode",
-      "score",
-      "ic",
-      "turnover",
-      "net",
-      "drawdown"
-    ],
-    "styles": [
-      "ym",
-      "ret",
-      "turnover",
-      "nav",
-      "mode",
-      "score",
-      "ic"
-    ],
     "trades": [
       "ym",
       "score",
@@ -211,37 +117,6 @@
       "turnover",
       "retention",
       "missing"
-    ]
-  },
-  "development": {
-    "core_folds": [
-      "year",
-      "rows",
-      "last_exit",
-      "asof",
-      "scored"
-    ],
-    "core_monthly": [
-      "ym",
-      "score",
-      "mode",
-      "bps",
-      "assumption",
-      "nav",
-      "ret",
-      "cash",
-      "turnover",
-      "retention",
-      "missing",
-      "ic"
-    ],
-    "core_summary": [
-      "mode",
-      "score",
-      "ic",
-      "turnover",
-      "net",
-      "drawdown"
     ],
     "costs": [
       "score",
@@ -258,13 +133,6 @@
       "cagr",
       "drawdown"
     ],
-    "differences": [
-      "ym",
-      "P1",
-      "P2",
-      "P3_sim",
-      "P4_sim"
-    ],
     "execution_audit": [
       "score",
       "policy",
@@ -273,53 +141,145 @@
       "no_entry_print",
       "no_exit_print"
     ],
-    "extra_folds": [
+    "weighting_summary": [
+      "score",
+      "weight",
+      "bps",
+      "assumption",
+      "months",
+      "cagr",
+      "mean_ret",
+      "vol",
+      "ret_vol_ratio",
+      "turnover",
+      "drawdown",
+      "missing",
+      "active_mean",
+      "tracking_error",
+      "ir",
+      "ic"
+    ],
+    "alpha_regression": [
+      "weight",
+      "bps",
+      "factor_set",
+      "spec",
+      "score",
+      "alpha",
+      "alpha_ann",
+      "alpha_se",
+      "alpha_t",
+      "alpha_p_norm",
+      "alpha_p_t",
+      "beta_mkt",
+      "beta_smb",
+      "se_smb",
+      "t_smb",
+      "beta_vmg",
+      "se_vmg",
+      "t_vmg",
+      "r2"
+    ],
+    "p2_style_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
+    ],
+    "p2_style_pairs": [
+      "mode",
+      "left",
+      "right",
+      "metric",
+      "mean",
+      "wins",
+      "tied",
+      "without_best",
+      "low",
+      "high",
+      "y1",
+      "y2",
+      "y3"
+    ],
+    "size_weights": [
+      "score",
+      "weight",
+      "mv_q1",
+      "mv_q2",
+      "mv_q3",
+      "mv_q4",
+      "mv_q5"
+    ],
+    "mechanism_1d": [
+      "feature",
+      "quintile",
+      "realized_ret",
+      "r3_score",
+      "rf3_score",
+      "r3_top20_share",
+      "rf3_top20_share"
+    ],
+    "r2_oos": [
+      "score",
+      "months",
+      "mse_model",
+      "mse_histmean",
+      "r2_oos",
+      "r2_y1",
+      "r2_y2",
+      "r2_y3"
+    ],
+    "quintiles": [
+      "score",
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5",
+      "q5_minus_q1",
+      "q5_minus_pool",
+      "q5_gt_q1_months",
+      "monotonicity_rho"
+    ],
+    "ic_decay": [
+      "score",
+      "horizon",
+      "months_all",
+      "ic_all",
+      "months_common",
+      "ic_common"
+    ],
+    "stress_events": [
+      "ym",
+      "score",
+      "ic",
+      "ew_net_ret",
+      "vw_net_ret",
+      "mv_q1_share"
+    ]
+  },
+  "development": {
+    "sample": [
+      "ym",
+      "known",
+      "fund",
+      "liquid",
+      "revision",
+      "extra_revision",
+      "pool",
+      "extra",
+      "extra_known"
+    ],
+    "core_folds": [
       "year",
       "rows",
       "last_exit",
       "asof",
       "scored"
     ],
-    "extra_monthly": [
-      "ym",
-      "ret",
-      "turnover",
-      "nav",
-      "mode",
-      "score",
-      "ic"
-    ],
-    "extra_pairs": [
-      "mode",
-      "left",
-      "right",
-      "metric",
-      "mean",
-      "wins",
-      "tied",
-      "without_best",
-      "low",
-      "high",
-      "2020",
-      "2021",
-      "2022"
-    ],
-    "extra_style_pairs": [
-      "mode",
-      "left",
-      "right",
-      "metric",
-      "mean",
-      "wins",
-      "tied",
-      "without_best",
-      "low",
-      "high",
-      "2020",
-      "2021",
-      "2022"
-    ],
-    "extra_style_summary": [
+    "core_summary": [
       "mode",
       "score",
       "ic",
@@ -327,22 +287,26 @@
       "net",
       "drawdown"
     ],
-    "extra_styles": [
+    "core_monthly": [
       "ym",
-      "ret",
-      "turnover",
-      "nav",
-      "mode",
       "score",
+      "mode",
+      "bps",
+      "assumption",
+      "nav",
+      "ret",
+      "cash",
+      "turnover",
+      "retention",
+      "missing",
       "ic"
     ],
-    "extra_summary": [
-      "mode",
-      "score",
-      "ic",
-      "turnover",
-      "net",
-      "drawdown"
+    "differences": [
+      "ym",
+      "P1",
+      "P2",
+      "P3_sim",
+      "P4_sim"
     ],
     "paired": [
       "pair",
@@ -356,16 +320,22 @@
       "2021",
       "2022"
     ],
-    "sample": [
+    "styles": [
       "ym",
-      "known",
-      "fund",
-      "liquid",
-      "revision",
-      "extra_revision",
-      "pool",
-      "extra",
-      "extra_known"
+      "ret",
+      "turnover",
+      "nav",
+      "mode",
+      "score",
+      "ic"
+    ],
+    "style_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
     ],
     "style_pairs": [
       "mode",
@@ -382,23 +352,6 @@
       "2021",
       "2022"
     ],
-    "style_summary": [
-      "mode",
-      "score",
-      "ic",
-      "turnover",
-      "net",
-      "drawdown"
-    ],
-    "styles": [
-      "ym",
-      "ret",
-      "turnover",
-      "nav",
-      "mode",
-      "score",
-      "ic"
-    ],
     "trades": [
       "ym",
       "score",
@@ -411,6 +364,147 @@
       "turnover",
       "retention",
       "missing"
+    ],
+    "costs": [
+      "score",
+      "policy",
+      "bps",
+      "assumption",
+      "months",
+      "nav",
+      "turnover",
+      "mean_ret",
+      "vol",
+      "missing",
+      "retention",
+      "cagr",
+      "drawdown"
+    ],
+    "execution_audit": [
+      "score",
+      "policy",
+      "seats",
+      "missing_labels",
+      "no_entry_print",
+      "no_exit_print"
+    ],
+    "weighting_summary": [
+      "score",
+      "weight",
+      "bps",
+      "assumption",
+      "months",
+      "cagr",
+      "mean_ret",
+      "vol",
+      "ret_vol_ratio",
+      "turnover",
+      "drawdown",
+      "missing",
+      "active_mean",
+      "tracking_error",
+      "ir",
+      "ic"
+    ],
+    "alpha_regression": [
+      "weight",
+      "bps",
+      "factor_set",
+      "spec",
+      "score",
+      "alpha",
+      "alpha_ann",
+      "alpha_se",
+      "alpha_t",
+      "alpha_p_norm",
+      "alpha_p_t",
+      "beta_mkt",
+      "beta_smb",
+      "se_smb",
+      "t_smb",
+      "beta_vmg",
+      "se_vmg",
+      "t_vmg",
+      "r2"
+    ],
+    "p2_style_summary": [
+      "mode",
+      "score",
+      "ic",
+      "turnover",
+      "net",
+      "drawdown"
+    ],
+    "p2_style_pairs": [
+      "mode",
+      "left",
+      "right",
+      "metric",
+      "mean",
+      "wins",
+      "tied",
+      "without_best",
+      "low",
+      "high",
+      "y1",
+      "y2",
+      "y3"
+    ],
+    "size_weights": [
+      "score",
+      "weight",
+      "mv_q1",
+      "mv_q2",
+      "mv_q3",
+      "mv_q4",
+      "mv_q5"
+    ],
+    "mechanism_1d": [
+      "feature",
+      "quintile",
+      "realized_ret",
+      "r3_score",
+      "rf3_score",
+      "r3_top20_share",
+      "rf3_top20_share"
+    ],
+    "r2_oos": [
+      "score",
+      "months",
+      "mse_model",
+      "mse_histmean",
+      "r2_oos",
+      "r2_y1",
+      "r2_y2",
+      "r2_y3"
+    ],
+    "quintiles": [
+      "score",
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5",
+      "q5_minus_q1",
+      "q5_minus_pool",
+      "q5_gt_q1_months",
+      "monotonicity_rho"
+    ],
+    "ic_decay": [
+      "score",
+      "horizon",
+      "months_all",
+      "ic_all",
+      "months_common",
+      "ic_common"
+    ],
+    "stress_events": [
+      "ym",
+      "score",
+      "ic",
+      "ew_net_ret",
+      "vw_net_ret",
+      "mv_q1_share"
     ]
   }
 }

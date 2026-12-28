@@ -1,20 +1,19 @@
 <section><h2><em>01</em>为什么要限制小盘股配置？</h2>
-<p class="lead">开发期删掉市值这一列，LightGBM 在最小市值组的平均仓位从 46.89% 降到 13.72%。这让我们怀疑，一部分收益来自模型偏好的股票类型。</p>
+<p class="lead">开发期删掉市值这一列，LightGBM 在最小市值组的平均仓位从 46.89% 降到 13.72%。留出期里，七因子 LightGBM 与随机森林更分别有 65.9% 与 78.2% 仓位集中在最小市值五分组。</p>
 <p>把当月股票从小到大分成五组。用完整模型与删列模型在各组的权重差乘当组平均收益，得到组间配置的贡献。剩下的毛收益差归入组内相对表现变化，包含二者的交互。</p>
-<div class="stats"><div><small>组间配置贡献</small><strong>+43.17 bp</strong></div><div><small>组内贡献变化</small><strong>−5.65 bp</strong></div><div><small>合计月均毛差</small><strong>+37.52 bp</strong></div></div>
-<p class="note">以上是 2020–2022 年的事后分解。删除输入会重新拟合模型。下方检验固定预测，单独改变持仓约束。</p>
-<div class="refs"><a href="https://github.com/Sadami3066/finance-ml-group-project/tree/main/output/report/ablation">全部逐列删除与贡献分解</a></div></section>
-<section><h2><em>02</em>同一批预测，四套持仓约束</h2>
-<div class="tools"><select id="period" aria-label="时期"><option value="holdout">留出期</option><option value="development">开发期</option></select><select id="pool" aria-label="样本"><option value="main">主样本</option><option value="extra">扩展子池</option></select><select id="model" aria-label="模型"></select></div>
-<div class="tools"><label>净值图的持仓约束<select id="constraint"></select></label></div>
+<div class="stats"><div><small>开发期组间配置贡献</small><strong>+43.17 bp</strong></div><div><small>组内贡献变化</small><strong>−5.65 bp</strong></div><div><small>合计月均毛差</small><strong>+37.52 bp</strong></div></div>
+<p class="note">以上是 2020–2022 年的事后分解。下方固定已冻结预测，直接检验四类风格限制、市值加权与面板三因子 Alpha。</p>
+<div class="refs"><a href="https://github.com/Sadami3066/finance-ml-group-project/tree/main/output/report/ablation">开发期逐列删除与贡献分解</a><a href="tables.html#holdout/size_weights">持仓市值五分组占比</a></div></section>
+<section><h2><em>02</em>七因子模型：同一批预测，四套持仓约束</h2>
+<div class="tools"><select id="period" aria-label="时期"><option value="holdout">留出期</option><option value="development">开发期</option></select><select id="model" aria-label="模型"></select><label>净值图的持仓约束<select id="constraint"></select></label></div>
 {{PLOT}}
 <h3>不同约束下的收益与风险</h3>
-<p class="note">模拟净年化，绿色为所选模型，橙色为同池单 EP。每种规则都重新建仓并扣费。</p><div id="bars"></div><div id="details" class="scroll"></div>
-<div class="refs"><a href="tables.html#holdout/style_pairs">模型相对 EP 的逐年差</a><a href="tables.html#holdout/extra_style_pairs">同池因子增量</a></div></section>
-<section><h2><em>03</em>四种规则各自控制了什么？</h2><div class="findings">
-<article><small>全池排名</small><h3>允许模型自由配置</h3><p>把全部股票放在一起，取排名前 20%。作为不加风格限制的基准。</p></article>
-<article><small>市值分组</small><h3>每组给相近的持仓名额</h3><p>五组各取前 20%，人数各自向上取整，入选股票等权。IC 是五组内部 IC 的平均值。减少规模配置差异的同时，换手也可能上升。</p></article>
-<article><small>剔除最小组</small><h3>检验对小盘股的依赖</h3><p>去掉市值最小的五分之一后再选前 20%。训练样本保持不变。股票池变小，结果不能直接解释成因果效应。</p></article>
-<article><small>得分中性化</small><h3>消除得分中的线性关系</h3><p>逐月对行业虚拟变量与对数市值做回归，用残差排名。得分与规模不再线性相关，持仓权重依然可能不同。</p></article></div>
-<div class="callout"><b>留出期的补充发现</b>　市值组内选股时，扩展子池七因子 LightGBM 净年化为 15.87%，十一因子为 17.23%。新增信息仍有部分改善，但幅度远小于自由配置时模型对 EP 的优势。</div>
-<div class="refs"><a href="code.html#styles">风格计算</a><a href="code.html#rebalance">调仓算法</a></div></section>
+<p class="note">模拟等权净年化（单边 10 bp），绿色为所选模型，橙色为同池单 EP。每种规则都重新建仓并扣费。</p><div id="bars"></div><div id="details" class="scroll"></div>
+<div class="refs"><a href="tables.html#holdout/style_pairs">七因子相对 EP 的逐年差</a></div></section>
+<section><h2><em>03</em>对照检验：主比较（RF3 vs R3）与三因子 Alpha 卸妆</h2>
+<p>同样四套风格规则放到主比较三因子模型上，随机森林（RF3）在市值组内、剔除小盘与得分中性化下全部保持正向领先；相反，七因子树模型扣除面板内市场、小盘（SMB）与价值（VMG）三因子后，年化 Alpha 均不显著。</p>
+<div id="p2Style" class="scroll"></div>
+<p class="note">上表为当前所选时期的主比较三因子风格对照（单边 10 bp 等权）。下表为面板内市值加权三因子 HAC(4) 回归结果（10 bp 净收益）。</p>
+<div class="tools"><label>Alpha 回归组合权重<select id="alphaWeight"><option value="VW">市值加权组合（VW）</option><option value="EW">等权组合（EW）</option></select></label></div>
+<div id="alphaTable" class="scroll"></div>
+<div class="refs"><a href="tables.html#holdout/p2_style_pairs">RF3 vs R3 风格配对差</a><a href="tables.html#holdout/alpha_regression">完整 Alpha 回归表</a><a href="code.html#styles">风格计算代码</a></div></section>

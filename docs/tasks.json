@@ -138,39 +138,39 @@
     "experiment": "诊断",
     "status": "待复核",
     "needs": [],
-    "title": "把排名、持仓和净收益对齐",
-    "inputs": "六张开发表及基线复核说明",
-    "acceptance": "逐年整理 ICIR、正 IC 月份、毛净收益、同池主动收益与回撤。标记仍缺的分组、暴露和可交易性证据。",
-    "evidence": "output/report/study/README.md"
+    "title": "把排名、持仓、市值加权和 Alpha 对齐",
+    "inputs": "开发期与留出期主表、016 事后金融诊断",
+    "acceptance": "核对 EW 与 VW 净年化、面板内三因子 Alpha、R2_oos、五组单调性、IC 衰减及 2021/2024 冲击切片。保留可交易性缺口。",
+    "evidence": "output/report/forward/diagnostics/README.md"
   },
   {
     "id": "F01",
     "module": "因子",
     "priority": "深化",
     "experiment": "F1",
-    "status": "进行中",
+    "status": "待复核",
     "needs": [
       "D03",
       "D05"
     ],
-    "title": "逐组增加风险与流动性因子",
-    "inputs": "通过核查的日行情和共同池",
-    "acceptance": "先固定 Ridge，分别加入波动与反转、换手与非流动性。交原池旧模型、新池旧模型、新池新模型三列及覆盖。",
-    "evidence": "output/report/study/README.md"
+    "title": "比较三因子与七因子扩展（外部日线已归档）",
+    "inputs": "课堂面板衍生七因子及开发期对称中性化对照",
+    "acceptance": "核对三因子与七因子同池增量及滞后反转代理口径；015 外部日线十一因子因换源与流动性冲突按 016 归档留存。",
+    "evidence": "output/report/forward/README.md"
   },
   {
     "id": "F02",
     "module": "因子",
     "priority": "深化",
     "experiment": "F2",
-    "status": "进行中",
+    "status": "待复核",
     "needs": [
       "D05"
     ],
-    "title": "检查行业和规模暴露",
-    "inputs": "历史行业、市值与四组得分",
-    "acceptance": "统一处理四组得分并重排重放，交控制前后排序、持仓暴露、净值差。缺历史分类时停止解释。",
-    "evidence": "output/report/diagnosis/README.md"
+    "title": "检查行业、规模、市值加权与三因子 Alpha",
+    "inputs": "历史行业、总市值、三因子与七因子主得分",
+    "acceptance": "核对 RF3/R3 与七因子模型的四类风格控制、EW 与 VW 对照、面板内三因子 Alpha 及开发期对称中性化敏感性。",
+    "evidence": "output/report/forward/diagnostics/README.md"
   },
   {
     "id": "M06",
@@ -196,9 +196,9 @@
     "needs": [
       "M06"
     ],
-    "title": "比较回归与 LambdaMART 排序",
+    "title": "比较回归与 LambdaMART 排序（负面案例归档）",
     "inputs": "同一提升树框架和月份分组",
-    "acceptance": "只改学习目标。交分组单测、五级标签、排名相关、前 20% 命中、收益及换手。排序分不算收益误差。",
+    "acceptance": "只改学习目标。已查明 truncation=30 截断错配致后 20% 尾部亏损扩大，按 016 降级为负面方法案例，不列主表。",
     "evidence": "output/report/models/README.md"
   },
   {

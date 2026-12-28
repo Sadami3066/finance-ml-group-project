@@ -26,7 +26,7 @@ def test_public_chapters_and_navigation(tmp_path):
     db = chapters.datasets()
     tables = {period + "/" + name for period, group in db.items() for name in group}
     functions = {fn["name"] for fn in chapters.sources()}
-    assert len(tables) == 39 and len(functions) == 14
+    assert len(tables) == 45 and len(functions) == 13
     for name, html in pages.items():
         assert "{{" not in html
         assert 'href="' + name + '" aria-current="page"' in html
@@ -56,6 +56,8 @@ def test_public_chapters_and_navigation(tmp_path):
     for mode in ("P1", "P2", "P3", "P4"):
         assert f'data-id="{mode}"' in home
         assert home.index(f"<small>{mode}") < home.index('id="style"')
+    assert 'data-id="VW"' in home and 'data-id="EW"' in home
+    assert "十一因子" not in pages["models.html"]
     for k in ("B0", "B1", "F1", "F2", "M1", "M2", "T1", "T2"):
         assert k in pages["design.html"]
     (out / "extra.csv").touch()

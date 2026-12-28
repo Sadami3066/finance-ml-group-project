@@ -1,7 +1,7 @@
 options(
   "model",
   Object.fromEntries(
-    ["RF3", "R3", "EP", "EQ3", "R1", "R7", "RF7", "GB7", "LM7"].map((k) => [k, label[k]]),
+    ["RF3", "R3", "EP", "EQ3", "R1", "R7", "RF7", "GB7"].map((k) => [k, label[k]]),
   ),
 );
 bind(["model", "period", "shock"], () => {

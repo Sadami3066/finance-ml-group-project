@@ -1,6 +1,6 @@
 # 研究展示页
 
-[研究首页](https://sadami3066.github.io/finance-ml-group-project/) 从 P1–P4 进入[当前研究结果](../output/report/forward/README.md)，市值风格和因子扩展单独标明。研究设计页串联八组实验，因子、模型、风格和交易页解释各项方法。数据与代码页用于查证和复算。
+[研究首页](https://sadami3066.github.io/finance-ml-group-project/) 按 016 收口方案从三因子主检验（P1–P4）进入[当前研究结果](../output/report/forward/README.md)与[事后金融诊断](../output/report/forward/diagnostics/README.md)，覆盖七因子风格对照、市值加权、三因子 Alpha 与 P2 非线性机制。原 015 十一因子外部日线扩展与 LambdaMART 归档留存于研究仓库。数据与代码页用于查证和复算。
 
 在仓库根目录运行，构建只需 Python 标准库。
 

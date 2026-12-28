@@ -1,8 +1,8 @@
 # 研究结果
 
-**2026-12-28**　[样本外检验、风格对照与十一因子扩展](report/forward/README.md)。2023–2025 年课堂面板留出期已使用，排名检验已完成，交易收益仅作模拟。
+**2026-12-28**　[016 收口：三因子主检验、七因子扩展与事后金融诊断](report/forward/README.md) · [市值加权、三因子 Alpha 与 P2 黑箱拆解](report/forward/diagnostics/README.md) · [开发期对称中性化检验](report/study/symmetric/README.md)。2023–2025 年课堂面板留出期已使用，排名检验已完成，交易收益仅作模拟；原 11 因子外部日线扩展已按 016 归档。
 
-[留出期汇总表](report/forward/holdout/) · [开发期同口径对照](report/forward/development/) · [复算](../records/operations/forward.md)
+[留出期主表](report/forward/holdout/) · [016 事后诊断表](report/forward/diagnostics/) · [开发期同口径对照](report/forward/development/) · [015 复算](../records/operations/forward.md) · [016 复算](../records/operations/refocus.md)
 
 ## 开发期分析与三因子基线
 

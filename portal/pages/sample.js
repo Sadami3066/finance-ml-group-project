@@ -1,21 +1,18 @@
 function show() {
   const d = data[$("period").value],
     r = d.sample.find((v) => v.ym === $("month").value);
+  const miss = Number(r.pool) - Number(r.known);
   $("counts").innerHTML = [
     ["共同池股票数", r.pool],
     ["有收益标签", r.known],
-    ["扩展池股票数", r.extra],
+    ["缺失标签数", miss],
   ]
     .map(([k, n]) => "<div><small>" + k + "</small><strong>" + fmt(n) + "</strong></div>")
     .join("");
   $("loss").textContent =
     "当月有 " +
-    (r.pool - r.known) +
-    " 只股票缺少后续收益，仍保留选股资格。四项新增信息不完整的股票有 " +
-    (r.pool - r.extra) +
-    " 只。扩展池中有 " +
-    fmt(r.extra_known) +
-    " 只可评价排名。";
+    miss +
+    " 只股票缺少后续收益，仍保留打分与选股资格，避免使用未来信息提前删股。全部三因子与七因子模型均在同一共同池上比较。";
   table(
     "folds",
     ["年份", "训练行数", "最后退出日", "拟合日", "打分行数"],
