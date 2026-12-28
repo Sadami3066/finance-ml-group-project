@@ -11,7 +11,7 @@ OUT = ROOT / "output/REVIEW.md"
 
 
 def read(name):
-    with (BASE / f"{name}.csv").open() as f:
+    with (BASE / f"{name}.csv").open(encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -92,6 +92,8 @@ def render():
     lines += [
         "",
         "上表为年化描述，P3、P4 按逐月净收益差检验。费用差、排名持续性与持仓留存要分别核对。",
+        "",
+        "本页数字来自 `dev2main01` 原开发基线（ROE 含 24 行事后更正）。使用还原原值的对照复算见[模型扩展与过拟合诊断](report/models/README.md)，同名数字略有差异（如 RF3 扣费年化 16.33%）。",
     ]
     return "\n".join(lines) + "\n"
 
@@ -100,7 +102,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
     if parser.parse_args().write:
-        OUT.write_text(render())
-    if OUT.read_text() != render():
+        OUT.write_text(render(), encoding="utf-8")
+    if OUT.read_text(encoding="utf-8") != render():
         raise ValueError("Baseline review drift")
     print("Baseline review matches dev2main01.")
