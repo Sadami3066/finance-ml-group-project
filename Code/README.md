@@ -21,6 +21,19 @@ uv pip install -r requirements.txt
 
 已有 `.venv` 可跳过建环境。检查读取[六张汇总表](../output/tables/)，计算口径见[当前结果](../output/README.md)。正式留档按[操作记录](../records/README.md)包装命令。
 
+### Windows PowerShell
+
+在仓库根目录执行。设置 `PYTHONUTF8=1` 可避免中文文档按系统默认 GBK 编码读取。仓库通过 `.gitattributes` 固定 LF 换行，以保持与冻结清单一致的字节哈希；旧克隆若是 CRLF 检出，需要重新检出后才能通过冻结哈希检查。
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+$env:PYTHONUTF8 = "1"
+.venv\Scripts\python -m pytest -q
+.venv\Scripts\python tools\check_results.py
+.venv\Scripts\python tools\check.py
+```
+
 ## 2. 首次建立本地基准
 
 数据为老师提供的 ML3、ML4 或 ML5 面板与东方财富 2013–2021 年年报。课堂数据可直接用于小组，核对[声明与文件版本](../docs/DATA_SOURCES.md)。已有同版 `data/raw` 跳过取数。已有 `runs/baseline` 可直接运行 `.venv/bin/python -m Code.verify baseline`，通过后从第 3 节继续。
@@ -40,7 +53,7 @@ py=.venv/bin/python
 
 ## 3. 重现当前逐年结果
 
-使用 `runs/baseline/features.parquet` 和 `candidates.parquet`。特征指纹必须与 [development.yaml](../configs/development.yaml) 一致，不能放宽校验来绕过数据版本差异。[research_spec.yaml](../configs/research_spec.yaml) 是正式方案草案，开发代码只读取其中的模型、持仓、成本和比较定义。正式测试开关保持关闭。
+使用 `runs/baseline/features.parquet` 和 `candidates.parquet`。特征指纹必须与 [development.yaml](../configs/development.yaml) 一致，不能放宽校验来绕过数据版本差异。[research_spec.yaml](../configs/research_spec.yaml) 是正式方案草案，开发代码只读取其中的模型、持仓、成本和比较定义；其中 `run_enabled` 仍为 false。2023–2025 留出期已按 [015 登记](../records/decisions/015-forward.md) 通过 [tools/forward](../records/operations/forward.md) 运行并冻结，不能再用本节的开发流程重新开启同一测试。
 
 ```bash
 py=.venv/bin/python

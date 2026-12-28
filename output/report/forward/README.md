@@ -54,3 +54,10 @@
 - **时间跨度**：留出期仅 36 个月，统计功效有限，所有事后诊断仅作机制解释与风险揭示。
 
 [成交核对](holdout/execution_audit.csv) · [费率与缺失压力](holdout/costs.csv) · [冻结清单](freeze.json) · [015 复算说明](../../../records/operations/forward.md) · [016 诊断复算](../../../records/operations/refocus.md)
+
+## 五、表格字段速查
+
+- **score**：`EP` 单 EP 基准；`EQ3` 三因子等权；`R1` 单 EP 岭回归；`R3` / `R7` 三因子 / 七因子岭回归；`RF3` / `RF7` 三因子 / 七因子随机森林；`GB7` 七因子 LightGBM；`POOL` 同池等权。`R7`、`RF7`、`GB7` 属于七因子扩展，不属于 P1–P4 主检验；`LM7`、`R11`、`GB11` 等只出现在 015 归档表。
+- **mode / policy**：`standard` 普通持仓；`buffer` 旧仓缓冲；`raw` 全池统一排名；`within` 市值五组内选股；`exclude_small` 剔除最小市值组；`neutral` 得分剔除行业与市值线性影响；`subset` 新增特征齐备子池。`weight` 的 `EW` / `VW` 为等权 / 市值加权。
+- **单位**：`ret`、`mean_ret`、`net`、`cagr`、`drawdown`、`alpha`、`alpha_ann` 是小数，0.01 = 1%；`turnover` 是小数，0.1 = 10%；`ic` 是 Rank IC，不是收益率；`bps` 是每侧基点。`paired` / `style_pairs` / `extra_pairs` 的 `mean` 是左减右的月均差，`low` / `high` 是 6 个月连续块重抽 2,000 次的 95% 描述区间；`wins` / `tied` 是左方胜出 / 持平的月份数。
+- **推断**：`holdout/inference.csv` 只对 P1、P2 给出 HAC(4) 检验和四项 Holm 校正；P3、P4 的 `reason=incomplete` 是因为真实交易约束与退出结算未完成，不代表效应为零。`holdout/costs.csv` 和 `diagnostics/weighting_costs.csv` 的 `bps` 是每侧费率情景；缺失收益 `assumption` 的 `median` / `down30` / `up30` 是估值情景，不是可成交收益。
