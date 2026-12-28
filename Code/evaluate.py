@@ -76,11 +76,11 @@ def main():
     out.mkdir(exist_ok=False)
     spec = Path("configs/research_spec.yaml")
 
-    if json.loads((src / "inputs.json").read_text())["files"][str(spec)] != digest(
+    if json.loads((src / "inputs.json").read_text(encoding="utf-8"))["files"][str(spec)] != digest(
         spec.read_bytes()
     ):
         raise ValueError("Config changed, use a new training run")
-    cfg = yaml.safe_load(spec.read_text())
+    cfg = yaml.safe_load(spec.read_text(encoding="utf-8"))
     d = pd.read_parquet(src / "development.parquet")
     v = pd.read_parquet(src / "scores.parquet")
     if d.ym.max() > "202212" or v.ym.max() > "202212" or v.ym.min() < "202001":
@@ -110,7 +110,8 @@ def main():
         *out.glob("*.parquet"),
     ]
     (out / "checksums.json").write_text(
-        json.dumps({str(f): digest(f.read_bytes()) for f in files}, indent=2)
+        json.dumps({str(f): digest(f.read_bytes()) for f in files}, indent=2),
+        encoding="utf-8",
     )
 
 

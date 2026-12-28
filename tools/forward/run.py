@@ -69,11 +69,12 @@ def main():
                     },
                     sort_keys=True,
                     indent=2,
+                    encoding="utf-8",
                 )
             )
             return
     else:
-        if json.loads(lock.read_text())["inputs"] != manifest():
+        if json.loads(lock.read_text(encoding="utf-8"))["inputs"] != manifest():
             raise ValueError("Frozen inputs changed")
         (root / (args.stage + ".start")).touch(exist_ok=False)
     dev = args.stage == "development"

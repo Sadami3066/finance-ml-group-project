@@ -198,8 +198,8 @@ def main():
         queue.to_csv(dest / "missing.csv")
     text = counts.to_csv(lineterminator="\n")
     if args.write:
-        REPORT.write_text(text)
-    require(REPORT.read_text() == text, "Refresh output/sample.csv with --write")
+        REPORT.write_text(text, encoding="utf-8")
+    require(REPORT.read_text(encoding="utf-8") == text, "Refresh output/sample.csv with --write")
     print("Total counts:", counts.sum().to_dict())
     print(
         "Months with gaps:",

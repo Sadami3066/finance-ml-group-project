@@ -27,7 +27,7 @@ def main():
         raise ValueError("Private folder only")
     a.out.mkdir(parents=True, exist_ok=True)
     index = a.out / "manifest.json"
-    meta = json.loads(index.read_text()) if index.exists() else {}
+    meta = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
     socket.setdefaulttimeout(40)
 
     def query(name, method, **params):
@@ -63,7 +63,7 @@ def main():
             "sha256": hashed(dest.read_bytes()),
             "utc": datetime.now(UTC).isoformat(),
         }
-        index.write_text(json.dumps(meta, indent=2))
+        index.write_text(json.dumps(meta, indent=2), encoding="utf-8")
         print(len(meta), name, len(d), flush=True)
         time.sleep(0.15)
         return d
@@ -83,10 +83,10 @@ def main():
         if len(set(codes)) != 60:
             raise ValueError("Thin stratum")
         sample = a.out / "sample.txt"
-        if sample.exists() and sample.read_text().splitlines() != codes:
+        if sample.exists() and sample.read_text(encoding="utf-8").splitlines() != codes:
             raise ValueError("Sample changed")
         if not sample.exists():
-            sample.write_text("\n".join(codes) + "\n")
+            sample.write_text("\n".join(codes) + "\n", encoding="utf-8")
         for code in codes:
             query(
                 code,

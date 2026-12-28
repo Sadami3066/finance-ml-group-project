@@ -17,8 +17,8 @@ from .models import X, Y, rank_ic
 
 KEY = ["ym", "ts_code"]
 DATES = ["t_signal", "t_exit"]
-DEV = yaml.safe_load(Path("configs/development.yaml").read_text())
-SPEC = yaml.safe_load(Path("configs/research_spec.yaml").read_text())
+DEV = yaml.safe_load(Path("configs/development.yaml").read_text(encoding="utf-8"))
+SPEC = yaml.safe_load(Path("configs/research_spec.yaml").read_text(encoding="utf-8"))
 MODELS = SPEC["models"]
 RF = MODELS["random_forest"]
 RIDGES = {f"ridge_{a}": a for a in MODELS["ridge"]["lambda_grid"]}

@@ -15,7 +15,7 @@ def test_experiment_scope_and_ready_state():
 
 @pytest.mark.parametrize("problem", ["cycle", "unknown", "missing", "proof", "html"])
 def test_reject_bad_task_index(problem):
-    rows = json.loads(SOURCE.read_text())
+    rows = json.loads(SOURCE.read_text(encoding="utf-8"))
     if problem == "cycle":
         rows[0]["needs"] = [rows[1]["id"]]
         rows[1]["needs"] = [rows[0]["id"]]

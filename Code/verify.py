@@ -17,10 +17,10 @@ def check(src):
     if not __debug__:
         raise RuntimeError("Verification requires Python assertions enabled")
     ev = src / "evaluation"
-    for path, sha in json.loads((src / "inputs.json").read_text())["files"].items():
+    for path, sha in json.loads((src / "inputs.json").read_text(encoding="utf-8"))["files"].items():
         if digest(Path(path).read_bytes()) != sha:
             raise ValueError(f"Training inputs or code changed: {path}")
-    for path, sha in json.loads((ev / "checksums.json").read_text()).items():
+    for path, sha in json.loads((ev / "checksums.json").read_text(encoding="utf-8")).items():
         if digest(Path(path).read_bytes()) != sha:
             raise ValueError(f"Changed code or results: {path}")
     p = pd.read_parquet(src / "features.parquet")
@@ -60,7 +60,7 @@ def check(src):
                 atol=1e-12,
             )
     # Independent weighted normal equations (intercept unpenalized).
-    sel = json.loads((src / "selection.json").read_text())
+    sel = json.loads((src / "selection.json").read_text(encoding="utf-8"))
     for year, fold in sel["folds"].items():
         val = v[v.ym.str.startswith(year)]
         tr = p[p.t_exit.lt(val.t_signal.min()) & p[Y].notna()]

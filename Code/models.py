@@ -116,7 +116,8 @@ def fit(p, cfg, out, workers):
     cand.to_parquet(out / "candidates.parquet", index=False)
     ic.to_csv(out / "candidate_rank_ic.csv")
     (out / "selection.json").write_text(
-        json.dumps({"folds": manifest, "ridge": rk, "rf": fk}, indent=2)
+        json.dumps({"folds": manifest, "ridge": rk, "rf": fk}, indent=2),
+        encoding="utf-8",
     )
     v.to_parquet(out / "scores.parquet", index=False)
     return v

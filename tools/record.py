@@ -82,7 +82,7 @@ def main():
 
     def save():
         tmp = manifest.with_suffix(".tmp")
-        tmp.write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n")
+        tmp.write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         tmp.replace(manifest)
 
     save()

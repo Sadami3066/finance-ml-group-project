@@ -15,7 +15,7 @@ def test_public_sample_matches_all_books():
     m = pd.read_csv(TABLES / "monthly_ic.csv")
     t = book_rows(pd.read_csv(TABLES / "trades_base.csv"))
     result = public_counts(m, t)
-    assert result.to_csv(lineterminator="\n") == REPORT.read_text()
+    assert result.to_csv(lineterminator="\n") == REPORT.read_text(encoding="utf-8")
     assert result.missing.sum() == 125
     assert result.target.sum() == 16459
 

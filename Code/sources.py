@@ -38,13 +38,14 @@ def save(path, data, source):
             "saved_utc": datetime.now(UTC).isoformat(),
         }
         path.with_suffix(".meta.json").write_text(
-            json.dumps(meta, ensure_ascii=False, indent=2)
+            json.dumps(meta, ensure_ascii=False, indent=2),
+            encoding="utf-8",
         )
 
 
 def read_checked(path):
     body = path.read_bytes()
-    meta = json.loads(path.with_suffix(".meta.json").read_text())
+    meta = json.loads(path.with_suffix(".meta.json").read_text(encoding="utf-8"))
     if digest(body) != meta["sha256"]:
         raise ValueError(f"Checksum mismatch: {path}")
     return body

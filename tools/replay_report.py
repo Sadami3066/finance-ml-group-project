@@ -56,7 +56,8 @@ def run(cached):
     dest = ROOT / ".private/replay"
     dest.mkdir()
     (dest / "inputs.json").write_text(
-        json.dumps({p: digest(ROOT / p) for p in paths}, indent=2)
+        json.dumps({p: digest(ROOT / p) for p in paths}, indent=2),
+        encoding="utf-8",
     )
 
     def step(module, *args):
@@ -87,7 +88,7 @@ def run(cached):
     folder(dest / "full/public", "study")
     step("study.daily", Path(".private/study/recheck"))
     folder(Path(".private/study/recheck/public"), "study")
-    with (dest / "review.csv").open("w") as f:
+    with (dest / "review.csv").open("w", encoding="utf-8") as f:
         subprocess.run(
             [sys.executable, "-m", "tools.study.review"], stdout=f, check=True
         )
@@ -102,7 +103,7 @@ def run(cached):
     }
     if set(checks) != expected | {"output/report/funnel.csv"}:
         raise ValueError("Report coverage changed")
-    (dest / "checked.json").write_text(json.dumps(checks, indent=2))
+    (dest / "checked.json").write_text(json.dumps(checks, indent=2), encoding="utf-8")
     print(len(checks), "CSV files matched exactly")
 
 

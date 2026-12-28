@@ -18,8 +18,8 @@ def read_csv(path):
 
 
 def main():
-    bm = json.loads((BS / "manifest.json").read_text())
-    hm = json.loads((HTTP / "manifest.json").read_text())
+    bm = json.loads((BS / "manifest.json").read_text(encoding="utf-8"))
+    hm = json.loads((HTTP / "manifest.json").read_text(encoding="utf-8"))
     if not bm.get("finished_at"):
         raise RuntimeError("BaoStock audit has not finished")
     checked = 0
@@ -72,7 +72,7 @@ def main():
     pd.DataFrame(coverage).to_csv(ROOT / "sample_coverage.csv", index=False)
 
     baoprice = read_csv(BS / "daily_sh.600519.csv")
-    em = json.loads((HTTP / "em_history_600519.json").read_text())["data"]["klines"]
+    em = json.loads((HTTP / "em_history_600519.json").read_text(encoding="utf-8"))["data"]["klines"]
     emprice = pd.DataFrame(
         [row.split(",") for row in em],
         columns=[
@@ -105,7 +105,7 @@ def main():
     for entry in hm["queries"]:
         if not entry["name"].startswith("em_financial_") or not entry.get("file"):
             continue
-        body = json.loads((HTTP / entry["file"]).read_text())
+        body = json.loads((HTTP / entry["file"]).read_text(encoding="utf-8"))
         rows = (body.get("result") or {}).get("data") or []
         em_financial.append(
             {

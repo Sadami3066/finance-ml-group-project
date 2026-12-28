@@ -36,10 +36,10 @@ def render(src, dest):
         "factor": annual.to_dict("index"),
         "groups": grid.to_dict("index"),
         "cost": summary.to_dict("records"),
-        "params": json.loads((src / "selection.json").read_text()),
+        "params": json.loads((src / "selection.json").read_text(encoding="utf-8")),
     }
     payload = json.dumps(data, default=int).replace("NaN", "null")
-    template = Path(__file__).with_name("report.html").read_text()
+    template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
     dest.parent.mkdir(exist_ok=True, parents=True)
     with dest.open("x", encoding="utf8") as out:
         out.write(template.replace("__DATA__", payload))

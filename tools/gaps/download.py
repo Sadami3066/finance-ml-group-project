@@ -23,7 +23,7 @@ def main():
     args = parser.parse_args()
     if not args.dest.resolve().is_relative_to(Path(".private").resolve()):
         raise ValueError("Use local .private folder")
-    with args.queue.open() as f:
+    with args.queue.open(encoding="utf-8") as f:
         names = list(dict.fromkeys(row["ts_code"] for row in csv.DictReader(f)))
     if len(names) != 96:
         raise ValueError("Expected 96 codes in the registered queue")
@@ -39,7 +39,7 @@ def main():
     }
     manifest = args.dest / "manifest.json"
     if args.resume:
-        previous = json.loads(manifest.read_text())
+        previous = json.loads(manifest.read_text(encoding="utf-8"))
         done = previous.pop("queries")
         if previous != {k: v for k, v in meta.items() if k != "queries"}:
             raise ValueError("Snapshot settings changed")
@@ -84,7 +84,7 @@ def main():
             if result.error_code != "0" or result.fields != FIELDS.split(","):
                 raise RuntimeError((ticker, result.error_msg, result.fields))
             path = args.dest / (ticker + ".csv")
-            with path.open("x", newline="") as f:
+            with path.open("x", encoding="utf-8", newline="") as f:
                 writer = csv.writer(f)
                 writer.writerow(result.fields)
                 writer.writerows(rows)
@@ -93,7 +93,7 @@ def main():
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                 "utc": datetime.now(UTC).isoformat(),
             }
-            (args.dest / "manifest.json").write_text(json.dumps(meta, indent=2))
+            (args.dest / "manifest.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
             print(i + 1, ticker, len(rows), flush=True)
             time.sleep(0.16)
     finally:

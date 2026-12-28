@@ -12,6 +12,8 @@
 
 `python3 tools/check.py` 只用标准库，核对入口、任务、基线复核表和 README 数值。进一步复算年度选参、收益和换手需要研究依赖，参考环境为 Python 3.12.14。以下示例使用 uv，也可用 `python3 -m venv .venv` 和 `.venv/bin/python -m pip install -r requirements.txt`。
 
+Windows 下把 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。仓库已显式声明 UTF-8 编码并按 [.gitattributes](../.gitattributes) 统一 LF 行尾，无需再设 `PYTHONUTF8`；若在 017 之前的旧版本运行，可先 `set PYTHONUTF8=1`（PowerShell 为 `$env:PYTHONUTF8="1"`）。
+
 ```bash
 uv venv --python 3.12
 uv pip install -r requirements.txt

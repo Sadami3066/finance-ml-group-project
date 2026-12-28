@@ -21,7 +21,7 @@ def main():
         raise ValueError("Use an identifier as run name")
     out.mkdir(parents=True, exist_ok=False)
     spec = Path("configs/research_spec.yaml")
-    cfg = yaml.safe_load(spec.read_text())
+    cfg = yaml.safe_load(spec.read_text(encoding="utf-8"))
     files = [
         *RAW.rglob("*.meta.json"),
         *Path("Code").glob("*.py"),
@@ -37,10 +37,10 @@ def main():
         },
         "files": {str(f): digest(f.read_bytes()) for f in sorted(files)},
         "sources": [
-            json.loads(f.read_text()) for f in sorted(RAW.rglob("*.meta.json"))
+            json.loads(f.read_text(encoding="utf-8")) for f in sorted(RAW.rglob("*.meta.json"))
         ],
     }
-    (out / "inputs.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+    (out / "inputs.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     d, p, a = prepare()
     a.to_csv(out / "coverage.csv")
     d.to_parquet(out / "development.parquet", index=False)
