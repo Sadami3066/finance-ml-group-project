@@ -1,0 +1,4 @@
+feature,peak_quintile_dev,peak_quintile_holdout,q5_minus_peak_dev,q5_minus_peak_holdout,rf3_minus_r3_q5_share_dev,rf3_minus_r3_q5_share_holdout,quintile_return_spearman
+z_ep,4,4,-0.0028183821419,-0.0025466847286,-0.34010363816,-0.165946737608,0.5
+z_mom,4,3,-0.0033652514367,-0.0069765087883,0.031243223695,-0.171440447789,0.7
+z_roe,1,1,-0.0060511231786,-0.00893904546436,-0.156115052872,-0.0860760661339,0.9

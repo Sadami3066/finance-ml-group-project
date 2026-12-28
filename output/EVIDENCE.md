@@ -2,7 +2,7 @@
 
 本表沿用最初协议的表图编号，描述能用哪些材料复核。开发表不代替正式结果，下面的图号仅用于标识所需证据。没有生成最终论文或演示文件。
 
-[016 事后金融诊断（EW/VW、三因子 Alpha、P2 黑箱与衰减）](report/forward/diagnostics/README.md) · [T03–T08 开发期诊断](report/diagnosis/README.md) · [正式预审及证据限制](../docs/PREFLIGHT.md)
+[016 事后金融诊断（EW/VW、三因子 Alpha、P2 黑箱与衰减）](report/forward/diagnostics/README.md) · [017 事后稳健性登记](../records/decisions/017-robustness.md) · [T03–T08 开发期诊断](report/diagnosis/README.md) · [正式预审及证据限制](../docs/PREFLIGHT.md)
 
 | 报告表 / 关联图 | 现有依据 | 下一项核对 |
 | --- | --- | --- |
