@@ -1,4 +1,4 @@
-name: Research workspace
+name: Research showcase
 on:
   pull_request:
   push:
@@ -15,11 +15,10 @@ jobs:
           persist-credentials: false
       - name: Build allowlisted public site
         run: |
-          python3 -m venv /tmp/portal
-          /tmp/portal/bin/pip install Markdown==3.8.2
-          /tmp/portal/bin/python tools/check.py
-          /tmp/portal/bin/python portal/build.py
-          test "$(find _site -type f | wc -l)" -eq 2
+          python3 tools/check.py
+          python3 portal/build.py
+          test -f _site/index.html
+          test "$(find _site -type f | wc -l)" -eq 1
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

@@ -1,8 +1,14 @@
 # 研究报告
 
+**2026-12-28**　[样本外检验、风格对照与十一因子扩展](forward/README.md)。2023–2025 年课堂面板留出期已使用，排名检验已完成，交易收益仅作模拟。
+
+[七因子同池扩展](cross/README.md)补充原审阅稿，含四种传统机器学习模型和行业、市值敏感性检查。
+
+[七因子逐列删除、规模分解与缓冲持仓](./ablation/README.md)显示，LightGBM 加入市值后的毛收益改善主要来自市值组间的持仓调整。
+
 [课程要求](../../docs/REQUIREMENTS.md) · [当前结果](../README.md) · [表图证据](../EVIDENCE.md) · [核验步骤](../../Code/README.md)
 
-开发期审阅稿已在本地生成，正式测试仍封存。[样本变化](funnel.csv)列出分年和全期的股票月、缺失及去重股票数。用 `python3 tools/report_check.py` 核对公开数字，受控数据复算另见[操作说明](../../records/operations/report.md)。审阅稿和提交包不公开。
+开发期审阅稿已在本地生成，该稿仅覆盖开发期。[样本变化](funnel.csv)列出分年和全期的股票月、缺失及去重股票数。用 `python3 tools/report_check.py` 核对公开数字，受控数据复算另见[操作说明](../../records/operations/report.md)。审阅稿和提交包不公开。
 
 报告至少 6000 字，以下为内部写作预算。正式稿和 PDF 只放本地 `final/`。
 

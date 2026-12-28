@@ -1,6 +1,6 @@
 # 课堂展示
 
-[课程要求](../../docs/REQUIREMENTS.md) · [当前结果](../README.md) · [表图证据](../EVIDENCE.md) · [初次交互报告](../../portal/validation.html)
+[课程要求](../../docs/REQUIREMENTS.md) · [当前结果](../README.md) · [表图证据](../EVIDENCE.md) · [初次交互报告](../../records/archive/validation.html)
 
 当前只整理素材。讲者、演练和 PPT 暂缓，实际使用的文件将放在本地 `final/`。以下是时间预算，尚未实测。自采材料许可、样本和图表待复核。初次交互报告使用整段选参，当前结果使用逐年选参。
 

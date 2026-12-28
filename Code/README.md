@@ -1,5 +1,7 @@
 # 如何复现
 
+当前研究从[样本外复算流程](../records/operations/forward.md)进入。本页保留基础环境和上游数据准备。
+
 所有命令在仓库根目录执行。原基线来自 `dev2main01`，沿用 `dev2fit01/base` 的预测。**仅复核已发布数字，执行第一节即可。** 后两节使用本地数据，不读取正式测试表现。
 
 **后续研究先按[年报修正步骤](../records/operations/provenance.md)重训。** 以下命令用于复现原始比较，其中 24 行 ROE 含后续更正值。修正输入和输出与原始文件分开保存。
@@ -34,7 +36,7 @@ py=.venv/bin/python
 "$py" tools/record.py --id verify01 --purpose 校验初次结果 --input runs/baseline/evaluation/checksums.json -- "$py" -m Code.verify baseline
 ```
 
-这里的 `baseline` 是后续脚本读取的输入名。首次验证采用整段选参，结果仅作历史对照。想重建[初次交互报告](../portal/validation.html)，另运行 `.venv/bin/python -m Code.report baseline runs/baseline/report.html`，目标文件须不存在。
+这里的 `baseline` 是后续脚本读取的输入名。首次验证采用整段选参，结果仅作历史对照。想重建[初次交互报告](../records/archive/validation.html)，另运行 `.venv/bin/python -m Code.report baseline runs/baseline/report.html`，目标文件须不存在。
 
 ## 3. 重现当前逐年结果
 

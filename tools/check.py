@@ -1,13 +1,13 @@
 """Offline checks for a clean checkout. Only --history requires Git history."""
 
 import argparse
+import csv
 import hashlib
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
-from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__":
@@ -29,7 +29,7 @@ def check_history():
     for path, expected in manifest["files"].items():
         if hashlib.sha256(previous(path)).hexdigest() != expected:
             raise ValueError(f"Unexpected historical evidence: {path}")
-    if (ROOT / "portal/validation.html").read_bytes() != previous(
+    if (ROOT / "records/archive/validation.html").read_bytes() != previous(
         "output/presentation/v1/validation.html"
     ):
         raise ValueError("Historical report changed")
@@ -37,28 +37,24 @@ def check_history():
 
 
 def check_readme(text):
-    ic = review_baseline.read("monthly_ic")
-    paths = {
-        (r["score"], r["policy"]): r
-        for r in review_baseline.read("portfolios")
-        if r["bps"] == "10" and r["assumption"] == "median"
-    }
-    for label, score, policy in [
-        ("单 EP", "EP", "standard"),
-        ("三因子等权打分", "EQ3", "standard"),
-        ("三因子 Ridge", "RIDGE3", "standard"),
-        ("三因子随机森林", "RF3", "standard"),
-        ("随机森林加缓冲", "RF3", "buffer"),
-        ("全池等权持有", "POOL_EW", "standard"),
+    source = OUT / "report/forward/holdout/core_summary.csv"
+    with source.open(encoding="utf-8") as f:
+        paths = {r["score"]: r for r in csv.DictReader(f) if r["mode"] == "standard"}
+    for label, score in [
+        ("单 EP", "EP"),
+        ("三因子 Ridge", "R3"),
+        ("三因子随机森林", "RF3"),
+        ("七因子 LightGBM", "GB7"),
+        ("全池等权持有", "POOL"),
     ]:
-        row = paths[score, policy]
-        rank = "—" if score == "POOL_EW" else f"{mean(float(m[score]) for m in ic):.4f}"
+        row = paths[score]
+        rank = "—" if score == "POOL" else f"{float(row['ic']):.4f}"
         values = [label, rank] + [
-            f"{float(row[k]):.2%}" for k in ("cagr", "monthly_turnover", "max_drawdown")
+            f"{float(row[k]):.2%}" for k in ("net", "turnover", "drawdown")
         ]
         expected = "| " + " | ".join(values) + " |"
         if text.replace("−", "-").splitlines().count(expected) != 1:
-            raise ValueError(f"Review README against output/tables: {expected}")
+            raise ValueError(f"Review README against holdout: {expected}")
 
 
 def check_links():

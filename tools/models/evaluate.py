@@ -156,19 +156,21 @@ def evaluate_predictions(v, folds, out):
     return monthly
 
 
-def portfolios(v, dest, out):
+def portfolios(v, dest, out, *, models=MODELS, include_pool=False):
     """One target set per policy. Replay fees independently, then the D02 halts."""
     y = v.pivot(index="ym", columns="ts_code", values=Y)
     targets, flows = [], []
-    for model in MODELS:
-        for policy in ("standard", "buffer"):
+    for model in [*models, *(["POOL"] if include_pool else [])]:
+        for policy in ["standard"] if model == "POOL" else ["standard", "buffer"]:
             old = set()
             months = []
             for ym, g in v.groupby("ym"):
                 order = g.sort_values(
                     [model, "ts_code"], ascending=[False, True]
                 ).ts_code.tolist()
-                names = select(order, old, policy == "buffer")
+                names = (
+                    order if model == "POOL" else select(order, old, policy == "buffer")
+                )
                 kept = len(set(names) & old) / len(old) if old else np.nan
                 old = set(names)
                 targets.append(
