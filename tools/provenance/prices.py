@@ -78,7 +78,7 @@ def inspect_sample(code, raw, adj, cal):
 
 
 def run(quotes, gaps, out):
-    meta = json.loads((quotes / "manifest.json").read_text())
+    meta = json.loads((quotes / "manifest.json").read_text(encoding="utf-8"))
 
     def read(name):
         f = quotes / (name + ".csv")
@@ -87,7 +87,7 @@ def run(quotes, gaps, out):
         return pd.read_csv(f)
 
     roster = read("roster")
-    codes = (quotes / "sample.txt").read_text().splitlines()
+    codes = (quotes / "sample.txt").read_text(encoding="utf-8").splitlines()
     if len(set(codes)) != 30 or not set(codes) <= set(roster.code):
         raise ValueError("Historical membership")
     cal = dates(read("calendar"))

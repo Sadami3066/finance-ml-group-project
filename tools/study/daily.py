@@ -38,7 +38,7 @@ def features(d):
 
 
 def load(root):
-    meta = json.loads((root / "manifest.json").read_text())
+    meta = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
 
     def read(name):
         path = root / (name + ".csv")
@@ -48,7 +48,7 @@ def load(root):
 
     c = read("calendar")
     dates = pd.DatetimeIndex(c.calendar_date[c.is_trading_day == 1], name="date")
-    codes = (root / "sample.txt").read_text().splitlines()
+    codes = (root / "sample.txt").read_text(encoding="utf-8").splitlines()
     assert len(set(codes)) == 60 and dates.max() == pd.Timestamp("20230201")
     # Reuse the same 45 observations even if the source later returns all 60.
     received = [codes[i] for i in [*range(40), 40, 42, 43, 44, 45]]

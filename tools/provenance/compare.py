@@ -29,7 +29,7 @@ def get(out, code, start, end, mode):
                     or max(prices) != end
                 ):
                     raise ValueError("Unexpected endpoints")
-                with path.open("x") as f:
+                with path.open("x", encoding="utf-8") as f:
                     json.dump(
                         {
                             "url": url,
@@ -44,7 +44,7 @@ def get(out, code, start, end, mode):
                 if attempt == 2:
                     print("Unmatched", url, str(e), flush=True)
                     return None
-    item = json.loads(path.read_text())
+    item = json.loads(path.read_text(encoding="utf-8"))
     if item["url"] != url:
         raise ValueError(path)
     return item["opens"]

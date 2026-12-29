@@ -12,6 +12,8 @@
 
 `python3 tools/check.py` 只用标准库，核对入口、任务、基线复核表和 README 数值。进一步复算年度选参、收益和换手需要研究依赖，参考环境为 Python 3.12.14。以下示例使用 uv，也可用 `python3 -m venv .venv` 和 `.venv/bin/python -m pip install -r requirements.txt`。
 
+Windows 下把 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。仓库按 [.gitattributes](../.gitattributes) 固定 LF 行尾以保持 `freeze.json` 字节哈希一致；全部非冻结脚本（`tools/check.py`、`tools/check_results.py`、`portal/build.py` 等）已显式声明 UTF-8，在 Windows 下无需 `PYTHONUTF8` 即可直接运行。为保持 `015` 冻结哈希逐字节不变，`Code/` 与 `tools/forward/run.py` 未做编码改动（见[019 可移植性决定](../records/decisions/019-portability.md)），在非 UTF-8 区域的 Windows 上运行 `pytest` 或 `Code.*` 仍需设置 `PYTHONUTF8=1`。
+
 ```bash
 uv venv --python 3.12
 uv pip install -r requirements.txt
@@ -23,7 +25,7 @@ uv pip install -r requirements.txt
 
 ### Windows PowerShell
 
-在仓库根目录执行。设置 `PYTHONUTF8=1` 可避免中文文档按系统默认 GBK 编码读取。仓库通过 `.gitattributes` 固定 LF 换行，以保持与冻结清单一致的字节哈希；旧克隆若是 CRLF 检出，需要重新检出后才能通过冻结哈希检查。
+在仓库根目录执行。`tools\check.py` 与 `tools\check_results.py` 不依赖 `PYTHONUTF8`，但运行 `pytest`（会导入保持冻结的 `Code/` 模块）在非 UTF-8 区域下需先设置 `PYTHONUTF8=1`。旧克隆若是 CRLF 检出，需要重新检出（如 `git add --renormalize` 之外的干净重检出）以通过 `freeze.json` 哈希检查。
 
 ```powershell
 python -m venv .venv

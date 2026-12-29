@@ -186,7 +186,7 @@ REV = "ba5a56c21b005ca09f977eb9266e65ec55608b3a"
 
 def sources():
     result = []
-    hashes = json.loads((FORWARD / "freeze.json").read_text())["inputs"]
+    hashes = json.loads((FORWARD / "freeze.json").read_text(encoding="utf-8"))["inputs"]
     for path, name, title, note in FUNCTIONS:
         code = (ROOT / path).read_bytes()
         if hashlib.sha256(code).hexdigest() != hashes[path]:
@@ -213,7 +213,7 @@ def sources():
 
 
 def datasets():
-    schema = json.loads((HERE / "schema.json").read_text())
+    schema = json.loads((HERE / "schema.json").read_text(encoding="utf-8"))
     result = {}
     for period in ["holdout", "development"]:
         result[period] = {}
@@ -281,13 +281,13 @@ def render(key, template, db):
     )
     if key == "tables":
         payload["titles"] = TABLES
-    body = (HERE / "pages" / (key + ".html")).read_text()
-    script = (HERE / "pages" / (key + ".js")).read_text()
-    css = (HERE / "style.css").read_text() + (HERE / "reader.css").read_text()
-    shared = (HERE / "reader.js").read_text()
+    body = (HERE / "pages" / (key + ".html")).read_text(encoding="utf-8")
+    script = (HERE / "pages" / (key + ".js")).read_text(encoding="utf-8")
+    css = (HERE / "style.css").read_text(encoding="utf-8") + (HERE / "reader.css").read_text(encoding="utf-8")
+    shared = (HERE / "reader.js").read_text(encoding="utf-8")
     if key == "style":
-        shared += "\n" + (HERE / "plot.js").read_text()
-        body = body.replace("{{PLOT}}", (HERE / "plot.html").read_text())
+        shared += "\n" + (HERE / "plot.js").read_text(encoding="utf-8")
+        body = body.replace("{{PLOT}}", (HERE / "plot.html").read_text(encoding="utf-8"))
     prev = list(PAGES)[number - 1]
     after = list(PAGES)[(number + 1) % len(PAGES)]
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">

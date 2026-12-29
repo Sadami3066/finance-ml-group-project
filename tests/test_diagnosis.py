@@ -134,7 +134,7 @@ def test_public_numbers():
 
 def test_snapshot_change(tmp_path):
     file = tmp_path / "parameters"
-    file.write_text("modified")
+    file.write_text("modified", encoding="utf-8")
     with pytest.raises(ValueError, match="mismatch"):
         verify(
             {

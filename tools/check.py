@@ -92,7 +92,7 @@ def check_links():
             )
         )
     for doc in docs:
-        for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
+        for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
             if link.startswith(("https://", "http://", "#")):
                 continue
             dest = (doc.parent / link.split("#")[0]).resolve()
@@ -130,9 +130,9 @@ def main():
         }:
             raise ValueError(f"Use Git for history and final/ for manuscripts: {rel}")
     rows = tasks.check()
-    if review_baseline.OUT.read_text() != review_baseline.render():
+    if review_baseline.OUT.read_text(encoding="utf-8") != review_baseline.render():
         raise ValueError("Refresh with python3 tools/review_baseline.py --write")
-    check_readme((ROOT / "README.md").read_text())
+    check_readme((ROOT / "README.md").read_text(encoding="utf-8"))
     check_links()
     print(f"{len(rows)} tasks, delivery entries and baseline tables OK.")
     if args.history:

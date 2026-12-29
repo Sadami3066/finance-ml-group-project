@@ -42,7 +42,7 @@ def audit(v, queue, quotes, dest):
         q[KEY].sort_values(KEY).reset_index(drop=True)
     ):
         raise ValueError("Mismatch with D05 queue")
-    m = json.loads((quotes / "manifest.json").read_text())
+    m = json.loads((quotes / "manifest.json").read_text(encoding="utf-8"))
     if set(m["queries"]) != set(q.ts_code) | {"300114.SZ"} or m["adjustflag"] != "1":
         raise ValueError("Check quote manifest")
     cal = v[["ym"] + DATES].drop_duplicates().sort_values("ym")

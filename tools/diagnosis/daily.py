@@ -13,7 +13,7 @@ from tools.study.daily import block_difference, execution
 
 
 def archived(root):
-    meta = json.loads((root / "manifest.json").read_text())
+    meta = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
 
     def read(k):
         path = root / (k + ".csv")
@@ -51,7 +51,7 @@ def main():
     known = {k: prices(read, k, cal) for k in meta if k.startswith(("sh.", "sz."))}
     extra = {
         k: prices(other, "1_" + k, cal)
-        for k in (b / "sample.txt").read_text().splitlines()
+        for k in (b / "sample.txt").read_text(encoding="utf-8").splitlines()
     }
     common = known.keys() & extra.keys()
     assert len(known) == 45 and len(extra) == 30

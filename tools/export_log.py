@@ -16,7 +16,7 @@ def main():
     rows = []
     for step in args.ids:
         src = Path(".private/operations") / step / "record.json"
-        row = json.loads(src.read_text())
+        row = json.loads(src.read_text(encoding="utf-8"))
         if row["id"] != step or row["status"] not in ("passed", "failed"):
             raise ValueError("Invalid step")
         public = {
@@ -42,7 +42,7 @@ def main():
         )
         rows.append(public)
     dest = Path("records/operations") / (args.name + ".json")
-    with dest.open("x") as f:
+    with dest.open("x", encoding="utf-8") as f:
         f.write(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
 
 

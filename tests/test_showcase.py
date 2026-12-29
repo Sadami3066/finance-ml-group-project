@@ -9,7 +9,7 @@ from portal import chapters
 def test_public_chapters_and_navigation(tmp_path):
     out = tmp_path / "_site"
     site.build(out)
-    pages = {p.name: p.read_text() for p in out.iterdir()}
+    pages = {p.name: p.read_text(encoding="utf-8") for p in out.iterdir()}
     assert set(pages) == {
         f"{k}.html"
         for k in [
@@ -68,7 +68,7 @@ def test_public_chapters_and_navigation(tmp_path):
 def test_public_table_schema_is_fixed(tmp_path, monkeypatch):
     monkeypatch.setattr(chapters, "FORWARD", tmp_path)
     (tmp_path / "holdout").mkdir()
-    (tmp_path / "holdout" / "sample.csv").write_text("ym,ts_code\n202301,example\n")
+    (tmp_path / "holdout" / "sample.csv").write_text("ym,ts_code\n202301,example\n", encoding="utf-8")
     with pytest.raises(ValueError, match="schema"):
         chapters.datasets()
 
@@ -76,7 +76,7 @@ def test_public_table_schema_is_fixed(tmp_path, monkeypatch):
 def test_code_must_match_freeze(tmp_path, monkeypatch):
     path = tmp_path / chapters.FUNCTIONS[0][0]
     path.parent.mkdir()
-    path.write_text("# modified")
+    path.write_text("# modified", encoding="utf-8")
     monkeypatch.setattr(chapters, "ROOT", tmp_path)
     with pytest.raises(ValueError, match="frozen"):
         chapters.sources()

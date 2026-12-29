@@ -18,7 +18,7 @@ def main():
     args = parser.parse_args()
     hashes = {
         q["file"]: q["sha256"]
-        for q in json.loads((args.samples / "manifest.json").read_text())["queries"]
+        for q in json.loads((args.samples / "manifest.json").read_text(encoding="utf-8"))["queries"]
         if "file" in q
     }
 
@@ -95,7 +95,7 @@ def main():
         "median_abs_diff_bp": float(frame.abs_diff.median() * 1e4),
         "max_abs_diff_bp": float(frame.abs_diff.max() * 1e4),
     }
-    (args.out / "summary.json").write_text(json.dumps(summary, indent=2))
+    (args.out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 

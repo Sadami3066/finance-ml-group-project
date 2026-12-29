@@ -126,7 +126,7 @@ def data():
 
 def build(out):
     folder = Path(__file__).parent
-    html = (folder / "template.html").read_text()
+    html = (folder / "template.html").read_text(encoding="utf-8")
     db = chapters.datasets()
     pages = {
         key + ".html": chapters.render(key, html, db)
@@ -140,7 +140,7 @@ def build(out):
         ("PLOT", "plot.html"),
         ("JS", "chart.js"),
     ]:
-        html = html.replace("{{" + key + "}}", (folder / file).read_text())
+        html = html.replace("{{" + key + "}}", (folder / file).read_text(encoding="utf-8"))
     html = html.replace(
         "{{DATA}}", json.dumps(data(), allow_nan=False, separators=(",", ":"))
     )

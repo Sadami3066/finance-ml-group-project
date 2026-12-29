@@ -73,10 +73,10 @@ if __name__ == "__main__":
     path = PUBLIC / "snapshot.json"
     if sys.argv[1:] == ["--create"]:
         payload = build()
-        with path.open("x") as f:
+        with path.open("x", encoding="utf-8") as f:
             json.dump(payload, f, indent=2)
             f.write("\n")
     elif sys.argv[1:] not in ([], ["--local"]):
         raise ValueError("Unknown option")
-    verify(json.loads(path.read_text()), "--local" in sys.argv)
+    verify(json.loads(path.read_text(encoding="utf-8")), "--local" in sys.argv)
     print("Review snapshot matches. Formal testing disabled.")

@@ -73,7 +73,7 @@ def validate(rows):
 
 
 def load():
-    rows = json.loads(SOURCE.read_text())
+    rows = json.loads(SOURCE.read_text(encoding="utf-8"))
     by_id = validate(rows)
     for t in rows:
         waiting = [k for k in t["needs"] if by_id[k]["status"] != "已完成"]
@@ -119,7 +119,7 @@ def render(rows):
 
 def check():
     rows = load()
-    if INDEX.read_text() != render(rows):
+    if INDEX.read_text(encoding="utf-8") != render(rows):
         raise ValueError("Refresh task index with python3 tools/tasks.py --write")
     return rows
 
@@ -128,6 +128,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
     if parser.parse_args().write:
-        INDEX.write_text(render(load()))
+        INDEX.write_text(render(load()), encoding="utf-8")
     rows = check()
     print(len(rows), "tasks. Ready:", ", ".join(t["id"] for t in rows if t["ready"]))
